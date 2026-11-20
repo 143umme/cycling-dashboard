@@ -93,12 +93,23 @@ export interface IsokineticsData {
   '2026': IsokineticsYearData;
 }
 
+// Counter Movement Jump — optional until the CMJ dataset is imported
+export interface CounterMovementJumpData {
+  jumpHeight?: number | null;
+  peakPower?: number | null;
+  relativePeakPower?: number | null;
+  flightTime?: number | null;
+  contactTime?: number | null;
+  reactiveStrengthIndex?: number | null;
+}
+
 // Complete year data
 export interface AthleteYear {
   jointROM: JointROMData;
   isometricStrength: IsometricStrengthData;
   functionalMovement: FunctionalMovementData;
   trunkEndurance: TrunkEnduranceData;
+  counterMovementJump?: CounterMovementJumpData;
 }
 
 // Athlete profile
@@ -124,8 +135,8 @@ export const athletes: Athlete[] = (realAthleteDataJson as any[]).map((a) => ({
   category: a.category as Category,
   group: a.group as GroupType,
   data: {
-    "2025": a.data["2025"],
-    "2026": a.data["2026"],
+      "2025": a.data["2025"],
+      "2026": a.data["2026"],
     yBalance: a.yBalance as any,
   },
   isokinetic: a.isokinetic as IsokineticsData | undefined,

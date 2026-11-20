@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { athletes, type Athlete, type Gender, type Category, type YearKey, getTeamAverages } from "@/lib/athleteData";
 import Sidebar from "@/components/Sidebar";
 import AthleteProfile from "@/components/AthleteProfile";
+import PhysioComments from "@/components/PhysioComments";
 import TestTabs from "@/components/TestTabs";
 import GroupAnalysis from "@/components/GroupAnalysis";
 
@@ -122,6 +123,7 @@ export default function Home() {
             effectiveSelected ? (
               <div className="p-6 space-y-6">
                 <AthleteProfile athlete={effectiveSelected} yearView={yearView} />
+                <PhysioComments athlete={effectiveSelected} />
                 <TestTabs
                   athlete={effectiveSelected}
                   yearView={yearView}

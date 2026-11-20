@@ -17,6 +17,7 @@ const testTabs = [
   { id: "isometric", label: "Isometric Strength", color: "#f97316", icon: "💪" },
   { id: "fms", label: "Functional Movement", color: "#22c55e", icon: "🏃" },
   { id: "trunk", label: "Trunk Endurance", color: "#14b8a6", icon: "🧘" },
+  { id: "cmj", label: "Counter Movement Jump", color: "#eab308", icon: "⬆" },
   { id: "ybalance", label: "Y-Balance Test", color: "#8b5cf6", icon: "⚖️" },
   { id: "isokinetic", label: "Isokinetic Knee Test", color: "#ec4899", icon: "🦵" },
 ];
@@ -80,6 +81,28 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
     { name: "Left Lateral", 2025: d25.trunkEndurance.leftLateral, 2026: d26.trunkEndurance.leftLateral, normative: NORMATIVE_VALUES.trunkLateral },
     { name: "Right Lateral", 2025: d25.trunkEndurance.rightLateral, 2026: d26.trunkEndurance.rightLateral, normative: NORMATIVE_VALUES.trunkLateral },
   ];
+
+  const cmj2025 = d25.counterMovementJump;
+  const cmj2026 = d26.counterMovementJump;
+  const cmjMetrics = [
+    { key: "jumpHeight", label: "Jump Height", unit: "cm", color: "#eab308" },
+    { key: "peakPower", label: "Peak Power", unit: "W", color: "#f97316" },
+    { key: "relativePeakPower", label: "Relative Peak Power", unit: "W/kg", color: "#22c55e" },
+    { key: "flightTime", label: "Flight Time", unit: "ms", color: "#3b82f6" },
+    { key: "contactTime", label: "Contact Time", unit: "ms", color: "#8b5cf6" },
+    { key: "reactiveStrengthIndex", label: "Reactive Strength Index", unit: "m/s", color: "#ec4899" },
+  ] as const;
+  const cmjValue = (yearData: typeof cmj2025, key: keyof NonNullable<typeof cmj2025>) => {
+    const value = yearData?.[key];
+    return typeof value === "number" && Number.isFinite(value) ? value : null;
+  };
+  const cmjChartData = cmjMetrics
+    .map((metric) => ({
+      name: metric.label,
+      "2025": cmjValue(cmj2025, metric.key),
+      "2026": cmjValue(cmj2026, metric.key),
+    }))
+    .filter((metric) => metric["2025"] !== null || metric["2026"] !== null);
 
   const fmsScore = d25.functionalMovement.totalScore;
   const fmsScore26 = d26.functionalMovement.totalScore;
@@ -463,6 +486,76 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
               <MetricCard key={idx} label={item.name} value2025={item["2025"]} value2026={item["2026"]} unit="sec" normative={item.normative} />
             ))}
           </div>
+        </div>
+      )}
+
+      {/* Y-Balance Test Tab */}
+      {activeTab === "cmj" && (
+        <div className="space-y-6">
+          <div className="rounded-lg border border-yellow-200 bg-gradient-to-br from-yellow-50 via-white to-orange-50 p-6 shadow-sm">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-yellow-700">Explosive performance</p>
+                <h3 className="mt-1 text-xl font-bold text-slate-800">Counter Movement Jump</h3>
+                <p className="mt-1 max-w-2xl text-sm text-slate-500">
+                  Compare jump height, power, flight/contact time, and reactive strength between preseason assessments.
+                </p>
+              </div>
+              <div className="rounded-xl bg-white/80 px-3 py-2 text-right text-xs text-slate-500 shadow-sm">
+                <div className="font-semibold text-slate-700">2025 vs 2026</div>
+                <div>New test module</div>
+              </div>
+            </div>
+          </div>
+
+          {cmjChartData.length > 0 ? (
+            <>
+              <div className="rounded-lg border border-slate-100 bg-white p-6 shadow-sm">
+                <h3 className="mb-4 text-lg font-bold text-slate-800">CMJ Metrics Overview</h3>
+                <ResponsiveContainer width="100%" height={330}>
+                  <BarChart data={cmjChartData} margin={{ top: 10, right: 20, left: 10, bottom: 55 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                    <XAxis dataKey="name" angle={-18} textAnchor="end" height={80} tick={{ fontSize: 11 }} />
+                    <YAxis tick={{ fontSize: 11 }} />
+                    <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} />
+                    <Legend />
+                    <Bar dataKey="2025" fill="#6366f1" name="2025" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="2026" fill="#eab308" name="2026" radius={[6, 6, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {cmjMetrics.map((metric) => {
+                  const value25 = cmjValue(cmj2025, metric.key);
+                  const value26 = cmjValue(cmj2026, metric.key);
+                  if (value25 === null && value26 === null) return null;
+                  const change = value25 !== null && value26 !== null ? value26 - value25 : null;
+                  return (
+                    <div key={metric.key} className="rounded-lg border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-4">
+                      <div className="flex items-center gap-2">
+                        <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: metric.color }} />
+                        <p className="text-xs font-bold uppercase tracking-wide text-slate-600">{metric.label}</p>
+                      </div>
+                      <div className="mt-3 grid grid-cols-2 gap-3">
+                        <div><p className="text-[11px] text-slate-500">2025</p><p className="text-xl font-bold text-indigo-600">{value25 === null ? "—" : `${value25.toFixed(1)} ${metric.unit}`}</p></div>
+                        <div><p className="text-[11px] text-slate-500">2026</p><p className="text-xl font-bold text-yellow-600">{value26 === null ? "—" : `${value26.toFixed(1)} ${metric.unit}`}</p></div>
+                      </div>
+                      {change !== null && <p className={`mt-3 text-xs font-semibold ${change >= 0 ? "text-green-600" : "text-red-600"}`}>{change >= 0 ? "▲" : "▼"} {Math.abs(change).toFixed(1)} {metric.unit} year-over-year</p>}
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          ) : (
+            <div className="rounded-lg border border-dashed border-yellow-300 bg-yellow-50 p-10 text-center">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-yellow-100 text-2xl text-yellow-700">⬆</div>
+              <h3 className="mt-4 text-lg font-bold text-slate-800">CMJ data not imported yet</h3>
+              <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-600">
+                The test section is ready. Add the CMJ columns to the cycling dataset using the fields jumpHeight, peakPower, relativePeakPower, flightTime, contactTime, and reactiveStrengthIndex for 2025 and 2026, and the values will appear here automatically.
+              </p>
+            </div>
+          )}
         </div>
       )}
 

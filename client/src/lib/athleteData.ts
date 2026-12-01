@@ -7,43 +7,58 @@ import realAthleteDataJson from './realAthleteData.json';
 
 export type Gender = "Male" | "Female";
 export type Category = "Sprint" | "Endurance";
-export type YearKey = "2025" | "2026";
+export type YearKey = "2025" | "2026" | "2027";
 export type GroupType = "SD" | "LD";
 
 // Joint ROM & Flexibility
 export interface JointROMData {
-  hipTotalRomL: number;
-  hipTotalRomR: number;
-  forwardReachingTest: number;
+  hipTotalRomL: number | null;
+  hipTotalRomR: number | null;
+  forwardReachingTest: number | null;
+  hamstrings90_90L?: number | null;
+  hamstrings90_90R?: number | null;
+  hipExtensionL?: number | null;
+  hipExtensionR?: number | null;
+  hipAbductionL?: number | null;
+  hipAbductionR?: number | null;
+  kneeFlexionL?: number | null;
+  kneeFlexionR?: number | null;
 }
 
 // Isometric Strength (12 measurements)
 export interface IsometricStrengthData {
-  lhFlexors: number;
-  rhFlexors: number;
-  lhExtensors: number;
-  rhExtensors: number;
-  lhAdductors: number;
-  rhAdductors: number;
-  lhAbductors: number;
-  rhAbductors: number;
-  laPlantarflexors: number;
-  raPlantarflexors: number;
-  lhAddAbdRatio: number;
-  rhAddAbdRatio: number;
+  lhFlexors: number | null;
+  rhFlexors: number | null;
+  lhExtensors: number | null;
+  rhExtensors: number | null;
+  lhAdductors: number | null;
+  rhAdductors: number | null;
+  lhAbductors: number | null;
+  rhAbductors: number | null;
+  laPlantarflexors: number | null;
+  raPlantarflexors: number | null;
+  lhAddAbdRatio: number | null;
+  rhAddAbdRatio: number | null;
 }
 
 // Functional Movement Screen
 export interface FunctionalMovementData {
-  totalScore: number;
+  totalScore: number | null;
+  deepSquat?: number | null;
+  singleLegSquat?: number | null;
+  pelvicTilting?: number | null;
+  scapularControl?: number | null;
+  lumbopelvicControl?: number | null;
+  trunkStability?: number | null;
+  rotatoryStability?: number | null;
 }
 
 // Trunk Muscle Endurance
 export interface TrunkEnduranceData {
-  flexors: number;
-  extensors: number;
-  leftLateral: number;
-  rightLateral: number;
+  flexors: number | null;
+  extensors: number | null;
+  leftLateral: number | null;
+  rightLateral: number | null;
 }
 
 // Y-Balance Test
@@ -122,6 +137,7 @@ export interface Athlete {
   data: {
     "2025": AthleteYear;
     "2026": AthleteYear;
+    "2027": AthleteYear;
     yBalance?: YBalanceData;
   };
   isokinetic?: IsokineticsData;
@@ -136,7 +152,8 @@ export const athletes: Athlete[] = (realAthleteDataJson as any[]).map((a) => ({
   group: a.group as GroupType,
   data: {
       "2025": a.data["2025"],
-      "2026": a.data["2026"],
+  "2026": a.data["2026"],
+  "2027": a.data["2027"],
     yBalance: a.yBalance as any,
   },
   isokinetic: a.isokinetic as IsokineticsData | undefined,
@@ -161,37 +178,38 @@ export function getTeamAverages(year: YearKey, filtered?: Athlete[]): AthleteYea
   if (n === 0) return pool[0]?.data[year] ?? athletes[0].data[year];
 
   function avg(fn: (a: AthleteYear) => number): number {
-    return parseFloat((pool.reduce((s, a) => s + fn(a.data[year]), 0) / n).toFixed(1));
+    const values = pool.map(a => fn(a.data[year])).filter(Number.isFinite);
+    return values.length ? parseFloat((values.reduce((s, value) => s + value, 0) / values.length).toFixed(1)) : 0;
   }
 
   return {
     jointROM: {
-      hipTotalRomL: avg(a => a.jointROM.hipTotalRomL),
-      hipTotalRomR: avg(a => a.jointROM.hipTotalRomR),
-      forwardReachingTest: avg(a => a.jointROM.forwardReachingTest),
+      hipTotalRomL: avg(a => a.jointROM.hipTotalRomL ?? 0),
+      hipTotalRomR: avg(a => a.jointROM.hipTotalRomR ?? 0),
+      forwardReachingTest: avg(a => a.jointROM.forwardReachingTest ?? 0),
     },
     isometricStrength: {
-      lhFlexors: avg(a => a.isometricStrength.lhFlexors),
-      rhFlexors: avg(a => a.isometricStrength.rhFlexors),
-      lhExtensors: avg(a => a.isometricStrength.lhExtensors),
-      rhExtensors: avg(a => a.isometricStrength.rhExtensors),
-      lhAdductors: avg(a => a.isometricStrength.lhAdductors),
-      rhAdductors: avg(a => a.isometricStrength.rhAdductors),
-      lhAbductors: avg(a => a.isometricStrength.lhAbductors),
-      rhAbductors: avg(a => a.isometricStrength.rhAbductors),
-      laPlantarflexors: avg(a => a.isometricStrength.laPlantarflexors),
-      raPlantarflexors: avg(a => a.isometricStrength.raPlantarflexors),
-      lhAddAbdRatio: avg(a => a.isometricStrength.lhAddAbdRatio),
-      rhAddAbdRatio: avg(a => a.isometricStrength.rhAddAbdRatio),
+      lhFlexors: avg(a => a.isometricStrength.lhFlexors ?? 0),
+      rhFlexors: avg(a => a.isometricStrength.rhFlexors ?? 0),
+      lhExtensors: avg(a => a.isometricStrength.lhExtensors ?? 0),
+      rhExtensors: avg(a => a.isometricStrength.rhExtensors ?? 0),
+      lhAdductors: avg(a => a.isometricStrength.lhAdductors ?? 0),
+      rhAdductors: avg(a => a.isometricStrength.rhAdductors ?? 0),
+      lhAbductors: avg(a => a.isometricStrength.lhAbductors ?? 0),
+      rhAbductors: avg(a => a.isometricStrength.rhAbductors ?? 0),
+      laPlantarflexors: avg(a => a.isometricStrength.laPlantarflexors ?? 0),
+      raPlantarflexors: avg(a => a.isometricStrength.raPlantarflexors ?? 0),
+      lhAddAbdRatio: avg(a => a.isometricStrength.lhAddAbdRatio ?? 0),
+      rhAddAbdRatio: avg(a => a.isometricStrength.rhAddAbdRatio ?? 0),
     },
     functionalMovement: {
-      totalScore: Math.round(avg(a => a.functionalMovement.totalScore)),
+      totalScore: Math.round(avg(a => a.functionalMovement.totalScore ?? 0)),
     },
     trunkEndurance: {
-      flexors: avg(a => a.trunkEndurance.flexors),
-      extensors: avg(a => a.trunkEndurance.extensors),
-      leftLateral: avg(a => a.trunkEndurance.leftLateral),
-      rightLateral: avg(a => a.trunkEndurance.rightLateral),
+      flexors: avg(a => a.trunkEndurance.flexors ?? 0),
+      extensors: avg(a => a.trunkEndurance.extensors ?? 0),
+      leftLateral: avg(a => a.trunkEndurance.leftLateral ?? 0),
+      rightLateral: avg(a => a.trunkEndurance.rightLateral ?? 0),
     },
   };
 }

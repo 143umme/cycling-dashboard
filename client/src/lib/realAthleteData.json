@@ -93,6 +93,55 @@
           "lateralDisbalance": 2.2,
           "compositeDisbalance": 1.7
         }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 75.0,
+          "hipTotalRomR": 80.0,
+          "forwardReachingTest": 44.0,
+          "hamstrings90_90L": 20.0,
+          "hamstrings90_90R": 0.0,
+          "hipExtensionL": 5.0,
+          "hipExtensionR": 5.0,
+          "hipAbductionL": 10.0,
+          "hipAbductionR": 2.0,
+          "kneeFlexionL": 75.0,
+          "kneeFlexionR": 75.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 437.0,
+          "rhFlexors": 440.0,
+          "lhExtensors": 566.0,
+          "rhExtensors": 577.0,
+          "lhAdductors": 617.0,
+          "rhAdductors": 622.0,
+          "lhAbductors": 597.0,
+          "rhAbductors": 651.0,
+          "lhAddAbdRatio": 1.03,
+          "rhAddAbdRatio": 0.96,
+          "laPlantarflexors": 1098.0,
+          "raPlantarflexors": 1260.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 2,
+          "pelvicTilting": 2,
+          "scapularControl": 3,
+          "lumbopelvicControl": 2,
+          "trunkStability": 3,
+          "rotatoryStability": 2,
+          "totalScore": 17
+        },
+        "trunkEndurance": {
+          "flexors": 224.0,
+          "extensors": 130.0,
+          "leftLateral": 117.0,
+          "rightLateral": 120.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 47.7,
+          "reactiveStrengthIndex": 0.8
+        }
       }
     },
     "yBalance": {
@@ -265,6 +314,55 @@
           "medialDisbalance": 2.1,
           "lateralDisbalance": 2.1,
           "compositeDisbalance": 0.0
+        }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 95.0,
+          "hipTotalRomR": 98.0,
+          "forwardReachingTest": 38.0,
+          "hamstrings90_90L": 15.0,
+          "hamstrings90_90R": 15.0,
+          "hipExtensionL": -5.0,
+          "hipExtensionR": -5.0,
+          "hipAbductionL": 5.0,
+          "hipAbductionR": 8.0,
+          "kneeFlexionL": 70.0,
+          "kneeFlexionR": 70.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 521.0,
+          "rhFlexors": 485.0,
+          "lhExtensors": 506.0,
+          "rhExtensors": 551.0,
+          "lhAdductors": 613.0,
+          "rhAdductors": 651.0,
+          "lhAbductors": 578.0,
+          "rhAbductors": 570.0,
+          "lhAddAbdRatio": 1.06,
+          "rhAddAbdRatio": 1.14,
+          "laPlantarflexors": 1252.0,
+          "raPlantarflexors": 1256.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 2,
+          "pelvicTilting": 2,
+          "scapularControl": 2,
+          "lumbopelvicControl": 2,
+          "trunkStability": 2,
+          "rotatoryStability": 2,
+          "totalScore": 15
+        },
+        "trunkEndurance": {
+          "flexors": 226.0,
+          "extensors": 165.0,
+          "leftLateral": 117.0,
+          "rightLateral": 120.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 48.7,
+          "reactiveStrengthIndex": 0.64
         }
       }
     },
@@ -439,6 +537,55 @@
           "lateralDisbalance": 3.4,
           "compositeDisbalance": 1.0
         }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 70.0,
+          "hipTotalRomR": 75.0,
+          "forwardReachingTest": 40.0,
+          "hamstrings90_90L": 30.0,
+          "hamstrings90_90R": 30.0,
+          "hipExtensionL": 14.0,
+          "hipExtensionR": 15.0,
+          "hipAbductionL": 6.0,
+          "hipAbductionR": 3.0,
+          "kneeFlexionL": 70.0,
+          "kneeFlexionR": 70.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 345.0,
+          "rhFlexors": 345.0,
+          "lhExtensors": 430.0,
+          "rhExtensors": 399.0,
+          "lhAdductors": 443.0,
+          "rhAdductors": 430.0,
+          "lhAbductors": 495.0,
+          "rhAbductors": 444.0,
+          "lhAddAbdRatio": 0.9,
+          "rhAddAbdRatio": 0.97,
+          "laPlantarflexors": 950.0,
+          "raPlantarflexors": 826.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 2,
+          "pelvicTilting": 3,
+          "scapularControl": 3,
+          "lumbopelvicControl": 2,
+          "trunkStability": 3,
+          "rotatoryStability": 2,
+          "totalScore": 18
+        },
+        "trunkEndurance": {
+          "flexors": 240.0,
+          "extensors": 163.0,
+          "leftLateral": 103.0,
+          "rightLateral": 104.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 48.0,
+          "reactiveStrengthIndex": 0.68
+        }
       }
     },
     "yBalance": {
@@ -611,6 +758,55 @@
           "medialDisbalance": 7.6,
           "lateralDisbalance": 1.7,
           "compositeDisbalance": 2.5
+        }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 80.0,
+          "hipTotalRomR": 75.0,
+          "forwardReachingTest": 31.0,
+          "hamstrings90_90L": 35.0,
+          "hamstrings90_90R": 40.0,
+          "hipExtensionL": 25.0,
+          "hipExtensionR": 26.0,
+          "hipAbductionL": 2.0,
+          "hipAbductionR": 0.0,
+          "kneeFlexionL": 60.0,
+          "kneeFlexionR": 60.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 423.0,
+          "rhFlexors": 492.0,
+          "lhExtensors": 513.0,
+          "rhExtensors": 536.0,
+          "lhAdductors": 481.0,
+          "rhAdductors": 438.0,
+          "lhAbductors": 479.0,
+          "rhAbductors": 455.0,
+          "lhAddAbdRatio": 1.0,
+          "rhAddAbdRatio": 0.96,
+          "laPlantarflexors": 1026.0,
+          "raPlantarflexors": 1219.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 2,
+          "pelvicTilting": 3,
+          "scapularControl": 3,
+          "lumbopelvicControl": 2,
+          "trunkStability": 2,
+          "rotatoryStability": 2,
+          "totalScore": 17
+        },
+        "trunkEndurance": {
+          "flexors": 240.0,
+          "extensors": 180.0,
+          "leftLateral": 105.0,
+          "rightLateral": 105.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 37.9,
+          "reactiveStrengthIndex": 0.53
         }
       }
     },
@@ -785,6 +981,55 @@
           "lateralDisbalance": 12.2,
           "compositeDisbalance": 10.0
         }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 90.0,
+          "hipTotalRomR": 86.0,
+          "forwardReachingTest": 44.0,
+          "hamstrings90_90L": 14.0,
+          "hamstrings90_90R": 13.0,
+          "hipExtensionL": 5.0,
+          "hipExtensionR": 9.0,
+          "hipAbductionL": 4.0,
+          "hipAbductionR": 6.0,
+          "kneeFlexionL": 52.0,
+          "kneeFlexionR": 50.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 380.0,
+          "rhFlexors": 402.0,
+          "lhExtensors": 451.0,
+          "rhExtensors": 546.0,
+          "lhAdductors": 460.0,
+          "rhAdductors": 441.0,
+          "lhAbductors": 477.0,
+          "rhAbductors": 474.0,
+          "lhAddAbdRatio": 0.97,
+          "rhAddAbdRatio": 0.93,
+          "laPlantarflexors": 1435.0,
+          "raPlantarflexors": 1312.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 2,
+          "pelvicTilting": 2,
+          "scapularControl": 3,
+          "lumbopelvicControl": 3,
+          "trunkStability": 2,
+          "rotatoryStability": 1,
+          "totalScore": 16
+        },
+        "trunkEndurance": {
+          "flexors": 224.0,
+          "extensors": 110.0,
+          "leftLateral": 120.0,
+          "rightLateral": 110.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 49.8,
+          "reactiveStrengthIndex": 0.64
+        }
       }
     },
     "yBalance": {
@@ -957,6 +1202,55 @@
           "medialDisbalance": 1.7,
           "lateralDisbalance": 1.8,
           "compositeDisbalance": 0.4
+        }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 117.0,
+          "hipTotalRomR": 110.0,
+          "forwardReachingTest": 36.5,
+          "hamstrings90_90L": 10.0,
+          "hamstrings90_90R": 0.0,
+          "hipExtensionL": 12.0,
+          "hipExtensionR": 10.0,
+          "hipAbductionL": 4.0,
+          "hipAbductionR": 0.0,
+          "kneeFlexionL": 70.0,
+          "kneeFlexionR": 70.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 223.0,
+          "rhFlexors": 256.0,
+          "lhExtensors": 407.0,
+          "rhExtensors": 411.0,
+          "lhAdductors": 338.0,
+          "rhAdductors": 342.0,
+          "lhAbductors": 323.0,
+          "rhAbductors": 292.0,
+          "lhAddAbdRatio": 1.05,
+          "rhAddAbdRatio": 1.17,
+          "laPlantarflexors": 1414.0,
+          "raPlantarflexors": 1178.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 2,
+          "pelvicTilting": 3,
+          "scapularControl": 3,
+          "lumbopelvicControl": 2,
+          "trunkStability": 3,
+          "rotatoryStability": 2,
+          "totalScore": 18
+        },
+        "trunkEndurance": {
+          "flexors": 240.0,
+          "extensors": 180.0,
+          "leftLateral": 120.0,
+          "rightLateral": 120.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 38.1,
+          "reactiveStrengthIndex": 0.49
         }
       }
     },
@@ -1131,6 +1425,55 @@
           "lateralDisbalance": 0.0,
           "compositeDisbalance": 0.0
         }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 90.0,
+          "hipTotalRomR": 100.0,
+          "forwardReachingTest": 45.5,
+          "hamstrings90_90L": 0.0,
+          "hamstrings90_90R": 0.0,
+          "hipExtensionL": 20.0,
+          "hipExtensionR": 15.0,
+          "hipAbductionL": 3.0,
+          "hipAbductionR": 9.0,
+          "kneeFlexionL": 75.0,
+          "kneeFlexionR": 75.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 219.0,
+          "rhFlexors": 223.0,
+          "lhExtensors": 356.0,
+          "rhExtensors": 319.0,
+          "lhAdductors": 318.0,
+          "rhAdductors": 285.0,
+          "lhAbductors": 303.0,
+          "rhAbductors": 289.0,
+          "lhAddAbdRatio": 1.05,
+          "rhAddAbdRatio": 0.99,
+          "laPlantarflexors": 957.0,
+          "raPlantarflexors": 1086.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 3,
+          "pelvicTilting": 2,
+          "scapularControl": 2,
+          "lumbopelvicControl": 2,
+          "trunkStability": 3,
+          "rotatoryStability": 3,
+          "totalScore": 18
+        },
+        "trunkEndurance": {
+          "flexors": 224.0,
+          "extensors": 163.0,
+          "leftLateral": 103.0,
+          "rightLateral": 104.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 34.0,
+          "reactiveStrengthIndex": 0.46
+        }
       }
     },
     "yBalance": {
@@ -1303,6 +1646,55 @@
           "medialDisbalance": 8.7,
           "lateralDisbalance": 4.5,
           "compositeDisbalance": 0.0
+        }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 95.0,
+          "hipTotalRomR": 110.0,
+          "forwardReachingTest": 49.0,
+          "hamstrings90_90L": 0.0,
+          "hamstrings90_90R": 0.0,
+          "hipExtensionL": 18.0,
+          "hipExtensionR": 15.0,
+          "hipAbductionL": 12.0,
+          "hipAbductionR": 11.0,
+          "kneeFlexionL": 80.0,
+          "kneeFlexionR": 80.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 250.0,
+          "rhFlexors": 268.0,
+          "lhExtensors": 371.0,
+          "rhExtensors": 342.0,
+          "lhAdductors": 369.0,
+          "rhAdductors": 320.0,
+          "lhAbductors": 294.0,
+          "rhAbductors": 315.0,
+          "lhAddAbdRatio": 1.25,
+          "rhAddAbdRatio": 1.18,
+          "laPlantarflexors": 1170.0,
+          "raPlantarflexors": 986.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 2,
+          "pelvicTilting": 3,
+          "scapularControl": 2,
+          "lumbopelvicControl": 3,
+          "trunkStability": 3,
+          "rotatoryStability": 3,
+          "totalScore": 19
+        },
+        "trunkEndurance": {
+          "flexors": 224.0,
+          "extensors": 163.0,
+          "leftLateral": 103.0,
+          "rightLateral": 104.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 34.0,
+          "reactiveStrengthIndex": 0.52
         }
       }
     },
@@ -1477,6 +1869,55 @@
           "lateralDisbalance": 2.0,
           "compositeDisbalance": 1.0
         }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 85.0,
+          "hipTotalRomR": 75.0,
+          "forwardReachingTest": 42.5,
+          "hamstrings90_90L": 10.0,
+          "hamstrings90_90R": 4.0,
+          "hipExtensionL": 0.0,
+          "hipExtensionR": 0.0,
+          "hipAbductionL": 0.0,
+          "hipAbductionR": 10.0,
+          "kneeFlexionL": 60.0,
+          "kneeFlexionR": 64.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 260.0,
+          "rhFlexors": 240.0,
+          "lhExtensors": 430.0,
+          "rhExtensors": 369.0,
+          "lhAdductors": 353.0,
+          "rhAdductors": 367.0,
+          "lhAbductors": 314.0,
+          "rhAbductors": 311.0,
+          "lhAddAbdRatio": 1.12,
+          "rhAddAbdRatio": 1.18,
+          "laPlantarflexors": 995.0,
+          "raPlantarflexors": 1017.0
+        },
+        "functionalMovement": {
+          "deepSquat": 2,
+          "singleLegSquat": 2,
+          "pelvicTilting": 3,
+          "scapularControl": 2,
+          "lumbopelvicControl": 2,
+          "trunkStability": 2,
+          "rotatoryStability": 2,
+          "totalScore": 15
+        },
+        "trunkEndurance": {
+          "flexors": 226.0,
+          "extensors": 165.0,
+          "leftLateral": 120.0,
+          "rightLateral": 120.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 42.8,
+          "reactiveStrengthIndex": 0.76
+        }
       }
     },
     "yBalance": {
@@ -1649,6 +2090,55 @@
           "medialDisbalance": 6.3,
           "lateralDisbalance": 0.0,
           "compositeDisbalance": 2.0
+        }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 105.0,
+          "hipTotalRomR": 110.0,
+          "forwardReachingTest": 30.0,
+          "hamstrings90_90L": 40.0,
+          "hamstrings90_90R": 30.0,
+          "hipExtensionL": 15.0,
+          "hipExtensionR": 10.0,
+          "hipAbductionL": 0.0,
+          "hipAbductionR": 5.0,
+          "kneeFlexionL": 60.0,
+          "kneeFlexionR": 60.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 230.0,
+          "rhFlexors": 233.0,
+          "lhExtensors": 297.0,
+          "rhExtensors": 422.0,
+          "lhAdductors": 301.0,
+          "rhAdductors": 326.0,
+          "lhAbductors": 289.0,
+          "rhAbductors": 258.0,
+          "lhAddAbdRatio": 1.04,
+          "rhAddAbdRatio": 1.26,
+          "laPlantarflexors": 1195.0,
+          "raPlantarflexors": 1156.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 2,
+          "pelvicTilting": 3,
+          "scapularControl": 2,
+          "lumbopelvicControl": 2,
+          "trunkStability": 2,
+          "rotatoryStability": 3,
+          "totalScore": 17
+        },
+        "trunkEndurance": {
+          "flexors": 240.0,
+          "extensors": 150.0,
+          "leftLateral": 120.0,
+          "rightLateral": 120.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 25.7,
+          "reactiveStrengthIndex": 0.32
         }
       }
     },
@@ -1823,6 +2313,55 @@
           "lateralDisbalance": 0.0,
           "compositeDisbalance": 1.0
         }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 105.0,
+          "hipTotalRomR": 110.0,
+          "forwardReachingTest": 38.5,
+          "hamstrings90_90L": 30.0,
+          "hamstrings90_90R": 40.0,
+          "hipExtensionL": 20.0,
+          "hipExtensionR": 20.0,
+          "hipAbductionL": 4.0,
+          "hipAbductionR": 0.0,
+          "kneeFlexionL": 40.0,
+          "kneeFlexionR": 45.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 185.0,
+          "rhFlexors": 217.0,
+          "lhExtensors": 225.0,
+          "rhExtensors": 276.0,
+          "lhAdductors": 192.0,
+          "rhAdductors": 190.0,
+          "lhAbductors": 225.0,
+          "rhAbductors": 228.0,
+          "lhAddAbdRatio": 1.0,
+          "rhAddAbdRatio": 1.0,
+          "laPlantarflexors": 692.0,
+          "raPlantarflexors": 830.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 2,
+          "pelvicTilting": 3,
+          "scapularControl": 2,
+          "lumbopelvicControl": 3,
+          "trunkStability": 2,
+          "rotatoryStability": 2,
+          "totalScore": 17
+        },
+        "trunkEndurance": {
+          "flexors": 240.0,
+          "extensors": 180.0,
+          "leftLateral": 120.0,
+          "rightLateral": 120.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 31.1,
+          "reactiveStrengthIndex": 0.49
+        }
       }
     },
     "yBalance": {
@@ -1995,6 +2534,55 @@
           "medialDisbalance": 3.5,
           "lateralDisbalance": 2.3,
           "compositeDisbalance": 1.0
+        }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 100.0,
+          "hipTotalRomR": 100.0,
+          "forwardReachingTest": 43.0,
+          "hamstrings90_90L": 25.0,
+          "hamstrings90_90R": 23.0,
+          "hipExtensionL": 8.0,
+          "hipExtensionR": 13.0,
+          "hipAbductionL": 11.0,
+          "hipAbductionR": 4.0,
+          "kneeFlexionL": 60.0,
+          "kneeFlexionR": 60.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 296.0,
+          "rhFlexors": 273.0,
+          "lhExtensors": 226.0,
+          "rhExtensors": 254.0,
+          "lhAdductors": 340.0,
+          "rhAdductors": 299.0,
+          "lhAbductors": 320.0,
+          "rhAbductors": 309.0,
+          "lhAddAbdRatio": 1.06,
+          "rhAddAbdRatio": 0.98,
+          "laPlantarflexors": 924.0,
+          "raPlantarflexors": 832.0
+        },
+        "functionalMovement": {
+          "deepSquat": 2,
+          "singleLegSquat": 3,
+          "pelvicTilting": 3,
+          "scapularControl": 3,
+          "lumbopelvicControl": 3,
+          "trunkStability": 3,
+          "rotatoryStability": 2,
+          "totalScore": 19
+        },
+        "trunkEndurance": {
+          "flexors": 240.0,
+          "extensors": 180.0,
+          "leftLateral": 120.0,
+          "rightLateral": 120.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 40.4,
+          "reactiveStrengthIndex": 0.44
         }
       }
     },
@@ -2169,6 +2757,55 @@
           "lateralDisbalance": 2.2,
           "compositeDisbalance": 0.0
         }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 80.0,
+          "hipTotalRomR": 80.0,
+          "forwardReachingTest": 32.5,
+          "hamstrings90_90L": 52.0,
+          "hamstrings90_90R": 55.0,
+          "hipExtensionL": 10.0,
+          "hipExtensionR": 10.0,
+          "hipAbductionL": 2.0,
+          "hipAbductionR": 0.0,
+          "kneeFlexionL": 80.0,
+          "kneeFlexionR": 80.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 299.0,
+          "rhFlexors": 324.0,
+          "lhExtensors": 325.0,
+          "rhExtensors": 340.0,
+          "lhAdductors": 322.0,
+          "rhAdductors": 337.0,
+          "lhAbductors": 284.0,
+          "rhAbductors": 264.0,
+          "lhAddAbdRatio": 1.13,
+          "rhAddAbdRatio": 1.28,
+          "laPlantarflexors": 1066.0,
+          "raPlantarflexors": 1065.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 2,
+          "pelvicTilting": 3,
+          "scapularControl": 3,
+          "lumbopelvicControl": 3,
+          "trunkStability": 2,
+          "rotatoryStability": 2,
+          "totalScore": 18
+        },
+        "trunkEndurance": {
+          "flexors": 240.0,
+          "extensors": 163.0,
+          "leftLateral": 120.0,
+          "rightLateral": 120.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 32.2,
+          "reactiveStrengthIndex": 0.37
+        }
       }
     },
     "yBalance": {
@@ -2249,523 +2886,451 @@
     }
   },
   {
-    "id": 14,
-    "name": "Ng Sum Lui",
+    "id": 1014,
+    "name": "Ng Pak Hang",
     "gender": "Male",
     "category": "Endurance",
     "group": "LD",
     "data": {
       "2025": {
         "jointROM": {
-          "hipTotalRomL": 89.0,
-          "hipTotalRomR": 90.0,
-          "forwardReachingTest": 37.0
+          "hipTotalRomL": null,
+          "hipTotalRomR": null,
+          "forwardReachingTest": null,
+          "hamstrings90_90L": null,
+          "hamstrings90_90R": null,
+          "hipExtensionL": null,
+          "hipExtensionR": null,
+          "hipAbductionL": null,
+          "hipAbductionR": null,
+          "kneeFlexionL": null,
+          "kneeFlexionR": null
         },
         "isometricStrength": {
-          "lhFlexors": 256.0,
-          "rhFlexors": 240.0,
-          "lhExtensors": 207.0,
-          "rhExtensors": 267.0,
-          "lhAdductors": 358.0,
-          "rhAdductors": 349.0,
-          "lhAbductors": 255.0,
-          "rhAbductors": 252.0,
-          "laPlantarflexors": 773.0,
-          "raPlantarflexors": 1072.0,
-          "lhAddAbdRatio": 1.4,
-          "rhAddAbdRatio": 1.38
+          "lhFlexors": null,
+          "rhFlexors": null,
+          "lhExtensors": null,
+          "rhExtensors": null,
+          "lhAdductors": null,
+          "rhAdductors": null,
+          "lhAbductors": null,
+          "rhAbductors": null,
+          "laPlantarflexors": null,
+          "raPlantarflexors": null,
+          "lhAddAbdRatio": null,
+          "rhAddAbdRatio": null
         },
         "functionalMovement": {
-          "totalScore": 20
+          "deepSquat": null,
+          "singleLegSquat": null,
+          "pelvicTilting": null,
+          "scapularControl": null,
+          "lumbopelvicControl": null,
+          "trunkStability": null,
+          "rotatoryStability": null,
+          "totalScore": null
         },
         "trunkEndurance": {
-          "flexors": 240.0,
-          "extensors": 180.0,
-          "leftLateral": 120.0,
-          "rightLateral": 120.0
-        },
-        "yBalance": {
-          "anteriorReach": 82.2,
-          "medialReach": 125.6,
-          "lateralReach": 126.7,
-          "rAnteriorReach": 75.6,
-          "rMedialReach": 125.6,
-          "rLateralReach": 125.6,
-          "compositeScore": 109.0,
-          "rCompositeScore": 112.0,
-          "anteriorDisbalance": 6.6,
-          "medialDisbalance": 0.0,
-          "lateralDisbalance": 1.1,
-          "compositeDisbalance": 3.0
+          "flexors": null,
+          "extensors": null,
+          "leftLateral": null,
+          "rightLateral": null
         }
       },
       "2026": {
         "jointROM": {
-          "hipTotalRomL": 90.0,
-          "hipTotalRomR": 90.0,
-          "forwardReachingTest": 38.5
+          "hipTotalRomL": null,
+          "hipTotalRomR": null,
+          "forwardReachingTest": null,
+          "hamstrings90_90L": null,
+          "hamstrings90_90R": null,
+          "hipExtensionL": null,
+          "hipExtensionR": null,
+          "hipAbductionL": null,
+          "hipAbductionR": null,
+          "kneeFlexionL": null,
+          "kneeFlexionR": null
         },
         "isometricStrength": {
-          "lhFlexors": 297.0,
-          "rhFlexors": 300.0,
-          "lhExtensors": 264.0,
-          "rhExtensors": 311.0,
-          "lhAdductors": 353.0,
-          "rhAdductors": 354.0,
-          "lhAbductors": 261.0,
-          "rhAbductors": 247.0,
-          "laPlantarflexors": 976.0,
-          "raPlantarflexors": 1309.0,
-          "lhAddAbdRatio": 1.35,
-          "rhAddAbdRatio": 1.43
+          "lhFlexors": null,
+          "rhFlexors": null,
+          "lhExtensors": null,
+          "rhExtensors": null,
+          "lhAdductors": null,
+          "rhAdductors": null,
+          "lhAbductors": null,
+          "rhAbductors": null,
+          "laPlantarflexors": null,
+          "raPlantarflexors": null,
+          "lhAddAbdRatio": null,
+          "rhAddAbdRatio": null
         },
         "functionalMovement": {
-          "totalScore": 19
+          "deepSquat": null,
+          "singleLegSquat": null,
+          "pelvicTilting": null,
+          "scapularControl": null,
+          "lumbopelvicControl": null,
+          "trunkStability": null,
+          "rotatoryStability": null,
+          "totalScore": null
         },
         "trunkEndurance": {
-          "flexors": 240.0,
-          "extensors": 180.0,
-          "leftLateral": 120.0,
-          "rightLateral": 120.0
-        },
-        "yBalance": {
-          "anteriorReach": 73.9,
-          "medialReach": 120.5,
-          "lateralReach": 127.3,
-          "rAnteriorReach": 75.0,
-          "rMedialReach": 119.3,
-          "rLateralReach": 130.7,
-          "compositeScore": 113.0,
-          "rCompositeScore": 112.0,
-          "anteriorDisbalance": 0.0,
-          "medialDisbalance": 2.3,
-          "lateralDisbalance": 3.3,
-          "compositeDisbalance": 1.0
-        }
-      }
-    },
-    "yBalance": {
-      "2026": {
-        "anterior": 73.9,
-        "medial": 120.5,
-        "lateral": 127.3,
-        "rightAnterior": 75.0,
-        "rightMedial": 119.3,
-        "rightLateral": 130.7,
-        "leftComposite": 113.0,
-        "rightComposite": 112.0,
-        "anteriorDisbalance": 0.0,
-        "medialDisbalance": 2.3,
-        "lateralDisbalance": 3.3,
-        "compositeDisbalance": 1.0
-      },
-      "2025": {
-        "anterior": 82.2,
-        "medial": 125.6,
-        "lateral": 126.7,
-        "rightAnterior": 75.6,
-        "rightMedial": 125.6,
-        "rightLateral": 125.6,
-        "leftComposite": 109.0,
-        "rightComposite": 112.0,
-        "anteriorDisbalance": 6.6,
-        "medialDisbalance": 0.0,
-        "lateralDisbalance": 1.1,
-        "compositeDisbalance": 3.0
-      }
-    },
-    "isokinetic": {
-      "2026": {
-        "speed60": {
-          "lExtensors": 134.0,
-          "rExtensors": 128.0,
-          "lFlexors": 67.0,
-          "rFlexors": 72.0,
-          "lHQRatio": 50.0,
-          "rHQRatio": 56.0
-        },
-        "speed180": {
-          "lExtensors": 97.0,
-          "rExtensors": 104.0,
-          "lFlexors": 63.0,
-          "rFlexors": 63.0
-        },
-        "speed240": {
-          "lExtensors": 76.0,
-          "rExtensors": 85.0,
-          "lFlexors": 59.0,
-          "rFlexors": 65.0
+          "flexors": null,
+          "extensors": null,
+          "leftLateral": null,
+          "rightLateral": null
         }
       },
-      "2025": {
-        "speed60": {
-          "lExtensors": 130.0,
-          "rExtensors": 127.0,
-          "lFlexors": 88.0,
-          "rFlexors": 86.0,
-          "lHQRatio": 67.7,
-          "rHQRatio": 67.7
-        },
-        "speed180": {
-          "lExtensors": 83.0,
-          "rExtensors": 89.0,
-          "lFlexors": 66.0,
-          "rFlexors": 65.0
-        },
-        "speed240": {
-          "lExtensors": 71.0,
-          "rExtensors": 78.0,
-          "lFlexors": 62.0,
-          "rFlexors": 55.0
-        }
-      }
-    }
-  },
-  {
-    "id": 15,
-    "name": "Liang King Hung",
-    "gender": "Male",
-    "category": "Endurance",
-    "group": "LD",
-    "data": {
-      "2025": {
+      "2027": {
         "jointROM": {
-          "hipTotalRomL": 90.0,
-          "hipTotalRomR": 85.0,
-          "forwardReachingTest": 44.0
+          "hipTotalRomL": 95.0,
+          "hipTotalRomR": 92.0,
+          "forwardReachingTest": 35.0,
+          "hamstrings90_90L": 15.0,
+          "hamstrings90_90R": 16.0,
+          "hipExtensionL": 15.0,
+          "hipExtensionR": 15.0,
+          "hipAbductionL": 4.0,
+          "hipAbductionR": 5.0,
+          "kneeFlexionL": 65.0,
+          "kneeFlexionR": 65.0
         },
         "isometricStrength": {
-          "lhFlexors": 248.0,
-          "rhFlexors": 251.0,
-          "lhExtensors": 408.0,
-          "rhExtensors": 394.0,
+          "lhFlexors": 338.0,
+          "rhFlexors": 319.0,
+          "lhExtensors": 238.0,
+          "rhExtensors": 270.0,
           "lhAdductors": 332.0,
-          "rhAdductors": 358.0,
-          "lhAbductors": 313.0,
-          "rhAbductors": 320.0,
-          "laPlantarflexors": 896.0,
-          "raPlantarflexors": 1028.0,
-          "lhAddAbdRatio": 1.06,
-          "rhAddAbdRatio": 1.12
+          "rhAdductors": 360.0,
+          "lhAbductors": 369.0,
+          "rhAbductors": 410.0,
+          "lhAddAbdRatio": 0.9,
+          "rhAddAbdRatio": 0.88,
+          "laPlantarflexors": 1129.0,
+          "raPlantarflexors": 1164.0
         },
         "functionalMovement": {
-          "totalScore": 19
+          "deepSquat": 2,
+          "singleLegSquat": 3,
+          "pelvicTilting": 2,
+          "scapularControl": 3,
+          "lumbopelvicControl": 2,
+          "trunkStability": 3,
+          "rotatoryStability": 2,
+          "totalScore": 17
         },
         "trunkEndurance": {
-          "flexors": 240.0,
-          "extensors": 143.0,
-          "leftLateral": 120.0,
-          "rightLateral": 120.0
+          "flexors": 224.0,
+          "extensors": 164.0,
+          "leftLateral": 104.0,
+          "rightLateral": 105.0
         },
-        "yBalance": {
-          "anteriorReach": 80.7,
-          "medialReach": 121.6,
-          "lateralReach": 122.7,
-          "rAnteriorReach": 80.7,
-          "rMedialReach": 126.1,
-          "rLateralReach": 127.3,
-          "compositeScore": 108.0,
-          "rCompositeScore": 105.0,
-          "anteriorDisbalance": 0.0,
-          "medialDisbalance": 4.5,
-          "lateralDisbalance": 4.6,
-          "compositeDisbalance": 3.0
-        }
-      },
-      "2026": {
-        "jointROM": {
-          "hipTotalRomL": 90.0,
-          "hipTotalRomR": 90.0,
-          "forwardReachingTest": 44.0
-        },
-        "isometricStrength": {
-          "lhFlexors": 270.0,
-          "rhFlexors": 230.0,
-          "lhExtensors": 383.0,
-          "rhExtensors": 322.0,
-          "lhAdductors": 346.0,
-          "rhAdductors": 349.0,
-          "lhAbductors": 360.0,
-          "rhAbductors": 295.0,
-          "laPlantarflexors": 817.0,
-          "raPlantarflexors": 901.0,
-          "lhAddAbdRatio": 0.96,
-          "rhAddAbdRatio": 1.18
-        },
-        "functionalMovement": {
-          "totalScore": 19
-        },
-        "trunkEndurance": {
-          "flexors": 240.0,
-          "extensors": 180.0,
-          "leftLateral": 120.0,
-          "rightLateral": 120.0
-        },
-        "yBalance": {
-          "anteriorReach": 63.3,
-          "medialReach": 122.2,
-          "lateralReach": 120.0,
-          "rAnteriorReach": 68.9,
-          "rMedialReach": 115.6,
-          "rLateralReach": 120.0,
-          "compositeScore": 108.0,
-          "rCompositeScore": 109.0,
-          "anteriorDisbalance": 2.2,
-          "medialDisbalance": 0.0,
-          "lateralDisbalance": 0.0,
-          "compositeDisbalance": 1.0
+        "counterMovementJump": {
+          "jumpHeight": 34.8,
+          "reactiveStrengthIndex": 0.35
         }
       }
     },
-    "yBalance": {
-      "2026": {
-        "anterior": 63.3,
-        "medial": 122.2,
-        "lateral": 120.0,
-        "rightAnterior": 68.9,
-        "rightMedial": 115.6,
-        "rightLateral": 120.0,
-        "leftComposite": 108.0,
-        "rightComposite": 109.0,
-        "anteriorDisbalance": 2.2,
-        "medialDisbalance": 0.0,
-        "lateralDisbalance": 0.0,
-        "compositeDisbalance": 1.0
-      },
-      "2025": {
-        "anterior": 80.7,
-        "medial": 121.6,
-        "lateral": 122.7,
-        "rightAnterior": 80.7,
-        "rightMedial": 126.1,
-        "rightLateral": 127.3,
-        "leftComposite": 108.0,
-        "rightComposite": 105.0,
-        "anteriorDisbalance": 0.0,
-        "medialDisbalance": 4.5,
-        "lateralDisbalance": 4.6,
-        "compositeDisbalance": 3.0
-      }
-    },
-    "isokinetic": {
-      "2026": {
-        "speed60": {
-          "lExtensors": 131.0,
-          "rExtensors": 124.0,
-          "lFlexors": 67.0,
-          "rFlexors": 70.0,
-          "lHQRatio": 51.0,
-          "rHQRatio": 56.0
-        },
-        "speed180": {
-          "lExtensors": 71.0,
-          "rExtensors": 88.0,
-          "lFlexors": 48.0,
-          "rFlexors": 51.0
-        },
-        "speed240": {
-          "lExtensors": 59.0,
-          "rExtensors": 83.0,
-          "lFlexors": 46.0,
-          "rFlexors": 48.0
-        }
-      },
-      "2025": {
-        "speed60": {
-          "lExtensors": 139.0,
-          "rExtensors": 139.0,
-          "lFlexors": 68.0,
-          "rFlexors": 79.0,
-          "lHQRatio": 48.9,
-          "rHQRatio": 56.8
-        },
-        "speed180": {
-          "lExtensors": 83.0,
-          "rExtensors": 86.0,
-          "lFlexors": 42.0,
-          "rFlexors": 49.0
-        },
-        "speed240": {
-          "lExtensors": 68.0,
-          "rExtensors": 68.0,
-          "lFlexors": 40.0,
-          "rFlexors": 42.0
-        }
-      }
-    }
+    "yBalance": {}
   },
   {
-    "id": 16,
-    "name": "Lau Joseph",
+    "id": 1015,
+    "name": "Lee Yan Ho",
     "gender": "Male",
     "category": "Endurance",
     "group": "LD",
     "data": {
       "2025": {
         "jointROM": {
-          "hipTotalRomL": 90.0,
-          "hipTotalRomR": 90.0,
-          "forwardReachingTest": 40.5
+          "hipTotalRomL": null,
+          "hipTotalRomR": null,
+          "forwardReachingTest": null,
+          "hamstrings90_90L": null,
+          "hamstrings90_90R": null,
+          "hipExtensionL": null,
+          "hipExtensionR": null,
+          "hipAbductionL": null,
+          "hipAbductionR": null,
+          "kneeFlexionL": null,
+          "kneeFlexionR": null
         },
         "isometricStrength": {
-          "lhFlexors": 208.0,
-          "rhFlexors": 202.0,
-          "lhExtensors": 330.0,
-          "rhExtensors": 268.0,
-          "lhAdductors": 355.0,
-          "rhAdductors": 334.0,
-          "lhAbductors": 324.0,
-          "rhAbductors": 328.0,
-          "laPlantarflexors": 920.0,
-          "raPlantarflexors": 941.0,
-          "lhAddAbdRatio": 0.91,
-          "rhAddAbdRatio": 0.98
+          "lhFlexors": null,
+          "rhFlexors": null,
+          "lhExtensors": null,
+          "rhExtensors": null,
+          "lhAdductors": null,
+          "rhAdductors": null,
+          "lhAbductors": null,
+          "rhAbductors": null,
+          "laPlantarflexors": null,
+          "raPlantarflexors": null,
+          "lhAddAbdRatio": null,
+          "rhAddAbdRatio": null
         },
         "functionalMovement": {
-          "totalScore": 17
+          "deepSquat": null,
+          "singleLegSquat": null,
+          "pelvicTilting": null,
+          "scapularControl": null,
+          "lumbopelvicControl": null,
+          "trunkStability": null,
+          "rotatoryStability": null,
+          "totalScore": null
         },
         "trunkEndurance": {
-          "flexors": 240.0,
-          "extensors": 180.0,
-          "leftLateral": 120.0,
-          "rightLateral": 120.0
-        },
-        "yBalance": {
-          "anteriorReach": 74.4,
-          "medialReach": 117.8,
-          "lateralReach": 116.7,
-          "rAnteriorReach": 75.6,
-          "rMedialReach": 125.6,
-          "rLateralReach": 124.4,
-          "compositeScore": 103.0,
-          "rCompositeScore": 108.0,
-          "anteriorDisbalance": 1.2,
-          "medialDisbalance": 7.8,
-          "lateralDisbalance": 7.7,
-          "compositeDisbalance": 5.0
+          "flexors": null,
+          "extensors": null,
+          "leftLateral": null,
+          "rightLateral": null
         }
       },
       "2026": {
         "jointROM": {
-          "hipTotalRomL": 85.0,
-          "hipTotalRomR": 85.0,
-          "forwardReachingTest": 36.0
+          "hipTotalRomL": null,
+          "hipTotalRomR": null,
+          "forwardReachingTest": null,
+          "hamstrings90_90L": null,
+          "hamstrings90_90R": null,
+          "hipExtensionL": null,
+          "hipExtensionR": null,
+          "hipAbductionL": null,
+          "hipAbductionR": null,
+          "kneeFlexionL": null,
+          "kneeFlexionR": null
         },
         "isometricStrength": {
-          "lhFlexors": 280.0,
-          "rhFlexors": 212.0,
-          "lhExtensors": 263.0,
-          "rhExtensors": 259.0,
-          "lhAdductors": 298.0,
-          "rhAdductors": 292.0,
-          "lhAbductors": 318.0,
-          "rhAbductors": 306.0,
-          "laPlantarflexors": 720.0,
-          "raPlantarflexors": 632.0,
-          "lhAddAbdRatio": 0.94,
-          "rhAddAbdRatio": 0.95
+          "lhFlexors": null,
+          "rhFlexors": null,
+          "lhExtensors": null,
+          "rhExtensors": null,
+          "lhAdductors": null,
+          "rhAdductors": null,
+          "lhAbductors": null,
+          "rhAbductors": null,
+          "laPlantarflexors": null,
+          "raPlantarflexors": null,
+          "lhAddAbdRatio": null,
+          "rhAddAbdRatio": null
         },
         "functionalMovement": {
+          "deepSquat": null,
+          "singleLegSquat": null,
+          "pelvicTilting": null,
+          "scapularControl": null,
+          "lumbopelvicControl": null,
+          "trunkStability": null,
+          "rotatoryStability": null,
+          "totalScore": null
+        },
+        "trunkEndurance": {
+          "flexors": null,
+          "extensors": null,
+          "leftLateral": null,
+          "rightLateral": null
+        }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 72.0,
+          "hipTotalRomR": 74.0,
+          "forwardReachingTest": 36.5,
+          "hamstrings90_90L": 7.0,
+          "hamstrings90_90R": 15.0,
+          "hipExtensionL": 20.0,
+          "hipExtensionR": 20.0,
+          "hipAbductionL": 0.0,
+          "hipAbductionR": 0.0,
+          "kneeFlexionL": 80.0,
+          "kneeFlexionR": 80.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 454.0,
+          "rhFlexors": 376.0,
+          "lhExtensors": 568.0,
+          "rhExtensors": 526.0,
+          "lhAdductors": 325.0,
+          "rhAdductors": 299.0,
+          "lhAbductors": 386.0,
+          "rhAbductors": 367.0,
+          "lhAddAbdRatio": 0.84,
+          "rhAddAbdRatio": 0.81,
+          "laPlantarflexors": 840.0,
+          "raPlantarflexors": 964.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 3,
+          "pelvicTilting": 2,
+          "scapularControl": 2,
+          "lumbopelvicControl": 2,
+          "trunkStability": 3,
+          "rotatoryStability": 2,
           "totalScore": 17
         },
         "trunkEndurance": {
           "flexors": 240.0,
           "extensors": 180.0,
           "leftLateral": 120.0,
-          "rightLateral": 120.0
+          "rightLateral": 90.0
         },
-        "yBalance": {
-          "anteriorReach": 83.5,
-          "medialReach": 131.9,
-          "lateralReach": 133.0,
-          "rAnteriorReach": 78.0,
-          "rMedialReach": 116.5,
-          "rLateralReach": 123.1,
-          "compositeScore": 102.0,
-          "rCompositeScore": 107.0,
-          "anteriorDisbalance": 3.4,
-          "medialDisbalance": 10.0,
-          "lateralDisbalance": 3.3,
-          "compositeDisbalance": 5.0
+        "counterMovementJump": {
+          "jumpHeight": 37.8,
+          "reactiveStrengthIndex": 0.36
         }
       }
     },
-    "yBalance": {
-      "2026": {
-        "anterior": 83.5,
-        "medial": 131.9,
-        "lateral": 133.0,
-        "rightAnterior": 78.0,
-        "rightMedial": 116.5,
-        "rightLateral": 123.1,
-        "leftComposite": 102.0,
-        "rightComposite": 107.0,
-        "anteriorDisbalance": 3.4,
-        "medialDisbalance": 10.0,
-        "lateralDisbalance": 3.3,
-        "compositeDisbalance": 5.0
-      },
+    "yBalance": {}
+  },
+  {
+    "id": 1016,
+    "name": "Yip Hon Man",
+    "gender": "Male",
+    "category": "Endurance",
+    "group": "LD",
+    "data": {
       "2025": {
-        "anterior": 74.4,
-        "medial": 117.8,
-        "lateral": 116.7,
-        "rightAnterior": 75.6,
-        "rightMedial": 125.6,
-        "rightLateral": 124.4,
-        "leftComposite": 103.0,
-        "rightComposite": 108.0,
-        "anteriorDisbalance": 1.2,
-        "medialDisbalance": 7.8,
-        "lateralDisbalance": 7.7,
-        "compositeDisbalance": 5.0
+        "jointROM": {
+          "hipTotalRomL": null,
+          "hipTotalRomR": null,
+          "forwardReachingTest": null,
+          "hamstrings90_90L": null,
+          "hamstrings90_90R": null,
+          "hipExtensionL": null,
+          "hipExtensionR": null,
+          "hipAbductionL": null,
+          "hipAbductionR": null,
+          "kneeFlexionL": null,
+          "kneeFlexionR": null
+        },
+        "isometricStrength": {
+          "lhFlexors": null,
+          "rhFlexors": null,
+          "lhExtensors": null,
+          "rhExtensors": null,
+          "lhAdductors": null,
+          "rhAdductors": null,
+          "lhAbductors": null,
+          "rhAbductors": null,
+          "laPlantarflexors": null,
+          "raPlantarflexors": null,
+          "lhAddAbdRatio": null,
+          "rhAddAbdRatio": null
+        },
+        "functionalMovement": {
+          "deepSquat": null,
+          "singleLegSquat": null,
+          "pelvicTilting": null,
+          "scapularControl": null,
+          "lumbopelvicControl": null,
+          "trunkStability": null,
+          "rotatoryStability": null,
+          "totalScore": null
+        },
+        "trunkEndurance": {
+          "flexors": null,
+          "extensors": null,
+          "leftLateral": null,
+          "rightLateral": null
+        }
+      },
+      "2026": {
+        "jointROM": {
+          "hipTotalRomL": null,
+          "hipTotalRomR": null,
+          "forwardReachingTest": null,
+          "hamstrings90_90L": null,
+          "hamstrings90_90R": null,
+          "hipExtensionL": null,
+          "hipExtensionR": null,
+          "hipAbductionL": null,
+          "hipAbductionR": null,
+          "kneeFlexionL": null,
+          "kneeFlexionR": null
+        },
+        "isometricStrength": {
+          "lhFlexors": null,
+          "rhFlexors": null,
+          "lhExtensors": null,
+          "rhExtensors": null,
+          "lhAdductors": null,
+          "rhAdductors": null,
+          "lhAbductors": null,
+          "rhAbductors": null,
+          "laPlantarflexors": null,
+          "raPlantarflexors": null,
+          "lhAddAbdRatio": null,
+          "rhAddAbdRatio": null
+        },
+        "functionalMovement": {
+          "deepSquat": null,
+          "singleLegSquat": null,
+          "pelvicTilting": null,
+          "scapularControl": null,
+          "lumbopelvicControl": null,
+          "trunkStability": null,
+          "rotatoryStability": null,
+          "totalScore": null
+        },
+        "trunkEndurance": {
+          "flexors": null,
+          "extensors": null,
+          "leftLateral": null,
+          "rightLateral": null
+        }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 95.0,
+          "hipTotalRomR": 90.0,
+          "forwardReachingTest": 42.5,
+          "hamstrings90_90L": 20.0,
+          "hamstrings90_90R": 15.0,
+          "hipExtensionL": 20.0,
+          "hipExtensionR": 20.0,
+          "hipAbductionL": 5.0,
+          "hipAbductionR": 5.0,
+          "kneeFlexionL": 90.0,
+          "kneeFlexionR": 90.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 430.0,
+          "rhFlexors": 429.0,
+          "lhExtensors": 595.0,
+          "rhExtensors": 525.0,
+          "lhAdductors": 322.0,
+          "rhAdductors": 332.0,
+          "lhAbductors": 341.0,
+          "rhAbductors": 360.0,
+          "lhAddAbdRatio": 0.94,
+          "rhAddAbdRatio": 0.92,
+          "laPlantarflexors": 766.0,
+          "raPlantarflexors": 817.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 2,
+          "pelvicTilting": 2,
+          "scapularControl": 3,
+          "lumbopelvicControl": 2,
+          "trunkStability": 3,
+          "rotatoryStability": 2,
+          "totalScore": 17
+        },
+        "trunkEndurance": {
+          "flexors": 240.0,
+          "extensors": 180.0,
+          "leftLateral": 49.0,
+          "rightLateral": 40.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 32.2,
+          "reactiveStrengthIndex": 0.31
+        }
       }
     },
-    "isokinetic": {
-      "2026": {
-        "speed60": {
-          "lExtensors": 111.0,
-          "rExtensors": 114.0,
-          "lFlexors": 54.0,
-          "rFlexors": 55.0,
-          "lHQRatio": 49.0,
-          "rHQRatio": 48.0
-        },
-        "speed180": {
-          "lExtensors": 88.0,
-          "rExtensors": 88.0,
-          "lFlexors": 46.0,
-          "rFlexors": 49.0
-        },
-        "speed240": {
-          "lExtensors": 76.0,
-          "rExtensors": 83.0,
-          "lFlexors": 49.0,
-          "rFlexors": 46.0
-        }
-      },
-      "2025": {
-        "speed60": {
-          "lExtensors": 146.0,
-          "rExtensors": 135.0,
-          "lFlexors": 50.0,
-          "rFlexors": 60.0,
-          "lHQRatio": 34.2,
-          "rHQRatio": 44.4
-        },
-        "speed180": {
-          "lExtensors": 99.0,
-          "rExtensors": 98.0,
-          "lFlexors": 53.0,
-          "rFlexors": 51.0
-        },
-        "speed240": {
-          "lExtensors": 76.0,
-          "rExtensors": 85.0,
-          "lFlexors": 50.0,
-          "rFlexors": 44.0
-        }
-      }
-    }
+    "yBalance": {}
   },
   {
     "id": 17,
@@ -2860,6 +3425,55 @@
           "medialDisbalance": 7.0,
           "lateralDisbalance": 3.5,
           "compositeDisbalance": 0.0
+        }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 79.0,
+          "hipTotalRomR": 73.0,
+          "forwardReachingTest": null,
+          "hamstrings90_90L": 25.0,
+          "hamstrings90_90R": 25.0,
+          "hipExtensionL": 25.0,
+          "hipExtensionR": 25.0,
+          "hipAbductionL": 10.0,
+          "hipAbductionR": 10.0,
+          "kneeFlexionL": 60.0,
+          "kneeFlexionR": 60.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 332.0,
+          "rhFlexors": 336.0,
+          "lhExtensors": 606.0,
+          "rhExtensors": 549.0,
+          "lhAdductors": 322.0,
+          "rhAdductors": 322.0,
+          "lhAbductors": 368.0,
+          "rhAbductors": 383.0,
+          "lhAddAbdRatio": 0.88,
+          "rhAddAbdRatio": 0.84,
+          "laPlantarflexors": 796.0,
+          "raPlantarflexors": 807.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 3,
+          "pelvicTilting": 1,
+          "scapularControl": 2,
+          "lumbopelvicControl": 3,
+          "trunkStability": 3,
+          "rotatoryStability": 2,
+          "totalScore": 17
+        },
+        "trunkEndurance": {
+          "flexors": 240.0,
+          "extensors": 166.0,
+          "leftLateral": 105.0,
+          "rightLateral": 105.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 31.7,
+          "reactiveStrengthIndex": 0.35
         }
       }
     },
@@ -3034,6 +3648,55 @@
           "lateralDisbalance": 9.9,
           "compositeDisbalance": 10.0
         }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 99.0,
+          "hipTotalRomR": 99.0,
+          "forwardReachingTest": 33.0,
+          "hamstrings90_90L": 37.0,
+          "hamstrings90_90R": 44.0,
+          "hipExtensionL": 24.0,
+          "hipExtensionR": 24.0,
+          "hipAbductionL": 0.0,
+          "hipAbductionR": 0.0,
+          "kneeFlexionL": 46.0,
+          "kneeFlexionR": 47.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 260.0,
+          "rhFlexors": 240.0,
+          "lhExtensors": 430.0,
+          "rhExtensors": 369.0,
+          "lhAdductors": 353.0,
+          "rhAdductors": 367.0,
+          "lhAbductors": 314.0,
+          "rhAbductors": 311.0,
+          "lhAddAbdRatio": 1.12,
+          "rhAddAbdRatio": 1.18,
+          "laPlantarflexors": 995.0,
+          "raPlantarflexors": 1017.0
+        },
+        "functionalMovement": {
+          "deepSquat": 2,
+          "singleLegSquat": 3,
+          "pelvicTilting": 3,
+          "scapularControl": 2,
+          "lumbopelvicControl": 2,
+          "trunkStability": 3,
+          "rotatoryStability": 2,
+          "totalScore": 17
+        },
+        "trunkEndurance": {
+          "flexors": 240.0,
+          "extensors": 180.0,
+          "leftLateral": 84.0,
+          "rightLateral": 104.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 32.2,
+          "reactiveStrengthIndex": 0.33
+        }
       }
     },
     "yBalance": {
@@ -3114,78 +3777,139 @@
     }
   },
   {
-    "id": 19,
-    "name": "Kwok Chun Yan",
+    "id": 1019,
+    "name": "Ma Yik Fei",
     "gender": "Male",
     "category": "Endurance",
     "group": "LD",
     "data": {
       "2025": {
         "jointROM": {
-          "hipTotalRomL": 100.0,
-          "hipTotalRomR": 100.0,
-          "forwardReachingTest": 44.0
+          "hipTotalRomL": null,
+          "hipTotalRomR": null,
+          "forwardReachingTest": null,
+          "hamstrings90_90L": null,
+          "hamstrings90_90R": null,
+          "hipExtensionL": null,
+          "hipExtensionR": null,
+          "hipAbductionL": null,
+          "hipAbductionR": null,
+          "kneeFlexionL": null,
+          "kneeFlexionR": null
         },
         "isometricStrength": {
-          "lhFlexors": 290.0,
-          "rhFlexors": 306.0,
-          "lhExtensors": 542.0,
-          "rhExtensors": 521.0,
-          "lhAdductors": 399.0,
-          "rhAdductors": 428.0,
-          "lhAbductors": 387.0,
-          "rhAbductors": 391.0,
-          "laPlantarflexors": 1072.0,
-          "raPlantarflexors": 1137.0,
-          "lhAddAbdRatio": 1.03,
-          "rhAddAbdRatio": 1.09
+          "lhFlexors": null,
+          "rhFlexors": null,
+          "lhExtensors": null,
+          "rhExtensors": null,
+          "lhAdductors": null,
+          "rhAdductors": null,
+          "lhAbductors": null,
+          "rhAbductors": null,
+          "laPlantarflexors": null,
+          "raPlantarflexors": null,
+          "lhAddAbdRatio": null,
+          "rhAddAbdRatio": null
         },
         "functionalMovement": {
-          "totalScore": 18
+          "deepSquat": null,
+          "singleLegSquat": null,
+          "pelvicTilting": null,
+          "scapularControl": null,
+          "lumbopelvicControl": null,
+          "trunkStability": null,
+          "rotatoryStability": null,
+          "totalScore": null
         },
         "trunkEndurance": {
-          "flexors": 240.0,
-          "extensors": 180.0,
-          "leftLateral": 120.0,
-          "rightLateral": 120.0
-        },
-        "yBalance": {
-          "anteriorReach": 70.1,
-          "medialReach": 117.2,
-          "lateralReach": 127.6,
-          "rAnteriorReach": 70.1,
-          "rMedialReach": 118.4,
-          "rLateralReach": 125.3,
-          "compositeScore": 105.0,
-          "rCompositeScore": 105.0,
-          "anteriorDisbalance": 0.0,
-          "medialDisbalance": 1.2,
-          "lateralDisbalance": 2.3,
-          "compositeDisbalance": 0.0
+          "flexors": null,
+          "extensors": null,
+          "leftLateral": null,
+          "rightLateral": null
         }
       },
       "2026": {
         "jointROM": {
-          "hipTotalRomL": 100.0,
-          "hipTotalRomR": 115.0,
-          "forwardReachingTest": 40.5
+          "hipTotalRomL": null,
+          "hipTotalRomR": null,
+          "forwardReachingTest": null,
+          "hamstrings90_90L": null,
+          "hamstrings90_90R": null,
+          "hipExtensionL": null,
+          "hipExtensionR": null,
+          "hipAbductionL": null,
+          "hipAbductionR": null,
+          "kneeFlexionL": null,
+          "kneeFlexionR": null
         },
         "isometricStrength": {
-          "lhFlexors": 461.0,
-          "rhFlexors": 471.0,
-          "lhExtensors": 629.0,
-          "rhExtensors": 664.0,
-          "lhAdductors": 429.0,
-          "rhAdductors": 449.0,
-          "lhAbductors": 442.0,
-          "rhAbductors": 455.0,
-          "laPlantarflexors": 850.0,
-          "raPlantarflexors": 869.0,
-          "lhAddAbdRatio": 0.97,
-          "rhAddAbdRatio": 0.99
+          "lhFlexors": null,
+          "rhFlexors": null,
+          "lhExtensors": null,
+          "rhExtensors": null,
+          "lhAdductors": null,
+          "rhAdductors": null,
+          "lhAbductors": null,
+          "rhAbductors": null,
+          "laPlantarflexors": null,
+          "raPlantarflexors": null,
+          "lhAddAbdRatio": null,
+          "rhAddAbdRatio": null
         },
         "functionalMovement": {
-          "totalScore": 20
+          "deepSquat": null,
+          "singleLegSquat": null,
+          "pelvicTilting": null,
+          "scapularControl": null,
+          "lumbopelvicControl": null,
+          "trunkStability": null,
+          "rotatoryStability": null,
+          "totalScore": null
+        },
+        "trunkEndurance": {
+          "flexors": null,
+          "extensors": null,
+          "leftLateral": null,
+          "rightLateral": null
+        }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 95.0,
+          "hipTotalRomR": 100.0,
+          "forwardReachingTest": null,
+          "hamstrings90_90L": 18.0,
+          "hamstrings90_90R": 7.0,
+          "hipExtensionL": 9.0,
+          "hipExtensionR": 12.0,
+          "hipAbductionL": 8.0,
+          "hipAbductionR": 3.0,
+          "kneeFlexionL": 35.0,
+          "kneeFlexionR": 57.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 554.0,
+          "rhFlexors": 518.0,
+          "lhExtensors": 687.0,
+          "rhExtensors": 579.0,
+          "lhAdductors": 466.0,
+          "rhAdductors": 483.0,
+          "lhAbductors": 505.0,
+          "rhAbductors": 499.0,
+          "lhAddAbdRatio": 0.92,
+          "rhAddAbdRatio": 0.97,
+          "laPlantarflexors": 1081.0,
+          "raPlantarflexors": 1314.0
+        },
+        "functionalMovement": {
+          "deepSquat": 2,
+          "singleLegSquat": 2,
+          "pelvicTilting": 3,
+          "scapularControl": 2,
+          "lumbopelvicControl": 2,
+          "trunkStability": 2,
+          "rotatoryStability": 1,
+          "totalScore": 14
         },
         "trunkEndurance": {
           "flexors": 240.0,
@@ -3193,98 +3917,13 @@
           "leftLateral": 120.0,
           "rightLateral": 120.0
         },
-        "yBalance": {
-          "anteriorReach": 83.5,
-          "medialReach": 131.9,
-          "lateralReach": 133.0,
-          "rAnteriorReach": 78.0,
-          "rMedialReach": 116.5,
-          "rLateralReach": 123.1,
-          "compositeScore": 102.0,
-          "rCompositeScore": 102.0,
-          "anteriorDisbalance": 2.3,
-          "medialDisbalance": 6.9,
-          "lateralDisbalance": 4.6,
-          "compositeDisbalance": 0.0
+        "counterMovementJump": {
+          "jumpHeight": 39.1,
+          "reactiveStrengthIndex": 0.46
         }
       }
     },
-    "yBalance": {
-      "2026": {
-        "anterior": 83.5,
-        "medial": 131.9,
-        "lateral": 133.0,
-        "rightAnterior": 78.0,
-        "rightMedial": 116.5,
-        "rightLateral": 123.1,
-        "leftComposite": 102.0,
-        "rightComposite": 102.0,
-        "anteriorDisbalance": 2.3,
-        "medialDisbalance": 6.9,
-        "lateralDisbalance": 4.6,
-        "compositeDisbalance": 0.0
-      },
-      "2025": {
-        "anterior": 70.1,
-        "medial": 117.2,
-        "lateral": 127.6,
-        "rightAnterior": 70.1,
-        "rightMedial": 118.4,
-        "rightLateral": 125.3,
-        "leftComposite": 105.0,
-        "rightComposite": 105.0,
-        "anteriorDisbalance": 0.0,
-        "medialDisbalance": 1.2,
-        "lateralDisbalance": 2.3,
-        "compositeDisbalance": 0.0
-      }
-    },
-    "isokinetic": {
-      "2026": {
-        "speed60": {
-          "lExtensors": 130.0,
-          "rExtensors": 140.0,
-          "lFlexors": 72.0,
-          "rFlexors": 80.0,
-          "lHQRatio": 57.0,
-          "rHQRatio": 55.0
-        },
-        "speed180": {
-          "lExtensors": 91.0,
-          "rExtensors": 112.0,
-          "lFlexors": 64.0,
-          "rFlexors": 71.0
-        },
-        "speed240": {
-          "lExtensors": 92.0,
-          "rExtensors": 97.0,
-          "lFlexors": 65.0,
-          "rFlexors": 66.0
-        }
-      },
-      "2025": {
-        "speed60": {
-          "lExtensors": 123.0,
-          "rExtensors": 142.0,
-          "lFlexors": 68.0,
-          "rFlexors": 95.0,
-          "lHQRatio": 55.3,
-          "rHQRatio": 66.9
-        },
-        "speed180": {
-          "lExtensors": 92.0,
-          "rExtensors": 105.0,
-          "lFlexors": 49.0,
-          "rFlexors": 68.0
-        },
-        "speed240": {
-          "lExtensors": 83.0,
-          "rExtensors": 88.0,
-          "lFlexors": 51.0,
-          "rFlexors": 61.0
-        }
-      }
-    }
+    "yBalance": {}
   },
   {
     "id": 20,
@@ -3379,6 +4018,55 @@
           "medialDisbalance": 3.1,
           "lateralDisbalance": 2.7,
           "compositeDisbalance": 3.0
+        }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 113.0,
+          "hipTotalRomR": 118.0,
+          "forwardReachingTest": 36.5,
+          "hamstrings90_90L": 15.0,
+          "hamstrings90_90R": 15.0,
+          "hipExtensionL": 22.0,
+          "hipExtensionR": 26.0,
+          "hipAbductionL": 0.0,
+          "hipAbductionR": 5.0,
+          "kneeFlexionL": 35.0,
+          "kneeFlexionR": 46.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 376.0,
+          "rhFlexors": 387.0,
+          "lhExtensors": 373.0,
+          "rhExtensors": 435.0,
+          "lhAdductors": 298.0,
+          "rhAdductors": 368.0,
+          "lhAbductors": 320.0,
+          "rhAbductors": 315.0,
+          "lhAddAbdRatio": 0.93,
+          "rhAddAbdRatio": 1.17,
+          "laPlantarflexors": 1130.0,
+          "raPlantarflexors": 1266.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 2,
+          "pelvicTilting": 2,
+          "scapularControl": 2,
+          "lumbopelvicControl": 2,
+          "trunkStability": 3,
+          "rotatoryStability": 2,
+          "totalScore": 16
+        },
+        "trunkEndurance": {
+          "flexors": 240.0,
+          "extensors": 180.0,
+          "leftLateral": 120.0,
+          "rightLateral": 120.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 32.8,
+          "reactiveStrengthIndex": 0.45
         }
       }
     },
@@ -3553,6 +4241,55 @@
           "lateralDisbalance": 12.8,
           "compositeDisbalance": 4.0
         }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 98.0,
+          "hipTotalRomR": 102.0,
+          "forwardReachingTest": 42.5,
+          "hamstrings90_90L": 9.0,
+          "hamstrings90_90R": 9.0,
+          "hipExtensionL": 11.0,
+          "hipExtensionR": 13.0,
+          "hipAbductionL": 11.0,
+          "hipAbductionR": 11.0,
+          "kneeFlexionL": 40.0,
+          "kneeFlexionR": 54.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 498.0,
+          "rhFlexors": 515.0,
+          "lhExtensors": 773.0,
+          "rhExtensors": 785.0,
+          "lhAdductors": 410.0,
+          "rhAdductors": 407.0,
+          "lhAbductors": 463.0,
+          "rhAbductors": 448.0,
+          "lhAddAbdRatio": 0.89,
+          "rhAddAbdRatio": 0.9,
+          "laPlantarflexors": 1362.0,
+          "raPlantarflexors": 1580.0
+        },
+        "functionalMovement": {
+          "deepSquat": 2,
+          "singleLegSquat": 2,
+          "pelvicTilting": 2,
+          "scapularControl": 3,
+          "lumbopelvicControl": 2,
+          "trunkStability": 2,
+          "rotatoryStability": 1,
+          "totalScore": 14
+        },
+        "trunkEndurance": {
+          "flexors": 240.0,
+          "extensors": 180.0,
+          "leftLateral": 120.0,
+          "rightLateral": 120.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 33.1,
+          "reactiveStrengthIndex": 0.29
+        }
       }
     },
     "yBalance": {
@@ -3633,78 +4370,139 @@
     }
   },
   {
-    "id": 22,
-    "name": "Lai Chun Kin",
+    "id": 1022,
+    "name": "Ma Yik Sin",
     "gender": "Male",
     "category": "Endurance",
     "group": "LD",
     "data": {
       "2025": {
         "jointROM": {
-          "hipTotalRomL": 105.0,
-          "hipTotalRomR": 95.0,
-          "forwardReachingTest": 28.5
+          "hipTotalRomL": null,
+          "hipTotalRomR": null,
+          "forwardReachingTest": null,
+          "hamstrings90_90L": null,
+          "hamstrings90_90R": null,
+          "hipExtensionL": null,
+          "hipExtensionR": null,
+          "hipAbductionL": null,
+          "hipAbductionR": null,
+          "kneeFlexionL": null,
+          "kneeFlexionR": null
         },
         "isometricStrength": {
-          "lhFlexors": 231.0,
-          "rhFlexors": 258.0,
-          "lhExtensors": 215.0,
-          "rhExtensors": 179.0,
-          "lhAdductors": 269.0,
-          "rhAdductors": 277.0,
-          "lhAbductors": 311.0,
-          "rhAbductors": 309.0,
-          "laPlantarflexors": 609.0,
-          "raPlantarflexors": 706.0,
-          "lhAddAbdRatio": 0.87,
-          "rhAddAbdRatio": 0.9
+          "lhFlexors": null,
+          "rhFlexors": null,
+          "lhExtensors": null,
+          "rhExtensors": null,
+          "lhAdductors": null,
+          "rhAdductors": null,
+          "lhAbductors": null,
+          "rhAbductors": null,
+          "laPlantarflexors": null,
+          "raPlantarflexors": null,
+          "lhAddAbdRatio": null,
+          "rhAddAbdRatio": null
         },
         "functionalMovement": {
-          "totalScore": 17
+          "deepSquat": null,
+          "singleLegSquat": null,
+          "pelvicTilting": null,
+          "scapularControl": null,
+          "lumbopelvicControl": null,
+          "trunkStability": null,
+          "rotatoryStability": null,
+          "totalScore": null
         },
         "trunkEndurance": {
-          "flexors": 240.0,
-          "extensors": 150.0,
-          "leftLateral": 120.0,
-          "rightLateral": 120.0
-        },
-        "yBalance": {
-          "anteriorReach": 56.7,
-          "medialReach": 103.3,
-          "lateralReach": 106.7,
-          "rAnteriorReach": 57.3,
-          "rMedialReach": 103.4,
-          "rLateralReach": 113.5,
-          "compositeScore": 89.9,
-          "rCompositeScore": 91.4,
-          "anteriorDisbalance": 0.6,
-          "medialDisbalance": 0.1,
-          "lateralDisbalance": 6.8,
-          "compositeDisbalance": 1.5
+          "flexors": null,
+          "extensors": null,
+          "leftLateral": null,
+          "rightLateral": null
         }
       },
       "2026": {
         "jointROM": {
-          "hipTotalRomL": 90.0,
-          "hipTotalRomR": 90.0,
-          "forwardReachingTest": 26.5
+          "hipTotalRomL": null,
+          "hipTotalRomR": null,
+          "forwardReachingTest": null,
+          "hamstrings90_90L": null,
+          "hamstrings90_90R": null,
+          "hipExtensionL": null,
+          "hipExtensionR": null,
+          "hipAbductionL": null,
+          "hipAbductionR": null,
+          "kneeFlexionL": null,
+          "kneeFlexionR": null
         },
         "isometricStrength": {
-          "lhFlexors": 219.0,
-          "rhFlexors": 240.0,
-          "lhExtensors": 233.0,
-          "rhExtensors": 213.0,
-          "lhAdductors": 252.0,
-          "rhAdductors": 240.0,
-          "lhAbductors": 313.0,
-          "rhAbductors": 328.0,
-          "laPlantarflexors": 624.0,
-          "raPlantarflexors": 618.0,
-          "lhAddAbdRatio": 0.8,
-          "rhAddAbdRatio": 0.73
+          "lhFlexors": null,
+          "rhFlexors": null,
+          "lhExtensors": null,
+          "rhExtensors": null,
+          "lhAdductors": null,
+          "rhAdductors": null,
+          "lhAbductors": null,
+          "rhAbductors": null,
+          "laPlantarflexors": null,
+          "raPlantarflexors": null,
+          "lhAddAbdRatio": null,
+          "rhAddAbdRatio": null
         },
         "functionalMovement": {
-          "totalScore": 18
+          "deepSquat": null,
+          "singleLegSquat": null,
+          "pelvicTilting": null,
+          "scapularControl": null,
+          "lumbopelvicControl": null,
+          "trunkStability": null,
+          "rotatoryStability": null,
+          "totalScore": null
+        },
+        "trunkEndurance": {
+          "flexors": null,
+          "extensors": null,
+          "leftLateral": null,
+          "rightLateral": null
+        }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 75.0,
+          "hipTotalRomR": 70.0,
+          "forwardReachingTest": 49.5,
+          "hamstrings90_90L": 25.0,
+          "hamstrings90_90R": 25.0,
+          "hipExtensionL": 5.0,
+          "hipExtensionR": 5.0,
+          "hipAbductionL": 4.0,
+          "hipAbductionR": 2.0,
+          "kneeFlexionL": 75.0,
+          "kneeFlexionR": 75.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 297.0,
+          "rhFlexors": 321.0,
+          "lhExtensors": 516.0,
+          "rhExtensors": 494.0,
+          "lhAdductors": 261.0,
+          "rhAdductors": 251.0,
+          "lhAbductors": 238.0,
+          "rhAbductors": 233.0,
+          "lhAddAbdRatio": 1.1,
+          "rhAddAbdRatio": 1.08,
+          "laPlantarflexors": 986.0,
+          "raPlantarflexors": 887.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 2,
+          "pelvicTilting": 2,
+          "scapularControl": 2,
+          "lumbopelvicControl": 2,
+          "trunkStability": 2,
+          "rotatoryStability": 2,
+          "totalScore": 15
         },
         "trunkEndurance": {
           "flexors": 240.0,
@@ -3712,98 +4510,311 @@
           "leftLateral": 120.0,
           "rightLateral": 120.0
         },
-        "yBalance": {
-          "anteriorReach": 57.3,
-          "medialReach": 106.7,
-          "lateralReach": 120.2,
-          "rAnteriorReach": 61.8,
-          "rMedialReach": 107.9,
-          "rLateralReach": 114.6,
-          "compositeScore": 94.0,
-          "rCompositeScore": 95.0,
-          "anteriorDisbalance": 5.1,
-          "medialDisbalance": 2.3,
-          "lateralDisbalance": 4.3,
-          "compositeDisbalance": 1.0
+        "counterMovementJump": {
+          "jumpHeight": 33.3,
+          "reactiveStrengthIndex": 0.31
         }
       }
     },
-    "yBalance": {
-      "2026": {
-        "anterior": 57.3,
-        "medial": 106.7,
-        "lateral": 120.2,
-        "rightAnterior": 61.8,
-        "rightMedial": 107.9,
-        "rightLateral": 114.6,
-        "leftComposite": 94.0,
-        "rightComposite": 95.0,
-        "anteriorDisbalance": 5.1,
-        "medialDisbalance": 2.3,
-        "lateralDisbalance": 4.3,
-        "compositeDisbalance": 1.0
-      },
+    "yBalance": {}
+  },
+  {
+    "id": 1023,
+    "name": "Chung Siu Kong",
+    "gender": "Male",
+    "category": "Endurance",
+    "group": "LD",
+    "data": {
       "2025": {
-        "anterior": 56.7,
-        "medial": 103.3,
-        "lateral": 106.7,
-        "rightAnterior": 57.3,
-        "rightMedial": 103.4,
-        "rightLateral": 113.5,
-        "leftComposite": 89.9,
-        "rightComposite": 91.4,
-        "anteriorDisbalance": 0.6,
-        "medialDisbalance": 0.1,
-        "lateralDisbalance": 6.8,
-        "compositeDisbalance": 1.5
+        "jointROM": {
+          "hipTotalRomL": null,
+          "hipTotalRomR": null,
+          "forwardReachingTest": null,
+          "hamstrings90_90L": null,
+          "hamstrings90_90R": null,
+          "hipExtensionL": null,
+          "hipExtensionR": null,
+          "hipAbductionL": null,
+          "hipAbductionR": null,
+          "kneeFlexionL": null,
+          "kneeFlexionR": null
+        },
+        "isometricStrength": {
+          "lhFlexors": null,
+          "rhFlexors": null,
+          "lhExtensors": null,
+          "rhExtensors": null,
+          "lhAdductors": null,
+          "rhAdductors": null,
+          "lhAbductors": null,
+          "rhAbductors": null,
+          "laPlantarflexors": null,
+          "raPlantarflexors": null,
+          "lhAddAbdRatio": null,
+          "rhAddAbdRatio": null
+        },
+        "functionalMovement": {
+          "deepSquat": null,
+          "singleLegSquat": null,
+          "pelvicTilting": null,
+          "scapularControl": null,
+          "lumbopelvicControl": null,
+          "trunkStability": null,
+          "rotatoryStability": null,
+          "totalScore": null
+        },
+        "trunkEndurance": {
+          "flexors": null,
+          "extensors": null,
+          "leftLateral": null,
+          "rightLateral": null
+        }
+      },
+      "2026": {
+        "jointROM": {
+          "hipTotalRomL": null,
+          "hipTotalRomR": null,
+          "forwardReachingTest": null,
+          "hamstrings90_90L": null,
+          "hamstrings90_90R": null,
+          "hipExtensionL": null,
+          "hipExtensionR": null,
+          "hipAbductionL": null,
+          "hipAbductionR": null,
+          "kneeFlexionL": null,
+          "kneeFlexionR": null
+        },
+        "isometricStrength": {
+          "lhFlexors": null,
+          "rhFlexors": null,
+          "lhExtensors": null,
+          "rhExtensors": null,
+          "lhAdductors": null,
+          "rhAdductors": null,
+          "lhAbductors": null,
+          "rhAbductors": null,
+          "laPlantarflexors": null,
+          "raPlantarflexors": null,
+          "lhAddAbdRatio": null,
+          "rhAddAbdRatio": null
+        },
+        "functionalMovement": {
+          "deepSquat": null,
+          "singleLegSquat": null,
+          "pelvicTilting": null,
+          "scapularControl": null,
+          "lumbopelvicControl": null,
+          "trunkStability": null,
+          "rotatoryStability": null,
+          "totalScore": null
+        },
+        "trunkEndurance": {
+          "flexors": null,
+          "extensors": null,
+          "leftLateral": null,
+          "rightLateral": null
+        }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 88.0,
+          "hipTotalRomR": 90.0,
+          "forwardReachingTest": 22.0,
+          "hamstrings90_90L": 26.0,
+          "hamstrings90_90R": 27.0,
+          "hipExtensionL": 20.0,
+          "hipExtensionR": 17.0,
+          "hipAbductionL": 16.0,
+          "hipAbductionR": 5.0,
+          "kneeFlexionL": 70.0,
+          "kneeFlexionR": 70.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 292.0,
+          "rhFlexors": 299.0,
+          "lhExtensors": 313.0,
+          "rhExtensors": 293.0,
+          "lhAdductors": 282.0,
+          "rhAdductors": 330.0,
+          "lhAbductors": 337.0,
+          "rhAbductors": 342.0,
+          "lhAddAbdRatio": 0.84,
+          "rhAddAbdRatio": 0.96,
+          "laPlantarflexors": 935.0,
+          "raPlantarflexors": 811.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 2,
+          "pelvicTilting": 1,
+          "scapularControl": 3,
+          "lumbopelvicControl": 2,
+          "trunkStability": 3,
+          "rotatoryStability": 3,
+          "totalScore": 17
+        },
+        "trunkEndurance": {
+          "flexors": 240.0,
+          "extensors": 135.0,
+          "leftLateral": 105.0,
+          "rightLateral": 105.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 35.4,
+          "reactiveStrengthIndex": 0.35
+        }
       }
     },
-    "isokinetic": {
-      "2026": {
-        "speed60": {
-          "lExtensors": 94.0,
-          "rExtensors": 117.0,
-          "lFlexors": 72.0,
-          "rFlexors": 73.0,
-          "lHQRatio": 77.0,
-          "rHQRatio": 62.0
+    "yBalance": {}
+  },
+  {
+    "id": 1024,
+    "name": "Ma Ching Hong Nicholas",
+    "gender": "Male",
+    "category": "Endurance",
+    "group": "LD",
+    "data": {
+      "2025": {
+        "jointROM": {
+          "hipTotalRomL": null,
+          "hipTotalRomR": null,
+          "forwardReachingTest": null,
+          "hamstrings90_90L": null,
+          "hamstrings90_90R": null,
+          "hipExtensionL": null,
+          "hipExtensionR": null,
+          "hipAbductionL": null,
+          "hipAbductionR": null,
+          "kneeFlexionL": null,
+          "kneeFlexionR": null
         },
-        "speed180": {
-          "lExtensors": 79.0,
-          "rExtensors": 72.0,
-          "lFlexors": 52.0,
-          "rFlexors": 51.0
+        "isometricStrength": {
+          "lhFlexors": null,
+          "rhFlexors": null,
+          "lhExtensors": null,
+          "rhExtensors": null,
+          "lhAdductors": null,
+          "rhAdductors": null,
+          "lhAbductors": null,
+          "rhAbductors": null,
+          "laPlantarflexors": null,
+          "raPlantarflexors": null,
+          "lhAddAbdRatio": null,
+          "rhAddAbdRatio": null
         },
-        "speed240": {
-          "lExtensors": 75.0,
-          "rExtensors": 86.0,
-          "lFlexors": 53.0,
-          "rFlexors": 56.0
+        "functionalMovement": {
+          "deepSquat": null,
+          "singleLegSquat": null,
+          "pelvicTilting": null,
+          "scapularControl": null,
+          "lumbopelvicControl": null,
+          "trunkStability": null,
+          "rotatoryStability": null,
+          "totalScore": null
+        },
+        "trunkEndurance": {
+          "flexors": null,
+          "extensors": null,
+          "leftLateral": null,
+          "rightLateral": null
         }
       },
-      "2025": {
-        "speed60": {
-          "lExtensors": 112.0,
-          "rExtensors": 130.0,
-          "lFlexors": 78.0,
-          "rFlexors": 75.0,
-          "lHQRatio": 69.6,
-          "rHQRatio": 57.7
+      "2026": {
+        "jointROM": {
+          "hipTotalRomL": null,
+          "hipTotalRomR": null,
+          "forwardReachingTest": null,
+          "hamstrings90_90L": null,
+          "hamstrings90_90R": null,
+          "hipExtensionL": null,
+          "hipExtensionR": null,
+          "hipAbductionL": null,
+          "hipAbductionR": null,
+          "kneeFlexionL": null,
+          "kneeFlexionR": null
         },
-        "speed180": {
-          "lExtensors": 92.0,
-          "rExtensors": 98.0,
-          "lFlexors": 63.0,
-          "rFlexors": 41.0
+        "isometricStrength": {
+          "lhFlexors": null,
+          "rhFlexors": null,
+          "lhExtensors": null,
+          "rhExtensors": null,
+          "lhAdductors": null,
+          "rhAdductors": null,
+          "lhAbductors": null,
+          "rhAbductors": null,
+          "laPlantarflexors": null,
+          "raPlantarflexors": null,
+          "lhAddAbdRatio": null,
+          "rhAddAbdRatio": null
         },
-        "speed240": {
-          "lExtensors": 82.0,
-          "rExtensors": 85.0,
-          "lFlexors": 54.0,
-          "rFlexors": 53.0
+        "functionalMovement": {
+          "deepSquat": null,
+          "singleLegSquat": null,
+          "pelvicTilting": null,
+          "scapularControl": null,
+          "lumbopelvicControl": null,
+          "trunkStability": null,
+          "rotatoryStability": null,
+          "totalScore": null
+        },
+        "trunkEndurance": {
+          "flexors": null,
+          "extensors": null,
+          "leftLateral": null,
+          "rightLateral": null
+        }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 100.0,
+          "hipTotalRomR": 100.0,
+          "forwardReachingTest": 30.0,
+          "hamstrings90_90L": 45.0,
+          "hamstrings90_90R": 25.0,
+          "hipExtensionL": 15.0,
+          "hipExtensionR": 20.0,
+          "hipAbductionL": 6.0,
+          "hipAbductionR": 8.0,
+          "kneeFlexionL": 60.0,
+          "kneeFlexionR": 60.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 322.0,
+          "rhFlexors": 312.0,
+          "lhExtensors": 224.0,
+          "rhExtensors": 307.0,
+          "lhAdductors": 268.0,
+          "rhAdductors": 346.0,
+          "lhAbductors": 306.0,
+          "rhAbductors": 367.0,
+          "lhAddAbdRatio": 0.88,
+          "rhAddAbdRatio": 0.94,
+          "laPlantarflexors": 1114.0,
+          "raPlantarflexors": 1114.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 3,
+          "pelvicTilting": 2,
+          "scapularControl": 3,
+          "lumbopelvicControl": 3,
+          "trunkStability": 3,
+          "rotatoryStability": 3,
+          "totalScore": 20
+        },
+        "trunkEndurance": {
+          "flexors": 240.0,
+          "extensors": 160.0,
+          "leftLateral": 120.0,
+          "rightLateral": 120.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 46.6,
+          "reactiveStrengthIndex": 0.49
         }
       }
-    }
+    },
+    "yBalance": {}
   },
   {
     "id": 23,
@@ -3898,6 +4909,55 @@
           "medialDisbalance": 0.0,
           "lateralDisbalance": 4.8,
           "compositeDisbalance": 1.0
+        }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 95.0,
+          "hipTotalRomR": 95.0,
+          "forwardReachingTest": 50.0,
+          "hamstrings90_90L": 15.0,
+          "hamstrings90_90R": 16.0,
+          "hipExtensionL": 13.0,
+          "hipExtensionR": 9.0,
+          "hipAbductionL": 2.0,
+          "hipAbductionR": 0.0,
+          "kneeFlexionL": 46.0,
+          "kneeFlexionR": 44.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 139.0,
+          "rhFlexors": 164.0,
+          "lhExtensors": 321.0,
+          "rhExtensors": 334.0,
+          "lhAdductors": 225.0,
+          "rhAdductors": 230.0,
+          "lhAbductors": 188.0,
+          "rhAbductors": 198.0,
+          "lhAddAbdRatio": 1.2,
+          "rhAddAbdRatio": 1.16,
+          "laPlantarflexors": 752.0,
+          "raPlantarflexors": 747.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 2,
+          "pelvicTilting": 3,
+          "scapularControl": 2,
+          "lumbopelvicControl": 3,
+          "trunkStability": 3,
+          "rotatoryStability": 2,
+          "totalScore": 18
+        },
+        "trunkEndurance": {
+          "flexors": 240.0,
+          "extensors": 180.0,
+          "leftLateral": 120.0,
+          "rightLateral": 120.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 28.5,
+          "reactiveStrengthIndex": 0.24
         }
       }
     },
@@ -4072,6 +5132,55 @@
           "lateralDisbalance": 0,
           "compositeDisbalance": 0
         }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 100.0,
+          "hipTotalRomR": 95.0,
+          "forwardReachingTest": 38.0,
+          "hamstrings90_90L": 30.0,
+          "hamstrings90_90R": 35.0,
+          "hipExtensionL": 20.0,
+          "hipExtensionR": 20.0,
+          "hipAbductionL": 5.0,
+          "hipAbductionR": 10.0,
+          "kneeFlexionL": 90.0,
+          "kneeFlexionR": 90.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 214.0,
+          "rhFlexors": 199.0,
+          "lhExtensors": 220.0,
+          "rhExtensors": 222.0,
+          "lhAdductors": 269.0,
+          "rhAdductors": 352.0,
+          "lhAbductors": 242.0,
+          "rhAbductors": 325.0,
+          "lhAddAbdRatio": 0.73,
+          "rhAddAbdRatio": 0.98,
+          "laPlantarflexors": 632.0,
+          "raPlantarflexors": 731.0
+        },
+        "functionalMovement": {
+          "deepSquat": 3,
+          "singleLegSquat": 3,
+          "pelvicTilting": 3,
+          "scapularControl": 3,
+          "lumbopelvicControl": 3,
+          "trunkStability": 2,
+          "rotatoryStability": 2,
+          "totalScore": 19
+        },
+        "trunkEndurance": {
+          "flexors": 240.0,
+          "extensors": 180.0,
+          "leftLateral": 120.0,
+          "rightLateral": 120.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 33.8,
+          "reactiveStrengthIndex": 0.45
+        }
       }
     },
     "yBalance": {
@@ -4245,6 +5354,55 @@
           "lateralDisbalance": 3.4,
           "compositeDisbalance": 2.0
         }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 95.0,
+          "hipTotalRomR": 80.0,
+          "forwardReachingTest": 42.0,
+          "hamstrings90_90L": 15.0,
+          "hamstrings90_90R": 15.0,
+          "hipExtensionL": 10.0,
+          "hipExtensionR": 10.0,
+          "hipAbductionL": 10.0,
+          "hipAbductionR": 10.0,
+          "kneeFlexionL": 50.0,
+          "kneeFlexionR": 50.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 287.0,
+          "rhFlexors": 284.0,
+          "lhExtensors": 301.0,
+          "rhExtensors": 305.0,
+          "lhAdductors": 252.0,
+          "rhAdductors": 235.0,
+          "lhAbductors": 218.0,
+          "rhAbductors": 259.0,
+          "lhAddAbdRatio": 1.15,
+          "rhAddAbdRatio": 0.91,
+          "laPlantarflexors": 745.0,
+          "raPlantarflexors": 807.0
+        },
+        "functionalMovement": {
+          "deepSquat": 2,
+          "singleLegSquat": 2,
+          "pelvicTilting": 2,
+          "scapularControl": 2,
+          "lumbopelvicControl": 1,
+          "trunkStability": 2,
+          "rotatoryStability": 3,
+          "totalScore": 14
+        },
+        "trunkEndurance": {
+          "flexors": 240.0,
+          "extensors": 180.0,
+          "leftLateral": 120.0,
+          "rightLateral": 78.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 26.6,
+          "reactiveStrengthIndex": 0.26
+        }
       }
     },
     "yBalance": {
@@ -4417,6 +5575,55 @@
           "medialDisbalance": 6.5,
           "lateralDisbalance": 0.0,
           "compositeDisbalance": 1.0
+        }
+      },
+      "2027": {
+        "jointROM": {
+          "hipTotalRomL": 105.0,
+          "hipTotalRomR": 100.0,
+          "forwardReachingTest": 41.0,
+          "hamstrings90_90L": 0.0,
+          "hamstrings90_90R": 0.0,
+          "hipExtensionL": 15.0,
+          "hipExtensionR": 10.0,
+          "hipAbductionL": 10.0,
+          "hipAbductionR": 10.0,
+          "kneeFlexionL": 80.0,
+          "kneeFlexionR": 70.0
+        },
+        "isometricStrength": {
+          "lhFlexors": 292.0,
+          "rhFlexors": 271.0,
+          "lhExtensors": 260.0,
+          "rhExtensors": 282.0,
+          "lhAdductors": 294.0,
+          "rhAdductors": 300.0,
+          "lhAbductors": 295.0,
+          "rhAbductors": 326.0,
+          "lhAddAbdRatio": 1.0,
+          "rhAddAbdRatio": 0.92,
+          "laPlantarflexors": 992.0,
+          "raPlantarflexors": 931.0
+        },
+        "functionalMovement": {
+          "deepSquat": 2,
+          "singleLegSquat": 2,
+          "pelvicTilting": 3,
+          "scapularControl": 3,
+          "lumbopelvicControl": 3,
+          "trunkStability": 3,
+          "rotatoryStability": 3,
+          "totalScore": 19
+        },
+        "trunkEndurance": {
+          "flexors": 240.0,
+          "extensors": 180.0,
+          "leftLateral": 120.0,
+          "rightLateral": 120.0
+        },
+        "counterMovementJump": {
+          "jumpHeight": 31.1,
+          "reactiveStrengthIndex": 0.4
         }
       }
     },

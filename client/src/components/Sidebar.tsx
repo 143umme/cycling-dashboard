@@ -65,7 +65,7 @@ export default function Sidebar({
           </div>
           <div>
             <div className="font-display text-white font-bold text-sm leading-tight tracking-wide">CYCLING TEAM</div>
-            <div className="text-[10px] text-slate-400 font-mono tracking-widest uppercase">Preseason 2025–2026</div>
+            <div className="text-[10px] text-slate-400 font-mono tracking-widest uppercase">Preseason 2025–2027</div>
           </div>
         </div>
       </div>

@@ -55,7 +55,7 @@ export default function AthleteProfile({ athlete, yearView }: AthleteProfileProp
 
       {/* Year badges */}
       <div className="flex flex-col gap-1.5 shrink-0">
-        {(["2025", "2026"] as YearKey[]).map((y) => (
+        {(["2025", "2026", "2027"] as YearKey[]).map((y) => (
           <div
             key={y}
             className="px-3 py-1 rounded-lg text-xs font-mono font-bold text-white text-center"

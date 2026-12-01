@@ -96,7 +96,7 @@ export default function Home() {
 
             {/* Year Toggle */}
             <div className="flex items-center gap-1 bg-slate-100 rounded-lg p-1">
-              {(["2025", "Compare", "2026"] as const).map((y) => (
+              {(["2025", "Compare", "2026", "2027"] as const).map((y) => (
                 <button
                   key={y}
                   onClick={() => setYearView(y)}
@@ -105,8 +105,10 @@ export default function Home() {
                       ? y === "2025"
                         ? "bg-indigo-500 text-white shadow-sm"
                         : y === "2026"
-                        ? "bg-sky-500 text-white shadow-sm"
-                        : "bg-slate-700 text-white shadow-sm"
+                          ? "bg-sky-500 text-white shadow-sm"
+                          : y === "2027"
+                          ? "bg-yellow-500 text-white shadow-sm"
+                          : "bg-slate-700 text-white shadow-sm"
                       : "text-slate-500 hover:text-slate-700"
                   }`}
                 >

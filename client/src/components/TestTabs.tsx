@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bar, BarChart, CartesianGrid, Legend, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ReferenceLine, LineChart, Line, ComposedChart, ScatterChart, Scatter } from "recharts";
 import type { Athlete, AthleteYear, YearKey } from "@/lib/athleteData";
 import { YBalanceTest } from "./YBalanceTest";
 import IsokineticsChart from "./IsokineticsChart";
@@ -12,85 +12,574 @@ interface TestTabsProps {
   teamAvg2026: AthleteYear;
 }
 
-const years: YearKey[] = ["2025", "2026", "2027"];
-const yearColors: Record<YearKey, string> = { "2025": "#6366f1", "2026": "#0ea5e9", "2027": "#eab308" };
-const tabs = [
-  ["jointrom", "Joint ROM & Flexibility", "#3b82f6", "🦵"],
-  ["isometric", "Isometric Strength", "#f97316", "💪"],
-  ["fms", "Functional Movement", "#22c55e", "🏃"],
-  ["trunk", "Trunk Endurance", "#14b8a6", "🧘"],
-  ["cmj", "Counter Movement Jump", "#eab308", "⬆"],
-  ["ybalance", "Y-Balance Test", "#8b5cf6", "⚖️"],
-  ["isokinetic", "Isokinetic Knee Test", "#ec4899", "🦵"],
-] as const;
+const testTabs = [
+  { id: "jointrom", label: "Joint ROM & Flexibility", color: "#3b82f6", icon: "🦵" },
+  { id: "isometric", label: "Isometric Strength", color: "#f97316", icon: "💪" },
+  { id: "fms", label: "Functional Movement", color: "#22c55e", icon: "🏃" },
+  { id: "trunk", label: "Trunk Endurance", color: "#14b8a6", icon: "🧘" },
+  { id: "cmj", label: "Counter Movement Jump", color: "#eab308", icon: "⬆" },
+  { id: "ybalance", label: "Y-Balance Test", color: "#8b5cf6", icon: "⚖️" },
+  { id: "isokinetic", label: "Isokinetic Knee Test", color: "#ec4899", icon: "🦵" },
+];
 
-const fmt = (value: number | null | undefined, digits = 1) => value == null || !Number.isFinite(value) ? "—" : value.toFixed(digits);
-const safe = (value: number | null | undefined) => value == null || !Number.isFinite(value) ? null : value;
+// Normative values for each test
+const NORMATIVE_VALUES = {
+  hipROM: 90,
+  forwardReach: 29,
+  hipStrength: 200,
+  addAbdRatio: 1,
+  ankleStrength: 600,
+  trunkFlexors: 240,
+  trunkExtensors: 180,
+  trunkLateral: 120,
+};
 
-function YearCell({ value, unit = "", year }: { value: number | null | undefined; unit?: string; year: YearKey }) {
-  return <span className="font-semibold" style={{ color: yearColors[year] }}>{fmt(value)}{value == null ? "" : unit}</span>;
-}
+export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }: TestTabsProps) {
+  const [activeTab, setActiveTab] = useState("jointrom");
+  const d25 = athlete.data["2025"];
+  const d26 = athlete.data["2026"];
+  const d27 = athlete.data["2027"];
 
-function ComparisonTable({ rows, normLabel }: { rows: { label: string; unit?: string; values: Record<YearKey, number | null | undefined>; normative?: number; direction?: "gte" | "lte" }[]; normLabel?: string }) {
+  // Hip ROM Data - Bar Chart (L Hip ROM & R Hip ROM together)
+  const hipROMData = [
+    { name: "L Hip ROM", 2025: d25.jointROM.hipTotalRomL, 2026: d26.jointROM.hipTotalRomL, 2027: d27.jointROM.hipTotalRomL, normative: NORMATIVE_VALUES.hipROM },
+    { name: "R Hip ROM", 2025: d25.jointROM.hipTotalRomR, 2026: d26.jointROM.hipTotalRomR, 2027: d27.jointROM.hipTotalRomR, normative: NORMATIVE_VALUES.hipROM },
+  ];
+
+  // Forward Reaching Test Data (separate - different units)
+  const forwardReachData = [
+    { name: "Forward Reach", 2025: d25.jointROM.forwardReachingTest, 2026: d26.jointROM.forwardReachingTest, 2027: d27.jointROM.forwardReachingTest, normative: NORMATIVE_VALUES.forwardReach },
+  ];
+
+  // Isometric Strength - Main measurements (without ratios)
+  const isometricData = [
+    { name: "LH Flexors", 2025: d25.isometricStrength.lhFlexors, 2026: d26.isometricStrength.lhFlexors, 2027: d27.isometricStrength.lhFlexors, normative: NORMATIVE_VALUES.hipStrength },
+    { name: "RH Flexors", 2025: d25.isometricStrength.rhFlexors, 2026: d26.isometricStrength.rhFlexors, 2027: d27.isometricStrength.rhFlexors, normative: NORMATIVE_VALUES.hipStrength },
+    { name: "LH Extensors", 2025: d25.isometricStrength.lhExtensors, 2026: d26.isometricStrength.lhExtensors, 2027: d27.isometricStrength.lhExtensors, normative: NORMATIVE_VALUES.hipStrength },
+    { name: "RH Extensors", 2025: d25.isometricStrength.rhExtensors, 2026: d26.isometricStrength.rhExtensors, 2027: d27.isometricStrength.rhExtensors, normative: NORMATIVE_VALUES.hipStrength },
+    { name: "LH Adductors", 2025: d25.isometricStrength.lhAdductors, 2026: d26.isometricStrength.lhAdductors, 2027: d27.isometricStrength.lhAdductors, normative: NORMATIVE_VALUES.hipStrength },
+    { name: "RH Adductors", 2025: d25.isometricStrength.rhAdductors, 2026: d26.isometricStrength.rhAdductors, 2027: d27.isometricStrength.rhAdductors, normative: NORMATIVE_VALUES.hipStrength },
+    { name: "LH Abductors", 2025: d25.isometricStrength.lhAbductors, 2026: d26.isometricStrength.lhAbductors, 2027: d27.isometricStrength.lhAbductors, normative: NORMATIVE_VALUES.hipStrength },
+    { name: "RH Abductors", 2025: d25.isometricStrength.rhAbductors, 2026: d26.isometricStrength.rhAbductors, 2027: d27.isometricStrength.rhAbductors, normative: NORMATIVE_VALUES.hipStrength },
+  ];
+
+  // Ankle Plantarflexors - Separate (different normative)
+  const ankleData = [
+    { name: "L Ankle Plantarflexors", 2025: d25.isometricStrength.laPlantarflexors, 2026: d26.isometricStrength.laPlantarflexors, 2027: d27.isometricStrength.laPlantarflexors, normative: NORMATIVE_VALUES.ankleStrength },
+    { name: "R Ankle Plantarflexors", 2025: d25.isometricStrength.raPlantarflexors, 2026: d26.isometricStrength.raPlantarflexors, 2027: d27.isometricStrength.raPlantarflexors, normative: NORMATIVE_VALUES.ankleStrength },
+  ];
+
+  // Add/Abd Ratios - Separate section
+  const ratioData = [
+    { name: "LH Add/Abd Ratio", 2025: d25.isometricStrength.lhAddAbdRatio, 2026: d26.isometricStrength.lhAddAbdRatio, 2027: d27.isometricStrength.lhAddAbdRatio, normative: NORMATIVE_VALUES.addAbdRatio },
+    { name: "RH Add/Abd Ratio", 2025: d25.isometricStrength.rhAddAbdRatio, 2026: d26.isometricStrength.rhAddAbdRatio, 2027: d27.isometricStrength.rhAddAbdRatio, normative: NORMATIVE_VALUES.addAbdRatio },
+  ];
+
+  // Trunk Endurance Data with Normative Values
+  const trunkData = [
+    { name: "Flexors", 2025: d25.trunkEndurance.flexors, 2026: d26.trunkEndurance.flexors, 2027: d27.trunkEndurance.flexors, normative: NORMATIVE_VALUES.trunkFlexors },
+    { name: "Extensors", 2025: d25.trunkEndurance.extensors, 2026: d26.trunkEndurance.extensors, 2027: d27.trunkEndurance.extensors, normative: NORMATIVE_VALUES.trunkExtensors },
+    { name: "Left Lateral", 2025: d25.trunkEndurance.leftLateral, 2026: d26.trunkEndurance.leftLateral, 2027: d27.trunkEndurance.leftLateral, normative: NORMATIVE_VALUES.trunkLateral },
+    { name: "Right Lateral", 2025: d25.trunkEndurance.rightLateral, 2026: d26.trunkEndurance.rightLateral, 2027: d27.trunkEndurance.rightLateral, normative: NORMATIVE_VALUES.trunkLateral },
+  ];
+
+  const cmj2025 = d25.counterMovementJump;
+  const cmj2026 = d26.counterMovementJump;
+  const cmj2027 = d27.counterMovementJump;
+  const cmjMetrics = [
+    { key: "jumpHeight", label: "Jump Height", unit: "cm", color: "#eab308" },
+    { key: "peakPower", label: "Peak Power", unit: "W", color: "#f97316" },
+    { key: "relativePeakPower", label: "Relative Peak Power", unit: "W/kg", color: "#22c55e" },
+    { key: "flightTime", label: "Flight Time", unit: "ms", color: "#3b82f6" },
+    { key: "contactTime", label: "Contact Time", unit: "ms", color: "#8b5cf6" },
+    { key: "reactiveStrengthIndex", label: "Reactive Strength Index", unit: "m/s", color: "#ec4899" },
+  ] as const;
+  const cmjValue = (yearData: typeof cmj2025, key: keyof NonNullable<typeof cmj2025>) => {
+    const value = yearData?.[key];
+    return typeof value === "number" && Number.isFinite(value) ? value : null;
+  };
+  const cmjChartData = cmjMetrics
+    .map((metric) => ({
+      name: metric.label,
+      "2027": cmjValue(cmj2027, metric.key),
+    }))
+    .filter((metric) => metric["2027"] !== null);
+
+  const fmsScore = d25.functionalMovement.totalScore ?? 0;
+  const fmsScore26 = d26.functionalMovement.totalScore ?? 0;
+  const fmsScore27 = d27.functionalMovement.totalScore ?? 0;
+  const fmsStatus = (score: number) => {
+    if (score < 14) return { text: "Poor", color: "#ef4444" };
+    if (score < 18) return { text: "Moderate", color: "#eab308" };
+    return { text: "Good", color: "#22c55e" };
+  };
+
+  // Helper function to calculate change
+  const calculateChange = (val2025: number | null, val2026: number | null) => {
+    if (val2025 == null || val2026 == null) return { change: "0.0", percent: "—" };
+    const change = val2026 - val2025;
+    const percent = ((change / val2025) * 100).toFixed(1);
+    return { change: change.toFixed(1), percent };
+  };
+
+  // Metric Card Component
+  const MetricCard = ({ label, value2025, value2026, unit, normative }: any) => {
+    const { change, percent } = calculateChange(value2025, value2026);
+    const isAboveNorm = value2026 >= normative;
+    return (
+      <div className="bg-gradient-to-br from-slate-50 to-slate-100 p-4 rounded-lg border border-slate-200">
+        <p className="text-xs font-semibold text-slate-600 mb-2">{label}</p>
+        <div className="flex justify-between items-center mb-2">
+          <div>
+            <p className="text-sm text-slate-500">2025: <span className="font-bold text-slate-800">{value2025 == null ? "—" : `${value2025.toFixed(1)}${unit}`}</span></p>
+            <p className="text-sm text-slate-500">2026: <span className="font-bold text-slate-800">{value2026 == null ? "—" : `${value2026.toFixed(1)}${unit}`}</span></p>
+          </div>
+          <div className={`text-right ${parseFloat(change) >= 0 ? "text-green-600" : "text-red-600"}`}>
+            <p className="text-sm font-bold">{parseFloat(change) >= 0 ? "+" : ""}{change}{unit}</p>
+            <p className="text-xs">{parseFloat(change) >= 0 ? "+" : ""}{percent}%</p>
+          </div>
+        </div>
+        <p className={`text-xs font-semibold ${isAboveNorm ? "text-green-600" : "text-red-600"}`}>
+          {isAboveNorm ? "✓ Above Norm" : "✗ Below Norm"} ({normative}{unit})
+        </p>
+      </div>
+    );
+  };
+
+  // Ratio Card Component - Simple display
+  const RatioCard = ({ label, value2025, value2026, normative }: any) => {
+    const { change, percent } = calculateChange(value2025, value2026);
+    const isBalanced = value2026 != null && Math.abs(value2026 - normative) < 0.2;
+    return (
+      <div className="bg-gradient-to-br from-slate-50 to-slate-100 p-4 rounded-lg border border-slate-200">
+        <p className="text-xs font-semibold text-slate-600 mb-2">{label}</p>
+        <div className="flex justify-between items-center mb-2">
+          <div>
+            <p className="text-sm text-slate-500">2025: <span className="font-bold text-slate-800">{value2025 == null ? "—" : value2025.toFixed(2)}</span></p>
+            <p className="text-sm text-slate-500">2026: <span className="font-bold text-slate-800">{value2026 == null ? "—" : value2026.toFixed(2)}</span></p>
+          </div>
+          <div className={`text-right ${parseFloat(change) >= 0 ? "text-green-600" : "text-red-600"}`}>
+            <p className="text-sm font-bold">{parseFloat(change) >= 0 ? "+" : ""}{change}</p>
+            <p className="text-xs">{parseFloat(change) >= 0 ? "+" : ""}{percent}%</p>
+          </div>
+        </div>
+        <p className={`text-xs font-semibold ${isBalanced ? "text-green-600" : "text-orange-600"}`}>
+          {isBalanced ? "✓ Balanced" : "⚠ Imbalanced"} (Norm: {normative})
+        </p>
+      </div>
+    );
+  };
+
   return (
-    <div className="overflow-x-auto rounded-xl border border-slate-200">
-      <table className="w-full min-w-[680px] text-sm">
-        <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
-          <tr><th className="px-4 py-3">Metric</th>{years.map(y => <th key={y} className="px-4 py-3">{y}</th>)}{normLabel && <th className="px-4 py-3">Normative</th>}</tr>
-        </thead>
-        <tbody className="divide-y divide-slate-100 bg-white">
-          {rows.map(row => (
-            <tr key={row.label}>
-              <td className="px-4 py-3 font-semibold text-slate-700">{row.label}</td>
-              {years.map(y => <td key={y} className="px-4 py-3"><YearCell value={row.values[y]} unit={row.unit} year={y} /></td>)}
-              {normLabel && <td className="px-4 py-3 text-xs font-semibold text-slate-500">{row.normative == null ? "—" : `${row.direction === "lte" ? "<" : ">"}${row.normative}${row.unit ?? ""}`}</td>}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="space-y-6">
+      {/* Tab Navigation */}
+      <div className="flex gap-2 overflow-x-auto pb-2 border-b border-slate-200">
+        {testTabs.map((tab) => (
+          <button
+            key={tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            className={`px-4 py-2 rounded-t-lg font-semibold text-sm whitespace-nowrap transition-all ${
+              activeTab === tab.id
+                ? "text-white border-b-2"
+                : "text-slate-600 hover:text-slate-800"
+            }`}
+            style={activeTab === tab.id ? { backgroundColor: tab.color, borderBottomColor: tab.color } : {}}
+          >
+            {tab.icon} {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Joint ROM & Flexibility Tab */}
+      {activeTab === "jointrom" && (
+        <div className="space-y-6">
+          {/* Hip ROM Chart */}
+          <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
+            <h3 className="text-lg font-bold text-slate-800 mb-4">Hip Range of Motion (Degrees)</h3>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={hipROMData} margin={{ top: 20, right: 30, left: 0, bottom: 60 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <XAxis dataKey="name" angle={-15} textAnchor="end" height={80} tick={{ fontSize: 12 }} />
+                <YAxis label={{ value: "°", angle: -90, position: "insideLeft" }} />
+                <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} formatter={(value: any) => value.toFixed(1)} />
+                <Legend />
+                <Bar dataKey="2025" fill="#6366f1" name="2025" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="2026" fill="#0ea5e9" name="2026" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="2027" fill="#eab308" name="2027" radius={[8, 8, 0, 0]} />
+                <ReferenceLine y={NORMATIVE_VALUES.hipROM} stroke="#94a3b8" strokeDasharray="5 5" label={{ value: "Normative (90°)", position: "right", fill: "#64748b", fontSize: 11 }} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+
+          {/* Hip ROM Metric Cards */}
+          <div className="grid grid-cols-2 gap-4">
+            {hipROMData.map((item, idx) => (
+              <MetricCard key={idx} label={item.name} value2025={item["2025"]} value2026={item["2026"]} unit="°" normative={item.normative} />
+            ))}
+          </div>
+
+          {/* Forward Reach Chart */}
+          <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
+            <h3 className="text-lg font-bold text-slate-800 mb-4">Forward Reaching Test (cm)</h3>
+            <ResponsiveContainer width="100%" height={250}>
+              <BarChart data={forwardReachData} margin={{ top: 20, right: 30, left: 0, bottom: 60 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <XAxis dataKey="name" angle={-15} textAnchor="end" height={80} tick={{ fontSize: 12 }} />
+                <YAxis label={{ value: "cm", angle: -90, position: "insideLeft" }} />
+                <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} formatter={(value: any) => value.toFixed(1)} />
+                <Legend />
+                <Bar dataKey="2025" fill="#f97316" name="2025" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="2026" fill="#ec4899" name="2026" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="2027" fill="#eab308" name="2027" radius={[8, 8, 0, 0]} />
+                <ReferenceLine y={NORMATIVE_VALUES.forwardReach} stroke="#94a3b8" strokeDasharray="5 5" label={{ value: "Normative (29cm)", position: "right", fill: "#64748b", fontSize: 11 }} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+
+          {/* Forward Reach Metric Card */}
+          <div className="grid grid-cols-1 gap-4">
+            {forwardReachData.map((item, idx) => (
+              <MetricCard key={idx} label={item.name} value2025={item["2025"]} value2026={item["2026"]} unit="cm" normative={item.normative} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Isometric Strength Tab */}
+      {activeTab === "isometric" && (
+        <div className="space-y-6">
+          {/* Main Strength Measurements */}
+          <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
+            <h3 className="text-lg font-bold text-slate-800 mb-4">Hip Strength Measurements (N)</h3>
+            <ResponsiveContainer width="100%" height={350}>
+              <BarChart data={isometricData} margin={{ top: 20, right: 30, left: 0, bottom: 80 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <XAxis dataKey="name" angle={-45} textAnchor="end" height={100} tick={{ fontSize: 11 }} />
+                <YAxis label={{ value: "N", angle: -90, position: "insideLeft" }} />
+                <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} formatter={(value: any) => value.toFixed(1)} />
+                <Legend />
+                <Bar dataKey="2025" fill="#6366f1" name="2025" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="2026" fill="#0ea5e9" name="2026" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="2027" fill="#eab308" name="2027" radius={[4, 4, 0, 0]} />
+                <ReferenceLine y={NORMATIVE_VALUES.hipStrength} stroke="#94a3b8" strokeDasharray="5 5" label={{ value: "Normative (200N)", position: "right", fill: "#64748b", fontSize: 10 }} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+
+          {/* Metric Cards for Hip Strength */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {isometricData.map((item, idx) => (
+              <MetricCard key={idx} label={item.name} value2025={item["2025"]} value2026={item["2026"]} unit="N" normative={item.normative} />
+            ))}
+          </div>
+
+          {/* Ankle Plantarflexors - Separate Chart */}
+          <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
+            <h3 className="text-lg font-bold text-slate-800 mb-4">Ankle Plantarflexors (N)</h3>
+            <ResponsiveContainer width="100%" height={250}>
+              <BarChart data={ankleData} margin={{ top: 20, right: 30, left: 0, bottom: 60 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <XAxis dataKey="name" angle={-15} textAnchor="end" height={80} tick={{ fontSize: 11 }} />
+                <YAxis label={{ value: "N", angle: -90, position: "insideLeft" }} />
+                <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} formatter={(value: any) => value.toFixed(1)} />
+                <Legend />
+                <Bar dataKey="2025" fill="#10b981" name="2025" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="2026" fill="#f59e0b" name="2026" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="2027" fill="#eab308" name="2027" radius={[8, 8, 0, 0]} />
+                <ReferenceLine y={NORMATIVE_VALUES.ankleStrength} stroke="#94a3b8" strokeDasharray="5 5" label={{ value: "Normative (600N)", position: "right", fill: "#64748b", fontSize: 11 }} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+
+          {/* Ankle Metric Cards */}
+          <div className="grid grid-cols-2 gap-4">
+            {ankleData.map((item, idx) => (
+              <MetricCard key={idx} label={item.name} value2025={item["2025"]} value2026={item["2026"]} unit="N" normative={item.normative} />
+            ))}
+          </div>
+
+          {/* Add/Abd Ratios - Horizontal Dumbbell Scatter Chart */}
+          <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
+            <h3 className="text-lg font-bold text-slate-800 mb-4">Add/Abd Ratios - Left vs Right (2025 vs 2026)</h3>
+            <ResponsiveContainer width="100%" height={300}>
+              <ScatterChart margin={{ top: 20, right: 30, left: 80, bottom: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <XAxis 
+                  type="number" 
+                  dataKey="ratio" 
+                  name="Ratio Value"
+                  domain={[0.6, 1.4]}
+                  label={{ value: "Ratio Value", position: "insideBottomRight", offset: -10 }}
+                  tick={{ fontSize: 11 }}
+                />
+                <YAxis 
+                  type="category" 
+                  dataKey="name" 
+                  name="Side"
+                  width={70}
+                  tick={{ fontSize: 11 }}
+                />
+                <Tooltip 
+                  contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }}
+                  cursor={{ strokeDasharray: "3 3" }}
+                  content={({ active, payload }) => {
+                    if (active && payload && payload.length) {
+                      const data = payload[0].payload;
+                      return (
+                        <div className="bg-white p-2 rounded border border-slate-200 text-xs">
+                          <p className="font-semibold">{data.name}</p>
+                          <p className="text-slate-600">{data.year}: {data.ratio.toFixed(2)}</p>
+                        </div>
+                      );
+                    }
+                    return null;
+                  }}
+                />
+                <Legend />
+                <ReferenceLine 
+                  x={1} 
+                  stroke="#ef4444" 
+                  strokeDasharray="5 5" 
+                  label={{ value: "Normative (1.0)", position: "top", fill: "#64748b", fontSize: 11 }} 
+                />
+                {/* Left Hip 2025 */}
+                <Scatter 
+                  name="LH 2025" 
+                  data={[{ name: "Left Hip", ratio: ratioData[0]["2025"], year: "2025" }]} 
+                  fill="#6366f1" 
+                  shape="circle"
+                />
+                {/* Left Hip 2026 */}
+                <Scatter 
+                  name="LH 2026" 
+                  data={[{ name: "Left Hip", ratio: ratioData[0]["2026"], year: "2026" }]} 
+                  fill="#06b6d4" 
+                  shape="circle"
+                />
+                {/* Right Hip 2025 */}
+                <Scatter 
+                  name="RH 2025" 
+                  data={[{ name: "Right Hip", ratio: ratioData[1]["2025"], year: "2025" }]} 
+                  fill="#f97316" 
+                  shape="circle"
+                />
+                {/* Right Hip 2026 */}
+                <Scatter 
+                  name="RH 2026" 
+                  data={[{ name: "Right Hip", ratio: ratioData[1]["2026"], year: "2026" }]} 
+                  fill="#f59e0b" 
+                  shape="circle"
+                />
+              </ScatterChart>
+            </ResponsiveContainer>
+            
+            {/* Ratio Cards Below Chart */}
+            <div className="grid grid-cols-2 gap-4 mt-6">
+              {ratioData.map((item, idx) => {
+                const { change, percent } = calculateChange(item["2025"], item["2026"]);
+                const isBalanced = item["2026"] != null && Math.abs(item["2026"] - item.normative) < 0.2;
+                return (
+                  <div key={idx} className="bg-gradient-to-br from-slate-50 to-slate-100 p-4 rounded-lg border border-slate-200">
+                    <p className="text-sm font-semibold text-slate-700 mb-2">{item.name}</p>
+                    <div className="space-y-1 text-xs">
+                      <div className="flex justify-between">
+                        <span className="text-slate-600">2025:</span>
+                        <span className="font-bold text-slate-800">{item["2025"] == null ? "—" : item["2025"].toFixed(2)}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-slate-600">2026:</span>
+                        <span className="font-bold text-slate-800">{item["2026"] == null ? "—" : item["2026"].toFixed(2)}</span>
+                      </div>
+                      <div className="flex justify-between pt-1 border-t border-slate-300">
+                        <span className="text-slate-600">Change:</span>
+                        <span className={`font-bold ${parseFloat(change) >= 0 ? "text-green-600" : "text-red-600"}`}>
+                          {parseFloat(change) >= 0 ? "+" : ""}{change} ({percent}%)
+                        </span>
+                      </div>
+                      <p className={`text-xs font-semibold mt-2 ${isBalanced ? "text-green-600" : "text-orange-600"}`}>
+                        {isBalanced ? "✓ Balanced" : "⚠ Imbalanced"}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Functional Movement Tab */}
+      {activeTab === "fms" && (
+        <div className="space-y-6">
+          <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
+            <h3 className="text-lg font-bold text-slate-800 mb-6">Functional Movement Screen Score</h3>
+            
+            {/* FMS Gauge-like display using simple cards */}
+            <div className="grid grid-cols-2 gap-6">
+              {/* 2025 Score */}
+              <div className="flex flex-col items-center justify-center p-8 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg border-2 border-blue-300">
+                <p className="text-sm font-semibold text-blue-700 mb-2">2025 Score</p>
+                <div className="text-5xl font-bold text-blue-600 mb-2">{fmsScore}</div>
+                <p className="text-sm text-blue-600">/21</p>
+                <p className={`text-xs font-semibold mt-3 px-3 py-1 rounded-full ${fmsStatus(fmsScore).color === "#ef4444" ? "bg-red-100 text-red-700" : fmsStatus(fmsScore).color === "#eab308" ? "bg-yellow-100 text-yellow-700" : "bg-green-100 text-green-700"}`}>
+                  {fmsStatus(fmsScore).text}
+                </p>
+              </div>
+
+              {/* 2026 Score */}
+              <div className="flex flex-col items-center justify-center p-8 bg-gradient-to-br from-cyan-50 to-cyan-100 rounded-lg border-2 border-cyan-300">
+                <p className="text-sm font-semibold text-cyan-700 mb-2">2026 Score</p>
+                <div className="text-5xl font-bold text-cyan-600 mb-2">{fmsScore26}</div>
+                <p className="text-sm text-cyan-600">/21</p>
+                <p className={`text-xs font-semibold mt-3 px-3 py-1 rounded-full ${fmsStatus(fmsScore26).color === "#ef4444" ? "bg-red-100 text-red-700" : fmsStatus(fmsScore26).color === "#eab308" ? "bg-yellow-100 text-yellow-700" : "bg-green-100 text-green-700"}`}>
+                  {fmsStatus(fmsScore26).text}
+                </p>
+              </div>
+            </div>
+
+            {/* Change indicator */}
+            <div className="mt-6 p-4 bg-slate-50 rounded-lg border border-slate-200 text-center">
+              <p className="text-sm text-slate-600 mb-2">Year-over-Year Change</p>
+              <p className={`text-2xl font-bold ${fmsScore26 - fmsScore >= 0 ? "text-green-600" : "text-red-600"}`}>
+                {fmsScore26 - fmsScore >= 0 ? "+" : ""}{fmsScore26 - fmsScore}
+              </p>
+            </div>
+
+            {/* Performance Zones */}
+            <div className="mt-6 p-4 bg-slate-50 rounded-lg border border-slate-200">
+              <p className="text-sm font-semibold text-slate-700 mb-3">Performance Zones</p>
+              <div className="space-y-2">
+                <div className="flex items-center gap-3">
+                  <div className="w-4 h-4 rounded bg-red-500"></div>
+                  <p className="text-sm text-slate-700">Poor: &lt; 14</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-4 h-4 rounded bg-yellow-500"></div>
+                  <p className="text-sm text-slate-700">Moderate: 14-17</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-4 h-4 rounded bg-green-500"></div>
+                  <p className="text-sm text-slate-700">Good: 18-21</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Trunk Endurance Tab */}
+      {activeTab === "trunk" && (
+        <div className="space-y-6">
+          {/* Horizontal Bar Chart */}
+          <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
+            <h3 className="text-lg font-bold text-slate-800 mb-4">Trunk Endurance Hold Times (seconds)</h3>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={trunkData} layout="vertical" margin={{ top: 20, right: 30, left: 120, bottom: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <XAxis type="number" label={{ value: "sec", position: "insideBottomRight", offset: -10 }} />
+                <YAxis dataKey="name" type="category" width={110} tick={{ fontSize: 11 }} />
+                <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} formatter={(value: any) => value.toFixed(1)} />
+                <Legend />
+                <Bar dataKey="2025" fill="#6366f1" name="2025" radius={[0, 8, 8, 0]} />
+                <Bar dataKey="2026" fill="#0ea5e9" name="2026" radius={[0, 8, 8, 0]} />
+                <Bar dataKey="2027" fill="#eab308" name="2027" radius={[0, 8, 8, 0]} />
+                <ReferenceLine x={NORMATIVE_VALUES.trunkFlexors} stroke="#94a3b8" strokeDasharray="5 5" label={{ value: "Norm", position: "top", fill: "#64748b", fontSize: 10 }} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+
+          {/* Metric Cards */}
+          <div className="grid grid-cols-2 gap-4">
+            {trunkData.map((item, idx) => (
+              <MetricCard key={idx} label={item.name} value2025={item["2025"]} value2026={item["2026"]} unit="sec" normative={item.normative} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Y-Balance Test Tab */}
+      {activeTab === "cmj" && (
+        <div className="space-y-6">
+          <div className="rounded-lg border border-yellow-200 bg-gradient-to-br from-yellow-50 via-white to-orange-50 p-6 shadow-sm">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-yellow-700">Explosive performance</p>
+                <h3 className="mt-1 text-xl font-bold text-slate-800">Counter Movement Jump</h3>
+                <p className="mt-1 max-w-2xl text-sm text-slate-500">
+                  Display the new 2027 explosive-performance measurements without changing the established test graphs.
+                </p>
+              </div>
+              <div className="rounded-xl bg-white/80 px-3 py-2 text-right text-xs text-slate-500 shadow-sm">
+                <div className="font-semibold text-slate-700">2027 data</div>
+                <div>New test module</div>
+              </div>
+            </div>
+          </div>
+
+          {cmjChartData.length > 0 ? (
+            <>
+              <div className="rounded-lg border border-slate-100 bg-white p-6 shadow-sm">
+                <h3 className="mb-4 text-lg font-bold text-slate-800">CMJ Metrics Overview</h3>
+                <ResponsiveContainer width="100%" height={330}>
+                  <BarChart data={cmjChartData} margin={{ top: 10, right: 20, left: 10, bottom: 55 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                    <XAxis dataKey="name" angle={-18} textAnchor="end" height={80} tick={{ fontSize: 11 }} />
+                    <YAxis tick={{ fontSize: 11 }} />
+                    <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} />
+                    <Legend />
+                    <Bar dataKey="2027" fill="#eab308" name="2027" radius={[6, 6, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {cmjMetrics.map((metric) => {
+                  const value27 = cmjValue(cmj2027, metric.key);
+                  if (value27 === null) return null;
+                  return (
+                    <div key={metric.key} className="rounded-lg border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-4">
+                      <div className="flex items-center gap-2">
+                        <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: metric.color }} />
+                        <p className="text-xs font-bold uppercase tracking-wide text-slate-600">{metric.label}</p>
+                      </div>
+                      <div className="mt-3"><p className="text-[11px] text-slate-500">2027</p><p className="text-xl font-bold text-yellow-600">{value27.toFixed(1)} {metric.unit}</p></div>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          ) : (
+            <div className="rounded-lg border border-dashed border-yellow-300 bg-yellow-50 p-10 text-center">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-yellow-100 text-2xl text-yellow-700">⬆</div>
+              <h3 className="mt-4 text-lg font-bold text-slate-800">CMJ data not imported yet</h3>
+              <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-600">
+                The 2027 CMJ data is not available for this athlete in the imported workbook.
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Y-Balance Test Tab */}
+      {activeTab === "ybalance" && (
+        <div className="space-y-6">
+          <YBalanceTest athleteName={athlete.name} yBalanceData={athlete.data.yBalance} />
+        </div>
+      )}
+
+      {/* Isokinetic Knee Test Tab */}
+      {activeTab === "isokinetic" && (
+        <div className="space-y-6">
+          {/* Side by side charts for 2025 and 2026 */}
+          <div className="grid grid-cols-2 gap-6">
+            <IsokineticsChart athlete={athlete} year="2025" />
+            <IsokineticsChart athlete={athlete} year="2026" />
+          </div>
+
+          {/* IKT Metrics Summary - 2025 and 2026 */}
+          <IKTMetricsSummary athlete={athlete} />
+        </div>
+      )}
     </div>
   );
-}
-
-export default function TestTabs({ athlete }: TestTabsProps) {
-  const [activeTab, setActiveTab] = useState<string>("jointrom");
-  const d = athlete.data;
-  const joint = (key: keyof typeof d["2027"]["jointROM"]) => ({ "2025": d["2025"].jointROM[key] as number | null, "2026": d["2026"].jointROM[key] as number | null, "2027": d["2027"].jointROM[key] as number | null });
-  const strength = (key: keyof typeof d["2027"]["isometricStrength"]) => ({ "2025": d["2025"].isometricStrength[key], "2026": d["2026"].isometricStrength[key], "2027": d["2027"].isometricStrength[key] });
-  const trunk = (key: keyof typeof d["2027"]["trunkEndurance"]) => ({ "2025": d["2025"].trunkEndurance[key], "2026": d["2026"].trunkEndurance[key], "2027": d["2027"].trunkEndurance[key] });
-  const fms = (key: keyof typeof d["2027"]["functionalMovement"]) => ({ "2025": d["2025"].functionalMovement[key] as number | null, "2026": d["2026"].functionalMovement[key] as number | null, "2027": d["2027"].functionalMovement[key] as number | null });
-  const fmsRows = [
-    ["Deep Squat", "deepSquat"], ["Single-leg Squat", "singleLegSquat"], ["Pelvic Tilting", "pelvicTilting"],
-    ["Scapular Control", "scapularControl"], ["Lumbopelvic Control", "lumbopelvicControl"], ["Trunk Stability", "trunkStability"], ["Rotatory Stability", "rotatoryStability"], ["Total Score", "totalScore"],
-  ] as const;
-  const cmj = (key: "jumpHeight" | "reactiveStrengthIndex") => ({ "2025": null, "2026": null, "2027": d["2027"].counterMovementJump?.[key] ?? null });
-
-  return <div className="space-y-6">
-    <div className="flex gap-2 overflow-x-auto border-b border-slate-200 pb-2">
-      {tabs.map(([id, label, color, icon]) => <button key={id} onClick={() => setActiveTab(id)} className={`whitespace-nowrap rounded-t-lg px-4 py-2 text-sm font-semibold ${activeTab === id ? "text-white" : "text-slate-600 hover:text-slate-900"}`} style={activeTab === id ? { backgroundColor: color } : undefined}>{icon} {label}</button>)}
-    </div>
-
-    {activeTab === "jointrom" && <section className="space-y-5 rounded-xl border border-slate-100 bg-white p-6 shadow-sm">
-      <div><h3 className="text-lg font-bold text-slate-800">Joint ROM & Flexibility</h3><p className="mt-1 text-sm text-slate-500">2027 values are imported from the new workbook; previous results remain available for comparison.</p></div>
-      <div className="grid gap-5 lg:grid-cols-3">
-        <ComparisonTable normLabel="Normative" rows={[["Hip Rotation L", "hipTotalRomL"], ["Hip Rotation R", "hipTotalRomR"], ["Hip Extension L", "hipExtensionL"], ["Hip Extension R", "hipExtensionR"], ["Hip Abduction L", "hipAbductionL"], ["Hip Abduction R", "hipAbductionR"]].map(([label, key]) => ({ label, unit: "°", values: joint(key as any), normative: key.startsWith("hipExtension") ? 0 : undefined, direction: "gte" }))} />
-        <ComparisonTable normLabel="Normative" rows={[["Knee Flexion L", "kneeFlexionL"], ["Knee Flexion R", "kneeFlexionR"], ["Hamstrings 90–90 L", "hamstrings90_90L"], ["Hamstrings 90–90 R", "hamstrings90_90R"]].map(([label, key]) => ({ label, unit: "°", values: joint(key as any), normative: key.startsWith("knee") ? 60 : 16, direction: key.startsWith("knee") ? "gte" : "lte" }))} />
-        <ComparisonTable rows={[["Forward Reaching Test", "forwardReachingTest"]].map(([label, key]) => ({ label, unit: " cm", values: joint(key as any) }))} />
-      </div>
-    </section>}
-
-    {activeTab === "isometric" && <section className="space-y-5 rounded-xl border border-slate-100 bg-white p-6 shadow-sm">
-      <div><h3 className="text-lg font-bold text-slate-800">Isometric Strength — Nm·kg⁻¹</h3><p className="mt-1 text-sm text-slate-500">Values are shown in the workbook’s supplied order with 2025–2027 comparison. No body-weight column was present in the workbook for a second normalization pass.</p></div>
-      <ComparisonTable normLabel="Normative" rows={[["Hip Flexor L", "lhFlexors", 250], ["Hip Flexor R", "rhFlexors", 250], ["Hip Extensor L", "lhExtensors", 400], ["Hip Extensor R", "rhExtensors", 400], ["Hip Adductor L", "lhAdductors", 300], ["Hip Adductor R", "rhAdductors", 300], ["Hip Abductor L", "lhAbductors", 300], ["Hip Abductor R", "rhAbductors", 300], ["Ankle Plantarflexor L", "laPlantarflexors", 900], ["Ankle Plantarflexor R", "raPlantarflexors", 900], ["Add/Abd Ratio L", "lhAddAbdRatio", 1], ["Add/Abd Ratio R", "rhAddAbdRatio", 1]].map(([label, key, normative]) => ({ label: label as string, unit: key?.toString().includes("Ratio") ? "" : " Nm·kg⁻¹", values: strength(key as any), normative: normative as number, direction: "gte" }))} />
-    </section>}
-
-    {activeTab === "fms" && <section className="space-y-5 rounded-xl border border-slate-100 bg-white p-6 shadow-sm"><div><h3 className="text-lg font-bold text-slate-800">Functional Movement Screen</h3><p className="mt-1 text-sm text-slate-500">Each movement is scored out of 3. Total score is out of 21; normative value is &gt;16.</p></div><ComparisonTable normLabel="Scale" rows={fmsRows.map(([label, key]) => ({ label, values: fms(key as any), normative: key === "totalScore" ? 16 : 3, direction: "gte" }))} /></section>}
-
-    {activeTab === "trunk" && <section className="space-y-5 rounded-xl border border-slate-100 bg-white p-6 shadow-sm"><div><h3 className="text-lg font-bold text-slate-800">Trunk Muscle Endurance</h3><p className="mt-1 text-sm text-slate-500">2027 scores are updated from the new workbook and compared with previous results.</p></div><ComparisonTable normLabel="Normative" rows={[["Flexors", "flexors", 224], ["Extensors", "extensors", 163], ["Left Lateral", "leftLateral", 103], ["Right Lateral", "rightLateral", 104]].map(([label, key, normative]) => ({ label: label as string, unit: " s", values: trunk(key as any), normative: normative as number, direction: "gte" }))} /></section>}
-
-    {activeTab === "cmj" && <section className="space-y-5 rounded-xl border border-yellow-200 bg-gradient-to-br from-yellow-50 via-white to-orange-50 p-6 shadow-sm"><div><h3 className="text-lg font-bold text-slate-800">Counter Movement Jump — 2027</h3><p className="mt-1 text-sm text-slate-500">CMJ is intentionally shown for 2027 only, as requested.</p></div><ComparisonTable rows={[["Jump Height", "jumpHeight", " cm"], ["Reactive Strength Index", "reactiveStrengthIndex", " m/s"]].map(([label, key, unit]) => ({ label, unit, values: cmj(key as any) }))} /></section>}
-
-    {activeTab === "ybalance" && <YBalanceTest athleteName={athlete.name} yBalanceData={athlete.data.yBalance} />}
-    {activeTab === "isokinetic" && <div className="space-y-6"><div className="grid grid-cols-1 gap-6 lg:grid-cols-2"><IsokineticsChart athlete={athlete} year="2025" /><IsokineticsChart athlete={athlete} year="2026" /></div><IKTMetricsSummary athlete={athlete} /></div>}
-  </div>;
 }

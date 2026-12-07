@@ -123,9 +123,10 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
         extensors2027: data2027.trunkEndurance.extensors,
         leftLateral2027: data2027.trunkEndurance.leftLateral,
         rightLateral2027: data2027.trunkEndurance.rightLateral,
-        // FMS - both years
+        // FMS - three-year comparison
         fms2025: data2025.functionalMovement.totalScore,
         fms2026: data2026.functionalMovement.totalScore,
+        fms2027: data2027.functionalMovement.totalScore,
         // Y-Balance Test - All metrics for both years
         // Anterior
         ybalanceAnteriorLeft2025: a.data.yBalance?.["2025"]?.anterior ?? null,
@@ -564,9 +565,9 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
           <p className="text-xs text-slate-500 mt-3">Normative hold times: flexors 224 sec · extensors 163 sec · left lateral 103 sec · right lateral 104 sec. Charts show 2025–2027.</p>
         </div>
 
-        {/* FMS Scores - Composed Chart with both years */}
+        {/* FMS Scores - Composed Chart with three years */}
         <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
-          <h3 className="text-lg font-bold text-slate-800 mb-4">Functional Movement Screen (out of 21) - 2025 vs 2026</h3>
+          <h3 className="text-lg font-bold text-slate-800 mb-4">Functional Movement Screen (out of 21) - 2025 vs 2026 vs 2027</h3>
           <ResponsiveContainer width="100%" height={350}>
             <ComposedChart data={groupData} margin={{ top: 20, right: 30, left: 0, bottom: 80 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
@@ -582,10 +583,12 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
               <Legend />
               <Bar dataKey="fms2025" fill="#6366f1" name="FMS 2025" radius={[8, 8, 0, 0]} />
               <Bar dataKey="fms2026" fill="#f97316" name="FMS 2026" radius={[8, 8, 0, 0]} />
+              <Bar dataKey="fms2027" fill="#22c55e" name="FMS 2027" radius={[8, 8, 0, 0]} />
               <ReferenceLine y={14} stroke="#ef4444" strokeDasharray="5 5" label={{ value: "Poor (14)", position: "right", fill: "#dc2626", fontSize: 10 }} />
               <ReferenceLine y={18} stroke="#eab308" strokeDasharray="5 5" label={{ value: "Good (18)", position: "right", fill: "#b45309", fontSize: 10 }} />
             </ComposedChart>
           </ResponsiveContainer>
+          <p className="text-xs text-slate-500 mt-3">Group chart now compares FMS total scores for 2025, 2026, and 2027. Scores of 18–21 are classified as Good.</p>
         </div>
 
         {/* Y-Balance Test - Anterior Direction */}

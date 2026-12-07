@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ReferenceLine, LineChart, Line, ComposedChart, ScatterChart, Scatter } from "recharts";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ReferenceLine, LineChart, Line, ComposedChart, ScatterChart, Scatter, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, RadialBarChart, RadialBar } from "recharts";
 import type { Athlete, AthleteYear, YearKey } from "@/lib/athleteData";
 import { YBalanceTest } from "./YBalanceTest";
 import IsokineticsChart from "./IsokineticsChart";
@@ -107,10 +107,6 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
   const cmj2027 = d27.counterMovementJump;
   const cmjMetrics = [
     { key: "jumpHeight", label: "Jump Height", unit: "cm", color: "#eab308" },
-    { key: "peakPower", label: "Peak Power", unit: "W", color: "#f97316" },
-    { key: "relativePeakPower", label: "Relative Peak Power", unit: "W/kg", color: "#22c55e" },
-    { key: "flightTime", label: "Flight Time", unit: "ms", color: "#3b82f6" },
-    { key: "contactTime", label: "Contact Time", unit: "ms", color: "#8b5cf6" },
     { key: "reactiveStrengthIndex", label: "Reactive Strength Index", unit: "m/s", color: "#ec4899" },
   ] as const;
   const cmjValue = (yearData: typeof cmj2025, key: keyof NonNullable<typeof cmj2025>) => {
@@ -127,6 +123,15 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
   const fmsScore = d25.functionalMovement.totalScore ?? 0;
   const fmsScore26 = d26.functionalMovement.totalScore ?? 0;
   const fmsScore27 = d27.functionalMovement.totalScore ?? 0;
+  const fmsRadarData = [
+    { metric: "Deep Squat", score: d27.functionalMovement.deepSquat ?? 0 },
+    { metric: "Single Leg Squat", score: d27.functionalMovement.singleLegSquat ?? 0 },
+    { metric: "Pelvic Tilting", score: d27.functionalMovement.pelvicTilting ?? 0 },
+    { metric: "Scapular Control", score: d27.functionalMovement.scapularControl ?? 0 },
+    { metric: "Lumbopelvic Control", score: d27.functionalMovement.lumbopelvicControl ?? 0 },
+    { metric: "Trunk Stability", score: d27.functionalMovement.trunkStability ?? 0 },
+    { metric: "Rotatory Stability", score: d27.functionalMovement.rotatoryStability ?? 0 },
+  ];
   const fmsStatus = (score: number) => {
     if (score < 14) return { text: "Poor", color: "#ef4444" };
     if (score < 18) return { text: "Moderate", color: "#eab308" };
@@ -502,10 +507,23 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
       {activeTab === "fms" && (
         <div className="space-y-6">
           <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
-            <h3 className="text-lg font-bold text-slate-800 mb-6">Functional Movement Screen Score</h3>
+            <h3 className="text-lg font-bold text-slate-800 mb-1">2027 Functional Movement Screen Profile</h3>
+            <p className="text-xs text-slate-500 mb-4">Individual 2027 subscores across all seven FMS movement patterns; each score is out of 3.</p>
+            <ResponsiveContainer width="100%" height={420}>
+              <RadarChart data={fmsRadarData} cx="50%" cy="50%" outerRadius="72%">
+                <PolarGrid />
+                <PolarAngleAxis dataKey="metric" tick={{ fontSize: 11 }} />
+                <PolarRadiusAxis angle={90} domain={[0, 3]} tickCount={4} />
+                <Radar name="2027 score" dataKey="score" stroke="#16a34a" fill="#22c55e" fillOpacity={0.35} />
+                <Tooltip formatter={(value: any) => [`${value}/3`, "Score"]} />
+              </RadarChart>
+            </ResponsiveContainer>
+          </div>
+          <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
+            <h3 className="text-lg font-bold text-slate-800 mb-6">Functional Movement Screen Total Score (out of 21)</h3>
 
             {/* FMS Gauge-like display using simple cards */}
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* 2025 Score */}
               <div className="flex flex-col items-center justify-center p-8 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg border-2 border-blue-300">
                 <p className="text-sm font-semibold text-blue-700 mb-2">2025 Score</p>
@@ -525,13 +543,23 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
                   {fmsStatus(fmsScore26).text}
                 </p>
               </div>
+
+              {/* 2027 Score */}
+              <div className="flex flex-col items-center justify-center p-8 bg-gradient-to-br from-green-50 to-green-100 rounded-lg border-2 border-green-300">
+                <p className="text-sm font-semibold text-green-700 mb-2">2027 Score</p>
+                <div className="text-5xl font-bold text-green-600 mb-2">{fmsScore27}</div>
+                <p className="text-sm text-green-600">/21</p>
+                <p className={`text-xs font-semibold mt-3 px-3 py-1 rounded-full ${fmsStatus(fmsScore27).color === "#ef4444" ? "bg-red-100 text-red-700" : fmsStatus(fmsScore27).color === "#eab308" ? "bg-yellow-100 text-yellow-700" : "bg-green-100 text-green-700"}`}>
+                  {fmsStatus(fmsScore27).text}
+                </p>
+              </div>
             </div>
 
             {/* Change indicator */}
             <div className="mt-6 p-4 bg-slate-50 rounded-lg border border-slate-200 text-center">
-              <p className="text-sm text-slate-600 mb-2">Year-over-Year Change</p>
-              <p className={`text-2xl font-bold ${fmsScore26 - fmsScore >= 0 ? "text-green-600" : "text-red-600"}`}>
-                {fmsScore26 - fmsScore >= 0 ? "+" : ""}{fmsScore26 - fmsScore}
+              <p className="text-sm text-slate-600 mb-2">Year-over-Year Change (2026 → 2027)</p>
+              <p className={`text-2xl font-bold ${fmsScore27 - fmsScore26 >= 0 ? "text-green-600" : "text-red-600"}`}>
+                {fmsScore27 - fmsScore26 >= 0 ? "+" : ""}{fmsScore27 - fmsScore26}
               </p>
             </div>
 
@@ -553,6 +581,7 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
                 </div>
               </div>
             </div>
+            <p className="mt-4 text-xs text-slate-500">The radar shows all seven 2027 FMS subscores out of 3. Total-score cards compare 2025, 2026, and 2027; scores of 18–21 are classified as Good.</p>
           </div>
         </div>
       )}
@@ -612,18 +641,31 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
 
           {cmjChartData.length > 0 ? (
             <>
-              <div className="rounded-lg border border-slate-100 bg-white p-6 shadow-sm">
-                <h3 className="mb-4 text-lg font-bold text-slate-800">CMJ Metrics Overview</h3>
-                <ResponsiveContainer width="100%" height={330}>
-                  <BarChart data={cmjChartData} margin={{ top: 10, right: 20, left: 10, bottom: 55 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                    <XAxis dataKey="name" angle={-18} textAnchor="end" height={80} tick={{ fontSize: 11 }} />
-                    <YAxis tick={{ fontSize: 11 }} />
-                    <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} />
-                    <Legend />
-                    <Bar dataKey="2027" fill="#eab308" name="2027" radius={[6, 6, 0, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {[
+                  { key: "jumpHeight" as const, title: "CMJ Jump Height", unit: "cm", color: "#eab308", maxMultiplier: 1.25 },
+                  { key: "reactiveStrengthIndex" as const, title: "CMJ Reactive Strength Index", unit: "m/s", color: "#ec4899", maxMultiplier: 1.25 },
+                ].map((metric) => {
+                  const value = cmjValue(cmj2027, metric.key);
+                  if (value === null) return null;
+                  const maximum = Math.max(value * metric.maxMultiplier, 1);
+                  return (
+                    <div key={metric.key} className="rounded-lg border border-slate-100 bg-white p-6 shadow-sm">
+                      <h3 className="mb-1 text-lg font-bold text-slate-800">{metric.title} (2027)</h3>
+                      <p className="mb-2 text-xs text-slate-500">Separate scale for this metric: {value.toFixed(2)} {metric.unit}</p>
+                      <ResponsiveContainer width="100%" height={280}>
+                        <RadialBarChart innerRadius="55%" outerRadius="85%" startAngle={90} endAngle={-270} data={[{ name: metric.title, value }]}>
+                          <PolarGrid gridType="circle" />
+                          <PolarAngleAxis type="number" domain={[0, maximum]} tick={false} />
+                          <RadialBar dataKey="value" fill={metric.color} background={{ fill: "#f1f5f9" }} cornerRadius={8} />
+                          <Tooltip formatter={(entry: any) => [`${Number(entry).toFixed(2)} ${metric.unit}`, metric.title]} />
+                          <text x="50%" y="50%" textAnchor="middle" dominantBaseline="middle" className="fill-slate-800 text-2xl font-bold">{value.toFixed(2)}</text>
+                          <text x="50%" y="59%" textAnchor="middle" dominantBaseline="middle" className="fill-slate-500 text-xs">{metric.unit}</text>
+                        </RadialBarChart>
+                      </ResponsiveContainer>
+                    </div>
+                  );
+                })}
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

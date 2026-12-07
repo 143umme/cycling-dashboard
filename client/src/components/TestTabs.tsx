@@ -25,6 +25,10 @@ const testTabs = [
 // Normative values for each test
 const NORMATIVE_VALUES = {
   hipROM: 90,
+  hipExtension: 0,
+  hipAbduction: 0,
+  hamstrings90_90: 16,
+  kneeFlexion: 60,
   forwardReach: 29,
   hipStrength: 200,
   addAbdRatio: 1,
@@ -42,8 +46,19 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
 
   // Hip ROM Data - Bar Chart (L Hip ROM & R Hip ROM together)
   const hipROMData = [
-    { name: "L Hip ROM", 2025: d25.jointROM.hipTotalRomL, 2026: d26.jointROM.hipTotalRomL, 2027: d27.jointROM.hipTotalRomL, normative: NORMATIVE_VALUES.hipROM },
-    { name: "R Hip ROM", 2025: d25.jointROM.hipTotalRomR, 2026: d26.jointROM.hipTotalRomR, 2027: d27.jointROM.hipTotalRomR, normative: NORMATIVE_VALUES.hipROM },
+    { name: "L Hip Rotation", 2025: d25.jointROM.hipTotalRomL, 2026: d26.jointROM.hipTotalRomL, 2027: d27.jointROM.hipTotalRomL, normative: NORMATIVE_VALUES.hipROM, direction: "min" as const },
+    { name: "R Hip Rotation", 2025: d25.jointROM.hipTotalRomR, 2026: d26.jointROM.hipTotalRomR, 2027: d27.jointROM.hipTotalRomR, normative: NORMATIVE_VALUES.hipROM, direction: "min" as const },
+    { name: "L Hip Extension", 2025: null, 2026: null, 2027: d27.jointROM.hipExtensionL ?? null, normative: NORMATIVE_VALUES.hipExtension, direction: "strictMin" as const },
+    { name: "R Hip Extension", 2025: null, 2026: null, 2027: d27.jointROM.hipExtensionR ?? null, normative: NORMATIVE_VALUES.hipExtension, direction: "strictMin" as const },
+    { name: "L Hip Abduction", 2025: null, 2026: null, 2027: d27.jointROM.hipAbductionL ?? null, normative: NORMATIVE_VALUES.hipAbduction, direction: "strictMin" as const },
+    { name: "R Hip Abduction", 2025: null, 2026: null, 2027: d27.jointROM.hipAbductionR ?? null, normative: NORMATIVE_VALUES.hipAbduction, direction: "strictMin" as const },
+  ];
+
+  const kneeAndHamstringData = [
+    { name: "L Hamstrings 90–90", 2027: d27.jointROM.hamstrings90_90L ?? null, normative: NORMATIVE_VALUES.hamstrings90_90, direction: "max" as const },
+    { name: "R Hamstrings 90–90", 2027: d27.jointROM.hamstrings90_90R ?? null, normative: NORMATIVE_VALUES.hamstrings90_90, direction: "max" as const },
+    { name: "L Knee Flexion", 2027: d27.jointROM.kneeFlexionL ?? null, normative: NORMATIVE_VALUES.kneeFlexion, direction: "strictMin" as const },
+    { name: "R Knee Flexion", 2027: d27.jointROM.kneeFlexionR ?? null, normative: NORMATIVE_VALUES.kneeFlexion, direction: "strictMin" as const },
   ];
 
   // Forward Reaching Test Data (separate - different units)
@@ -146,6 +161,31 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
     );
   };
 
+  const JointROMMetricCard = ({ label, value2025, value2026, value2027, unit, normative, direction = "min" }: any) => {
+    const change = value2025 != null && value2027 != null ? value2027 - value2025 : null;
+    const isWithinNorm = value2027 == null
+      ? false
+      : direction === "max" ? value2027 < normative : direction === "strictMin" ? value2027 > normative : value2027 >= normative;
+    return (
+      <div className="bg-gradient-to-br from-slate-50 to-slate-100 p-4 rounded-lg border border-slate-200">
+        <p className="text-xs font-semibold text-slate-600 mb-2">{label}</p>
+        <div className="space-y-1 text-sm">
+          <p className="text-slate-500">2025: <span className="font-bold text-slate-800">{value2025 == null ? "—" : `${value2025.toFixed(1)}${unit}`}</span></p>
+          <p className="text-slate-500">2026: <span className="font-bold text-slate-800">{value2026 == null ? "—" : `${value2026.toFixed(1)}${unit}`}</span></p>
+          <p className="text-slate-500">2027: <span className="font-bold text-yellow-700">{value2027 == null ? "—" : `${value2027.toFixed(1)}${unit}`}</span></p>
+        </div>
+        {change != null && (
+          <p className={`mt-2 text-xs font-bold ${change >= 0 ? "text-green-600" : "text-red-600"}`}>
+            2027 vs 2025: {change >= 0 ? "+" : ""}{change.toFixed(1)}{unit}
+          </p>
+        )}
+        <p className={`mt-2 text-xs font-semibold ${isWithinNorm ? "text-green-600" : "text-red-600"}`}>
+          {value2027 == null ? "No 2027 result" : isWithinNorm ? "✓ Within Norm" : "✗ Outside Norm"} ({direction === "max" ? `<${normative}` : direction === "strictMin" ? `>${normative}` : `≥${normative}`}{unit})
+        </p>
+      </div>
+    );
+  };
+
   // Ratio Card Component - Simple display
   const RatioCard = ({ label, value2025, value2026, normative }: any) => {
     const { change, percent } = calculateChange(value2025, value2026);
@@ -193,28 +233,53 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
       {/* Joint ROM & Flexibility Tab */}
       {activeTab === "jointrom" && (
         <div className="space-y-6">
-          {/* Hip ROM Chart */}
+          {/* Hip rotation, extension and abduction chart */}
           <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
-            <h3 className="text-lg font-bold text-slate-800 mb-4">Hip Range of Motion (Degrees)</h3>
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={hipROMData} margin={{ top: 20, right: 30, left: 0, bottom: 60 }}>
+            <h3 className="text-lg font-bold text-slate-800 mb-4">Hip Rotation, Extension &amp; Abduction (Degrees)</h3>
+            <ResponsiveContainer width="100%" height={340}>
+              <BarChart data={hipROMData} margin={{ top: 20, right: 30, left: 0, bottom: 70 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                <XAxis dataKey="name" angle={-15} textAnchor="end" height={80} tick={{ fontSize: 12 }} />
+                <XAxis dataKey="name" angle={-25} textAnchor="end" height={95} tick={{ fontSize: 11 }} />
                 <YAxis label={{ value: "°", angle: -90, position: "insideLeft" }} />
-                <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} formatter={(value: any) => value.toFixed(1)} />
+                <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} formatter={(value: any) => value == null ? "—" : value.toFixed(1)} />
                 <Legend />
                 <Bar dataKey="2025" fill="#6366f1" name="2025" radius={[8, 8, 0, 0]} />
                 <Bar dataKey="2026" fill="#0ea5e9" name="2026" radius={[8, 8, 0, 0]} />
                 <Bar dataKey="2027" fill="#eab308" name="2027" radius={[8, 8, 0, 0]} />
                 <ReferenceLine y={NORMATIVE_VALUES.hipROM} stroke="#94a3b8" strokeDasharray="5 5" label={{ value: "Normative (90°)", position: "right", fill: "#64748b", fontSize: 11 }} />
+                <ReferenceLine y={NORMATIVE_VALUES.hipExtension} stroke="#64748b" strokeDasharray="5 5" label={{ value: "Extension/Abduction >0°", position: "insideTopRight", fill: "#64748b", fontSize: 10 }} />
               </BarChart>
             </ResponsiveContainer>
           </div>
 
           {/* Hip ROM Metric Cards */}
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {hipROMData.map((item, idx) => (
-              <MetricCard key={idx} label={item.name} value2025={item["2025"]} value2026={item["2026"]} unit="°" normative={item.normative} />
+              <JointROMMetricCard key={idx} label={item.name} value2025={item["2025"]} value2026={item["2026"]} value2027={item["2027"]} unit="°" normative={item.normative} direction={item.direction} />
+            ))}
+          </div>
+
+          {/* New 2027-only hamstring and knee-flexion chart */}
+          <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
+            <h3 className="text-lg font-bold text-slate-800 mb-1">Hamstrings 90–90 &amp; Knee Flexion (2027)</h3>
+            <p className="text-xs text-slate-500 mb-4">New 2027 measurements only. Hamstrings 90–90 should be &lt;16°; knee flexion should be &gt;60°.</p>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={kneeAndHamstringData} margin={{ top: 20, right: 30, left: 0, bottom: 70 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <XAxis dataKey="name" angle={-20} textAnchor="end" height={90} tick={{ fontSize: 11 }} />
+                <YAxis label={{ value: "°", angle: -90, position: "insideLeft" }} />
+                <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} formatter={(value: any) => value == null ? "—" : value.toFixed(1)} />
+                <Legend />
+                <Bar dataKey="2027" fill="#eab308" name="2027" radius={[8, 8, 0, 0]} />
+                <ReferenceLine y={NORMATIVE_VALUES.hamstrings90_90} stroke="#ef4444" strokeDasharray="5 5" label={{ value: "Hamstrings norm <16°", position: "right", fill: "#dc2626", fontSize: 10 }} />
+                <ReferenceLine y={NORMATIVE_VALUES.kneeFlexion} stroke="#10b981" strokeDasharray="5 5" label={{ value: "Knee flexion norm >60°", position: "insideTopRight", fill: "#059669", fontSize: 10 }} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            {kneeAndHamstringData.map((item, idx) => (
+              <JointROMMetricCard key={idx} label={item.name} value2025={null} value2026={null} value2027={item["2027"]} unit="°" normative={item.normative} direction={item.direction} />
             ))}
           </div>
 
@@ -226,7 +291,7 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
                 <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                 <XAxis dataKey="name" angle={-15} textAnchor="end" height={80} tick={{ fontSize: 12 }} />
                 <YAxis label={{ value: "cm", angle: -90, position: "insideLeft" }} />
-                <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} formatter={(value: any) => value.toFixed(1)} />
+                <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} formatter={(value: any) => value == null ? "—" : value.toFixed(1)} />
                 <Legend />
                 <Bar dataKey="2025" fill="#f97316" name="2025" radius={[8, 8, 0, 0]} />
                 <Bar dataKey="2026" fill="#ec4899" name="2026" radius={[8, 8, 0, 0]} />
@@ -239,7 +304,7 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
           {/* Forward Reach Metric Card */}
           <div className="grid grid-cols-1 gap-4">
             {forwardReachData.map((item, idx) => (
-              <MetricCard key={idx} label={item.name} value2025={item["2025"]} value2026={item["2026"]} unit="cm" normative={item.normative} />
+              <JointROMMetricCard key={idx} label={item.name} value2025={item["2025"]} value2026={item["2026"]} value2027={item["2027"]} unit="cm" normative={item.normative} direction="min" />
             ))}
           </div>
         </div>

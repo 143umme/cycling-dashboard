@@ -16,6 +16,10 @@ const groups = [
 // Normative values
 const NORMATIVE_VALUES = {
   hipROM: 90,
+  hipExtension: 0,
+  hipAbduction: 0,
+  hamstrings90_90: 16,
+  kneeFlexion: 60,
   forwardReach: 29,
   hipStrength: 200,
   addAbdRatio: 1,
@@ -37,17 +41,30 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
     return groupAthletes.map(a => {
       const data2025 = a.data["2025"];
       const data2026 = a.data["2026"];
+      const data2027 = a.data["2027"];
       return {
         name: a.name, // Full name for display
         fullName: a.name,
         // Joint ROM (angles) - both years
         lHipROM2025: data2025.jointROM.hipTotalRomL,
         lHipROM2026: data2026.jointROM.hipTotalRomL,
+        lHipROM2027: data2027.jointROM.hipTotalRomL,
         rHipROM2025: data2025.jointROM.hipTotalRomR,
         rHipROM2026: data2026.jointROM.hipTotalRomR,
+        rHipROM2027: data2027.jointROM.hipTotalRomR,
+        hipExtensionL2027: data2027.jointROM.hipExtensionL ?? null,
+        hipExtensionR2027: data2027.jointROM.hipExtensionR ?? null,
+        hipAbductionL2027: data2027.jointROM.hipAbductionL ?? null,
+        hipAbductionR2027: data2027.jointROM.hipAbductionR ?? null,
         // Forward Reach (cm) - both years
         forwardReach2025: data2025.jointROM.forwardReachingTest,
         forwardReach2026: data2026.jointROM.forwardReachingTest,
+        forwardReach2027: data2027.jointROM.forwardReachingTest,
+        // New 2027-only hamstring and knee-flexion measures
+        hamstrings90_90L2027: data2027.jointROM.hamstrings90_90L ?? null,
+        hamstrings90_90R2027: data2027.jointROM.hamstrings90_90R ?? null,
+        kneeFlexionL2027: data2027.jointROM.kneeFlexionL ?? null,
+        kneeFlexionR2027: data2027.jointROM.kneeFlexionR ?? null,
         // Isometric Strength (N) - Flexors & Extensors both years
         lhFlexors2025: data2025.isometricStrength.lhFlexors,
         rhFlexors2025: data2025.isometricStrength.rhFlexors,
@@ -151,15 +168,15 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
           {currentGroup.label}
         </h2>
         <p className="text-slate-600 text-sm mt-1">
-          {groupAthletes.length} athletes • Year: {yearView === "Compare" ? "2025 vs 2026" : yearView}
+          {groupAthletes.length} athletes • Year: {yearView === "Compare" ? "2025 vs 2026 vs 2027" : yearView}
         </p>
       </div>
 
       {/* Charts Grid */}
       <div className="space-y-8">
-        {/* Hip ROM - Line Chart with 4 Lines (L/R 2025 & 2026) */}
+        {/* Hip ROM - existing line chart extended with 2027 and new 2027-only measures */}
         <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
-          <h3 className="text-lg font-bold text-slate-800 mb-4">Hip Range of Motion (Degrees) - 4 Lines</h3>
+          <h3 className="text-lg font-bold text-slate-800 mb-4">Hip Rotation, Extension &amp; Abduction (Degrees)</h3>
           <ResponsiveContainer width="100%" height={350}>
             <LineChart data={groupData} margin={{ top: 20, right: 30, left: 0, bottom: 80 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
@@ -171,18 +188,23 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
                 tick={{ fontSize: 11 }}
               />
               <YAxis label={{ value: "°", angle: -90, position: "insideLeft" }} />
-              <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} formatter={(value: any) => value.toFixed(1)} />
+              <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} formatter={(value: any) => value == null ? "—" : value.toFixed(1)} />
               <Legend />
               <Line type="monotone" dataKey="lHipROM2025" stroke="#6366f1" strokeDasharray="0" name="L Hip ROM 2025" strokeWidth={2} dot={{ r: 4 }} />
               <Line type="monotone" dataKey="lHipROM2026" stroke="#6366f1" strokeDasharray="5 5" name="L Hip ROM 2026" strokeWidth={2} dot={{ r: 4 }} />
+              <Line type="monotone" dataKey="lHipROM2027" stroke="#eab308" strokeDasharray="8 3" name="L Hip ROM 2027" strokeWidth={2} dot={{ r: 4 }} />
               <Line type="monotone" dataKey="rHipROM2025" stroke="#0ea5e9" strokeDasharray="0" name="R Hip ROM 2025" strokeWidth={2} dot={{ r: 4 }} />
               <Line type="monotone" dataKey="rHipROM2026" stroke="#0ea5e9" strokeDasharray="5 5" name="R Hip ROM 2026" strokeWidth={2} dot={{ r: 4 }} />
+              <Line type="monotone" dataKey="rHipROM2027" stroke="#f59e0b" strokeDasharray="8 3" name="R Hip ROM 2027" strokeWidth={2} dot={{ r: 4 }} />
+              <Line type="monotone" dataKey="hipExtensionL2027" stroke="#22c55e" strokeDasharray="8 3" name="L Hip Extension 2027" strokeWidth={2} dot={{ r: 4 }} />
+              <Line type="monotone" dataKey="hipExtensionR2027" stroke="#16a34a" strokeDasharray="8 3" name="R Hip Extension 2027" strokeWidth={2} dot={{ r: 4 }} />
+              <Line type="monotone" dataKey="hipAbductionL2027" stroke="#a855f7" strokeDasharray="8 3" name="L Hip Abduction 2027" strokeWidth={2} dot={{ r: 4 }} />
+              <Line type="monotone" dataKey="hipAbductionR2027" stroke="#7e22ce" strokeDasharray="8 3" name="R Hip Abduction 2027" strokeWidth={2} dot={{ r: 4 }} />
               <ReferenceLine y={NORMATIVE_VALUES.hipROM} stroke="#94a3b8" strokeDasharray="5 5" label={{ value: "Normative (90°)", position: "right", fill: "#64748b", fontSize: 11 }} />
+              <ReferenceLine y={NORMATIVE_VALUES.hipExtension} stroke="#64748b" strokeDasharray="5 5" label={{ value: "Extension/Abduction >0°", position: "insideTopRight", fill: "#64748b", fontSize: 10 }} />
             </LineChart>
           </ResponsiveContainer>
         </div>
-
-
 
         {/* Forward Reach - Line Chart with Both Years */}
         <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
@@ -198,12 +220,34 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
                 tick={{ fontSize: 11 }}
               />
               <YAxis label={{ value: "cm", angle: -90, position: "insideLeft" }} />
-              <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} formatter={(value: any) => value.toFixed(1)} />
+              <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} formatter={(value: any) => value == null ? "—" : value.toFixed(1)} />
               <Legend />
               <Line type="monotone" dataKey="forwardReach2025" stroke="#3b82f6" name="2025" strokeWidth={2} dot={{ r: 4 }} />
               <Line type="monotone" dataKey="forwardReach2026" stroke="#f97316" name="2026" strokeWidth={2} dot={{ r: 4 }} />
+              <Line type="monotone" dataKey="forwardReach2027" stroke="#eab308" name="2027" strokeWidth={2} dot={{ r: 4 }} />
               <ReferenceLine y={NORMATIVE_VALUES.forwardReach} stroke="#94a3b8" strokeDasharray="5 5" label={{ value: "Normative (29cm)", position: "right", fill: "#64748b", fontSize: 11 }} />
             </LineChart>
+          </ResponsiveContainer>
+        </div>
+
+        {/* New 2027-only hamstring and knee-flexion group chart */}
+        <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
+          <h3 className="text-lg font-bold text-slate-800 mb-1">Hamstrings 90–90 &amp; Knee Flexion — 2027</h3>
+          <p className="text-xs text-slate-500 mb-4">New 2027 measurements only. Hamstrings 90–90 should be &lt;16°; knee flexion should be &gt;60°.</p>
+          <ResponsiveContainer width="100%" height={Math.max(320, groupData.length * 28)}>
+            <BarChart data={groupData} margin={{ top: 20, right: 30, left: 0, bottom: 90 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+              <XAxis dataKey="name" angle={-45} textAnchor="end" height={110} tick={{ fontSize: 10 }} />
+              <YAxis label={{ value: "°", angle: -90, position: "insideLeft" }} />
+              <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} formatter={(value: any) => value == null ? "—" : value.toFixed(1)} />
+              <Legend />
+              <Bar dataKey="hamstrings90_90L2027" fill="#f97316" name="L Hamstrings 90–90 (2027)" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="hamstrings90_90R2027" fill="#fb923c" name="R Hamstrings 90–90 (2027)" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="kneeFlexionL2027" fill="#22c55e" name="L Knee Flexion (2027)" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="kneeFlexionR2027" fill="#16a34a" name="R Knee Flexion (2027)" radius={[6, 6, 0, 0]} />
+              <ReferenceLine y={NORMATIVE_VALUES.hamstrings90_90} stroke="#ef4444" strokeDasharray="5 5" label={{ value: "Hamstrings norm <16°", position: "right", fill: "#dc2626", fontSize: 10 }} />
+              <ReferenceLine y={NORMATIVE_VALUES.kneeFlexion} stroke="#10b981" strokeDasharray="5 5" label={{ value: "Knee flexion norm >60°", position: "insideTopRight", fill: "#059669", fontSize: 10 }} />
+            </BarChart>
           </ResponsiveContainer>
         </div>
 

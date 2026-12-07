@@ -21,12 +21,16 @@ const NORMATIVE_VALUES = {
   hamstrings90_90: 16,
   kneeFlexion: 60,
   forwardReach: 29,
-  hipStrength: 200,
+  hipFlexors: 250,
+  hipExtensors: 400,
+  hipAdductors: 300,
+  hipAbductors: 300,
   addAbdRatio: 1,
-  ankleStrength: 600,
-  trunkFlexors: 240,
-  trunkExtensors: 180,
-  trunkLateral: 120,
+  ankleStrength: 900,
+  trunkFlexors: 224,
+  trunkExtensors: 163,
+  trunkLeftLateral: 103,
+  trunkRightLateral: 104,
 };
 
 export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
@@ -70,30 +74,42 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
         rhFlexors2025: data2025.isometricStrength.rhFlexors,
         lhFlexors2026: data2026.isometricStrength.lhFlexors,
         rhFlexors2026: data2026.isometricStrength.rhFlexors,
+        lhFlexors2027: data2027.isometricStrength.lhFlexors,
+        rhFlexors2027: data2027.isometricStrength.rhFlexors,
         lhExtensors2025: data2025.isometricStrength.lhExtensors,
         rhExtensors2025: data2025.isometricStrength.rhExtensors,
         lhExtensors2026: data2026.isometricStrength.lhExtensors,
         rhExtensors2026: data2026.isometricStrength.rhExtensors,
+        lhExtensors2027: data2027.isometricStrength.lhExtensors,
+        rhExtensors2027: data2027.isometricStrength.rhExtensors,
         // Isometric Strength - Adductors (both years)
         lhAdductors2025: data2025.isometricStrength.lhAdductors,
         rhAdductors2025: data2025.isometricStrength.rhAdductors,
         lhAdductors2026: data2026.isometricStrength.lhAdductors,
         rhAdductors2026: data2026.isometricStrength.rhAdductors,
+        lhAdductors2027: data2027.isometricStrength.lhAdductors,
+        rhAdductors2027: data2027.isometricStrength.rhAdductors,
         // Isometric Strength - Abductors (both years)
         lhAbductors2025: data2025.isometricStrength.lhAbductors,
         rhAbductors2025: data2025.isometricStrength.rhAbductors,
         lhAbductors2026: data2026.isometricStrength.lhAbductors,
         rhAbductors2026: data2026.isometricStrength.rhAbductors,
+        lhAbductors2027: data2027.isometricStrength.lhAbductors,
+        rhAbductors2027: data2027.isometricStrength.rhAbductors,
         // Isometric Strength - Plantarflexors (both years)
         laPlantarflexors2025: data2025.isometricStrength.laPlantarflexors,
         raPlantarflexors2025: data2025.isometricStrength.raPlantarflexors,
         laPlantarflexors2026: data2026.isometricStrength.laPlantarflexors,
         raPlantarflexors2026: data2026.isometricStrength.raPlantarflexors,
+        laPlantarflexors2027: data2027.isometricStrength.laPlantarflexors,
+        raPlantarflexors2027: data2027.isometricStrength.raPlantarflexors,
         // Add/Abd Ratios (both years)
         lhAddAbdRatio2025: data2025.isometricStrength.lhAddAbdRatio,
         rhAddAbdRatio2025: data2025.isometricStrength.rhAddAbdRatio,
         lhAddAbdRatio2026: data2026.isometricStrength.lhAddAbdRatio,
         rhAddAbdRatio2026: data2026.isometricStrength.rhAddAbdRatio,
+        lhAddAbdRatio2027: data2027.isometricStrength.lhAddAbdRatio,
+        rhAddAbdRatio2027: data2027.isometricStrength.rhAddAbdRatio,
         // Trunk Endurance (seconds) - both years
         flexors2025: data2025.trunkEndurance.flexors,
         extensors2025: data2025.trunkEndurance.extensors,
@@ -103,6 +119,10 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
         extensors2026: data2026.trunkEndurance.extensors,
         leftLateral2026: data2026.trunkEndurance.leftLateral,
         rightLateral2026: data2026.trunkEndurance.rightLateral,
+        flexors2027: data2027.trunkEndurance.flexors,
+        extensors2027: data2027.trunkEndurance.extensors,
+        leftLateral2027: data2027.trunkEndurance.leftLateral,
+        rightLateral2027: data2027.trunkEndurance.rightLateral,
         // FMS - both years
         fms2025: data2025.functionalMovement.totalScore,
         fms2026: data2026.functionalMovement.totalScore,
@@ -273,18 +293,18 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
               </thead>
               <tbody>
                 {groupData.map((athlete, idx) => {
-                  const renderCell = (val2025: number | null, val2026: number | null) => {
-                    if (!val2025 || !val2026) return <td className="px-3 py-2 text-center text-slate-400">-</td>;
-                    const change = val2026 - val2025;
-                    const changePercent = ((change / val2025) * 100).toFixed(1);
-                    const isIncrease = change > 0;
+                  const renderCell = (val2025: number | null, val2026: number | null, val2027: number | null, normative: number) => {
+                    if (val2025 == null && val2026 == null && val2027 == null) return <td className="px-3 py-2 text-center text-slate-400">-</td>;
+                    const change = val2027 != null && val2026 != null ? val2027 - val2026 : null;
+                    const changePercent = change != null && val2026 ? ((change / val2026) * 100).toFixed(1) : null;
+                    const isAboveNorm = val2027 != null && val2027 >= normative;
                     return (
                       <td className="px-3 py-2 text-center">
                         <div className="text-xs">
-                          <div className="font-semibold">{val2026.toFixed(0)}</div>
-                          <div className={`text-xs font-bold ${isIncrease ? 'text-green-600' : 'text-red-600'}`}>
-                            {isIncrease ? '↑' : '↓'} {Math.abs(parseFloat(changePercent))}%
-                          </div>
+                          <div>25: {val2025 == null ? '-' : val2025.toFixed(0)}</div>
+                          <div>26: {val2026 == null ? '-' : val2026.toFixed(0)}</div>
+                          <div className={`font-semibold ${isAboveNorm ? 'text-green-600' : 'text-red-600'}`}>27: {val2027 == null ? '-' : val2027.toFixed(0)}</div>
+                          {changePercent != null && <div className={`text-xs font-bold ${change! > 0 ? 'text-green-600' : 'text-red-600'}`}>{change! > 0 ? '↑' : '↓'} {Math.abs(parseFloat(changePercent))}% vs 26</div>}
                         </div>
                       </td>
                     );
@@ -292,29 +312,29 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
                   return (
                     <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50'} style={{ borderBottom: '1px solid #e2e8f0' }}>
                       <td className="px-3 py-2 font-semibold text-slate-700">{athlete.name}</td>
-                      {renderCell(athlete.lhAdductors2025, athlete.lhAdductors2026)}
-                      {renderCell(athlete.rhAdductors2025, athlete.rhAdductors2026)}
-                      {renderCell(athlete.lhAbductors2025, athlete.lhAbductors2026)}
-                      {renderCell(athlete.rhAbductors2025, athlete.rhAbductors2026)}
-                      {renderCell(athlete.lhFlexors2025, athlete.lhFlexors2026)}
-                      {renderCell(athlete.rhFlexors2025, athlete.rhFlexors2026)}
-                      {renderCell(athlete.lhExtensors2025, athlete.lhExtensors2026)}
-                      {renderCell(athlete.rhExtensors2025, athlete.rhExtensors2026)}
-                      {renderCell(athlete.laPlantarflexors2025, athlete.laPlantarflexors2026)}
-                      {renderCell(athlete.raPlantarflexors2025, athlete.raPlantarflexors2026)}
+                      {renderCell(athlete.lhAdductors2025, athlete.lhAdductors2026, athlete.lhAdductors2027, NORMATIVE_VALUES.hipAdductors)}
+                      {renderCell(athlete.rhAdductors2025, athlete.rhAdductors2026, athlete.rhAdductors2027, NORMATIVE_VALUES.hipAdductors)}
+                      {renderCell(athlete.lhAbductors2025, athlete.lhAbductors2026, athlete.lhAbductors2027, NORMATIVE_VALUES.hipAbductors)}
+                      {renderCell(athlete.rhAbductors2025, athlete.rhAbductors2026, athlete.rhAbductors2027, NORMATIVE_VALUES.hipAbductors)}
+                      {renderCell(athlete.lhFlexors2025, athlete.lhFlexors2026, athlete.lhFlexors2027, NORMATIVE_VALUES.hipFlexors)}
+                      {renderCell(athlete.rhFlexors2025, athlete.rhFlexors2026, athlete.rhFlexors2027, NORMATIVE_VALUES.hipFlexors)}
+                      {renderCell(athlete.lhExtensors2025, athlete.lhExtensors2026, athlete.lhExtensors2027, NORMATIVE_VALUES.hipExtensors)}
+                      {renderCell(athlete.rhExtensors2025, athlete.rhExtensors2026, athlete.rhExtensors2027, NORMATIVE_VALUES.hipExtensors)}
+                      {renderCell(athlete.laPlantarflexors2025, athlete.laPlantarflexors2026, athlete.laPlantarflexors2027, NORMATIVE_VALUES.ankleStrength)}
+                      {renderCell(athlete.raPlantarflexors2025, athlete.raPlantarflexors2026, athlete.raPlantarflexors2027, NORMATIVE_VALUES.ankleStrength)}
                     </tr>
                   );
                 })}
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-slate-500 mt-3">↑ = Improvement | ↓ = Decline | Values show 2026 data with % change from 2025</p>
+          <p className="text-xs text-slate-500 mt-3">Each cell shows 2025 / 2026 / 2027; percentage is the 2026→2027 change. Norms: flexors &gt;250N · extensors &gt;400N · adductors/abductors &gt;300N · plantarflexors &gt;900N.</p>
         </div>
 
-        {/* Add/Abd Ratios - Two Side-by-Side Horizontal Dumbbell Charts (2025 vs 2026) */}
+        {/* Add/Abd Ratios - Three-year horizontal scatter charts */}
         <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
           <h3 className="text-lg font-bold text-slate-800 mb-4">Add/Abd Ratios - Horizontal Dumbbell Chart</h3>
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* 2025 Chart */}
             <div>
               <h4 className="text-sm font-semibold text-slate-700 mb-3 text-center">2025</h4>
@@ -453,13 +473,30 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
                 </ScatterChart>
               </ResponsiveContainer>
             </div>
+            {/* 2027 Chart */}
+            <div>
+              <h4 className="text-sm font-semibold text-slate-700 mb-3 text-center">2027</h4>
+              <ResponsiveContainer width="100%" height={Math.max(300, groupData.length * 40)}>
+                <ScatterChart margin={{ top: 20, right: 30, left: 120, bottom: 20 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                  <XAxis type="number" dataKey="ratio" name="Ratio Value" domain={[0.6, 1.5]} tick={{ fontSize: 11 }} />
+                  <YAxis type="category" dataKey="name" name="Athlete" width={110} tick={{ fontSize: 10 }} />
+                  <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} cursor={{ strokeDasharray: "3 3" }} />
+                  <Legend />
+                  <ReferenceLine x={NORMATIVE_VALUES.addAbdRatio} stroke="#ef4444" strokeDasharray="5 5" label={{ value: "Normative (1.0)", position: "top", fill: "#64748b", fontSize: 11 }} />
+                  <Scatter name="Left Leg" data={groupData.map((a) => ({ name: a.name, ratio: a.lhAddAbdRatio2027, side: "LH" }))} fill="#eab308" shape="circle" />
+                  <Scatter name="Right Leg" data={groupData.map((a) => ({ name: a.name, ratio: a.rhAddAbdRatio2027, side: "RH" }))} fill="#84cc16" shape="circle" />
+                </ScatterChart>
+              </ResponsiveContainer>
+            </div>
           </div>
+          <p className="text-xs text-slate-500 mt-3">Normative add/abd ratio: 1.00 for both left and right legs. Group charts show 2025–2027.</p>
         </div>
 
-        {/* Trunk Endurance - Side by Side 2025 vs 2026 */}
+        {/* Trunk Endurance - Three-year comparison */}
         <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
           <h3 className="text-lg font-bold text-slate-800 mb-4">Trunk Endurance (seconds)</h3>
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* 2025 Chart */}
             <div>
               <h4 className="text-sm font-semibold text-slate-700 mb-3 text-center">2025</h4>
@@ -474,6 +511,10 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
                   <Bar dataKey="extensors2025" fill="#10b981" name="Extensors" radius={[0, 8, 8, 0]} />
                   <Bar dataKey="leftLateral2025" fill="#f59e0b" name="Left Lateral" radius={[0, 8, 8, 0]} />
                   <Bar dataKey="rightLateral2025" fill="#ec4899" name="Right Lateral" radius={[0, 8, 8, 0]} />
+                  <ReferenceLine x={NORMATIVE_VALUES.trunkFlexors} stroke="#6366f1" strokeDasharray="5 5" label={{ value: "F 224", position: "top", fontSize: 9 }} />
+                  <ReferenceLine x={NORMATIVE_VALUES.trunkExtensors} stroke="#10b981" strokeDasharray="5 5" label={{ value: "E 163", position: "insideTop", fontSize: 9 }} />
+                  <ReferenceLine x={NORMATIVE_VALUES.trunkLeftLateral} stroke="#f59e0b" strokeDasharray="5 5" label={{ value: "L 103", position: "insideBottom", fontSize: 9 }} />
+                  <ReferenceLine x={NORMATIVE_VALUES.trunkRightLateral} stroke="#ec4899" strokeDasharray="5 5" label={{ value: "R 104", position: "insideBottom", fontSize: 9 }} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -491,10 +532,36 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
                   <Bar dataKey="extensors2026" fill="#10b981" name="Extensors" radius={[0, 8, 8, 0]} />
                   <Bar dataKey="leftLateral2026" fill="#f59e0b" name="Left Lateral" radius={[0, 8, 8, 0]} />
                   <Bar dataKey="rightLateral2026" fill="#ec4899" name="Right Lateral" radius={[0, 8, 8, 0]} />
+                  <ReferenceLine x={NORMATIVE_VALUES.trunkFlexors} stroke="#6366f1" strokeDasharray="5 5" label={{ value: "F 224", position: "top", fontSize: 9 }} />
+                  <ReferenceLine x={NORMATIVE_VALUES.trunkExtensors} stroke="#10b981" strokeDasharray="5 5" label={{ value: "E 163", position: "insideTop", fontSize: 9 }} />
+                  <ReferenceLine x={NORMATIVE_VALUES.trunkLeftLateral} stroke="#f59e0b" strokeDasharray="5 5" label={{ value: "L 103", position: "insideBottom", fontSize: 9 }} />
+                  <ReferenceLine x={NORMATIVE_VALUES.trunkRightLateral} stroke="#ec4899" strokeDasharray="5 5" label={{ value: "R 104", position: "insideBottom", fontSize: 9 }} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+            {/* 2027 Chart */}
+            <div>
+              <h4 className="text-sm font-semibold text-slate-700 mb-3 text-center">2027</h4>
+              <ResponsiveContainer width="100%" height={350}>
+                <BarChart data={groupData} layout="vertical" margin={{ top: 20, right: 30, left: 100, bottom: 20 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                  <XAxis type="number" label={{ value: "sec", position: "insideBottomRight", offset: -10 }} tick={{ fontSize: 10 }} />
+                  <YAxis dataKey="name" type="category" width={90} tick={{ fontSize: 9 }} />
+                  <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} formatter={(value: any) => value.toFixed(1)} />
+                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <Bar dataKey="flexors2027" fill="#6366f1" name="Flexors" radius={[0, 8, 8, 0]} />
+                  <Bar dataKey="extensors2027" fill="#10b981" name="Extensors" radius={[0, 8, 8, 0]} />
+                  <Bar dataKey="leftLateral2027" fill="#f59e0b" name="Left Lateral" radius={[0, 8, 8, 0]} />
+                  <Bar dataKey="rightLateral2027" fill="#ec4899" name="Right Lateral" radius={[0, 8, 8, 0]} />
+                  <ReferenceLine x={NORMATIVE_VALUES.trunkFlexors} stroke="#6366f1" strokeDasharray="5 5" label={{ value: "F 224", position: "top", fontSize: 9 }} />
+                  <ReferenceLine x={NORMATIVE_VALUES.trunkExtensors} stroke="#10b981" strokeDasharray="5 5" label={{ value: "E 163", position: "insideTop", fontSize: 9 }} />
+                  <ReferenceLine x={NORMATIVE_VALUES.trunkLeftLateral} stroke="#f59e0b" strokeDasharray="5 5" label={{ value: "L 103", position: "insideBottom", fontSize: 9 }} />
+                  <ReferenceLine x={NORMATIVE_VALUES.trunkRightLateral} stroke="#ec4899" strokeDasharray="5 5" label={{ value: "R 104", position: "insideBottom", fontSize: 9 }} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           </div>
+          <p className="text-xs text-slate-500 mt-3">Normative hold times: flexors 224 sec · extensors 163 sec · left lateral 103 sec · right lateral 104 sec. Charts show 2025–2027.</p>
         </div>
 
         {/* FMS Scores - Composed Chart with both years */}

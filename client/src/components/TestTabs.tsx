@@ -30,12 +30,16 @@ const NORMATIVE_VALUES = {
   hamstrings90_90: 16,
   kneeFlexion: 60,
   forwardReach: 29,
-  hipStrength: 200,
+  hipFlexors: 250,
+  hipExtensors: 400,
+  hipAdductors: 300,
+  hipAbductors: 300,
   addAbdRatio: 1,
-  ankleStrength: 600,
-  trunkFlexors: 240,
-  trunkExtensors: 180,
-  trunkLateral: 120,
+  ankleStrength: 900,
+  trunkFlexors: 224,
+  trunkExtensors: 163,
+  trunkLeftLateral: 103,
+  trunkRightLateral: 104,
 };
 
 export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }: TestTabsProps) {
@@ -68,14 +72,14 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
 
   // Isometric Strength - Main measurements (without ratios)
   const isometricData = [
-    { name: "LH Flexors", 2025: d25.isometricStrength.lhFlexors, 2026: d26.isometricStrength.lhFlexors, 2027: d27.isometricStrength.lhFlexors, normative: NORMATIVE_VALUES.hipStrength },
-    { name: "RH Flexors", 2025: d25.isometricStrength.rhFlexors, 2026: d26.isometricStrength.rhFlexors, 2027: d27.isometricStrength.rhFlexors, normative: NORMATIVE_VALUES.hipStrength },
-    { name: "LH Extensors", 2025: d25.isometricStrength.lhExtensors, 2026: d26.isometricStrength.lhExtensors, 2027: d27.isometricStrength.lhExtensors, normative: NORMATIVE_VALUES.hipStrength },
-    { name: "RH Extensors", 2025: d25.isometricStrength.rhExtensors, 2026: d26.isometricStrength.rhExtensors, 2027: d27.isometricStrength.rhExtensors, normative: NORMATIVE_VALUES.hipStrength },
-    { name: "LH Adductors", 2025: d25.isometricStrength.lhAdductors, 2026: d26.isometricStrength.lhAdductors, 2027: d27.isometricStrength.lhAdductors, normative: NORMATIVE_VALUES.hipStrength },
-    { name: "RH Adductors", 2025: d25.isometricStrength.rhAdductors, 2026: d26.isometricStrength.rhAdductors, 2027: d27.isometricStrength.rhAdductors, normative: NORMATIVE_VALUES.hipStrength },
-    { name: "LH Abductors", 2025: d25.isometricStrength.lhAbductors, 2026: d26.isometricStrength.lhAbductors, 2027: d27.isometricStrength.lhAbductors, normative: NORMATIVE_VALUES.hipStrength },
-    { name: "RH Abductors", 2025: d25.isometricStrength.rhAbductors, 2026: d26.isometricStrength.rhAbductors, 2027: d27.isometricStrength.rhAbductors, normative: NORMATIVE_VALUES.hipStrength },
+    { name: "LH Flexors", 2025: d25.isometricStrength.lhFlexors, 2026: d26.isometricStrength.lhFlexors, 2027: d27.isometricStrength.lhFlexors, normative: NORMATIVE_VALUES.hipFlexors },
+    { name: "RH Flexors", 2025: d25.isometricStrength.rhFlexors, 2026: d26.isometricStrength.rhFlexors, 2027: d27.isometricStrength.rhFlexors, normative: NORMATIVE_VALUES.hipFlexors },
+    { name: "LH Extensors", 2025: d25.isometricStrength.lhExtensors, 2026: d26.isometricStrength.lhExtensors, 2027: d27.isometricStrength.lhExtensors, normative: NORMATIVE_VALUES.hipExtensors },
+    { name: "RH Extensors", 2025: d25.isometricStrength.rhExtensors, 2026: d26.isometricStrength.rhExtensors, 2027: d27.isometricStrength.rhExtensors, normative: NORMATIVE_VALUES.hipExtensors },
+    { name: "LH Adductors", 2025: d25.isometricStrength.lhAdductors, 2026: d26.isometricStrength.lhAdductors, 2027: d27.isometricStrength.lhAdductors, normative: NORMATIVE_VALUES.hipAdductors },
+    { name: "RH Adductors", 2025: d25.isometricStrength.rhAdductors, 2026: d26.isometricStrength.rhAdductors, 2027: d27.isometricStrength.rhAdductors, normative: NORMATIVE_VALUES.hipAdductors },
+    { name: "LH Abductors", 2025: d25.isometricStrength.lhAbductors, 2026: d26.isometricStrength.lhAbductors, 2027: d27.isometricStrength.lhAbductors, normative: NORMATIVE_VALUES.hipAbductors },
+    { name: "RH Abductors", 2025: d25.isometricStrength.rhAbductors, 2026: d26.isometricStrength.rhAbductors, 2027: d27.isometricStrength.rhAbductors, normative: NORMATIVE_VALUES.hipAbductors },
   ];
 
   // Ankle Plantarflexors - Separate (different normative)
@@ -94,8 +98,8 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
   const trunkData = [
     { name: "Flexors", 2025: d25.trunkEndurance.flexors, 2026: d26.trunkEndurance.flexors, 2027: d27.trunkEndurance.flexors, normative: NORMATIVE_VALUES.trunkFlexors },
     { name: "Extensors", 2025: d25.trunkEndurance.extensors, 2026: d26.trunkEndurance.extensors, 2027: d27.trunkEndurance.extensors, normative: NORMATIVE_VALUES.trunkExtensors },
-    { name: "Left Lateral", 2025: d25.trunkEndurance.leftLateral, 2026: d26.trunkEndurance.leftLateral, 2027: d27.trunkEndurance.leftLateral, normative: NORMATIVE_VALUES.trunkLateral },
-    { name: "Right Lateral", 2025: d25.trunkEndurance.rightLateral, 2026: d26.trunkEndurance.rightLateral, 2027: d27.trunkEndurance.rightLateral, normative: NORMATIVE_VALUES.trunkLateral },
+    { name: "Left Lateral", 2025: d25.trunkEndurance.leftLateral, 2026: d26.trunkEndurance.leftLateral, 2027: d27.trunkEndurance.leftLateral, normative: NORMATIVE_VALUES.trunkLeftLateral },
+    { name: "Right Lateral", 2025: d25.trunkEndurance.rightLateral, 2026: d26.trunkEndurance.rightLateral, 2027: d27.trunkEndurance.rightLateral, normative: NORMATIVE_VALUES.trunkRightLateral },
   ];
 
   const cmj2025 = d25.counterMovementJump;
@@ -138,9 +142,10 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
   };
 
   // Metric Card Component
-  const MetricCard = ({ label, value2025, value2026, unit, normative }: any) => {
-    const { change, percent } = calculateChange(value2025, value2026);
-    const isAboveNorm = value2026 >= normative;
+  const MetricCard = ({ label, value2025, value2026, value2027, unit, normative }: any) => {
+    const comparisonValue = value2027 ?? value2026;
+    const { change, percent } = calculateChange(value2026, comparisonValue);
+    const isAboveNorm = comparisonValue >= normative;
     return (
       <div className="bg-gradient-to-br from-slate-50 to-slate-100 p-4 rounded-lg border border-slate-200">
         <p className="text-xs font-semibold text-slate-600 mb-2">{label}</p>
@@ -148,10 +153,11 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
           <div>
             <p className="text-sm text-slate-500">2025: <span className="font-bold text-slate-800">{value2025 == null ? "—" : `${value2025.toFixed(1)}${unit}`}</span></p>
             <p className="text-sm text-slate-500">2026: <span className="font-bold text-slate-800">{value2026 == null ? "—" : `${value2026.toFixed(1)}${unit}`}</span></p>
+            {value2027 !== undefined && <p className="text-sm text-slate-500">2027: <span className="font-bold text-slate-800">{value2027 == null ? "—" : `${value2027.toFixed(1)}${unit}`}</span></p>}
           </div>
           <div className={`text-right ${parseFloat(change) >= 0 ? "text-green-600" : "text-red-600"}`}>
             <p className="text-sm font-bold">{parseFloat(change) >= 0 ? "+" : ""}{change}{unit}</p>
-            <p className="text-xs">{parseFloat(change) >= 0 ? "+" : ""}{percent}%</p>
+            <p className="text-xs">{value2027 !== undefined ? "26→27 " : ""}{parseFloat(change) >= 0 ? "+" : ""}{percent}%</p>
           </div>
         </div>
         <p className={`text-xs font-semibold ${isAboveNorm ? "text-green-600" : "text-red-600"}`}>
@@ -326,7 +332,9 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
                 <Bar dataKey="2025" fill="#6366f1" name="2025" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="2026" fill="#0ea5e9" name="2026" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="2027" fill="#eab308" name="2027" radius={[4, 4, 0, 0]} />
-                <ReferenceLine y={NORMATIVE_VALUES.hipStrength} stroke="#94a3b8" strokeDasharray="5 5" label={{ value: "Normative (200N)", position: "right", fill: "#64748b", fontSize: 10 }} />
+                <ReferenceLine y={NORMATIVE_VALUES.hipFlexors} stroke="#6366f1" strokeDasharray="5 5" label={{ value: "Flexors >250N", position: "right", fill: "#6366f1", fontSize: 9 }} />
+                <ReferenceLine y={NORMATIVE_VALUES.hipAdductors} stroke="#94a3b8" strokeDasharray="5 5" label={{ value: "Adductors/abductors >300N", position: "right", fill: "#64748b", fontSize: 9 }} />
+                <ReferenceLine y={NORMATIVE_VALUES.hipExtensors} stroke="#f97316" strokeDasharray="5 5" label={{ value: "Extensors >400N", position: "right", fill: "#ea580c", fontSize: 9 }} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -334,7 +342,7 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
           {/* Metric Cards for Hip Strength */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {isometricData.map((item, idx) => (
-              <MetricCard key={idx} label={item.name} value2025={item["2025"]} value2026={item["2026"]} unit="N" normative={item.normative} />
+              <MetricCard key={idx} label={item.name} value2025={item["2025"]} value2026={item["2026"]} value2027={item["2027"]} unit="N" normative={item.normative} />
             ))}
           </div>
 
@@ -351,7 +359,7 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
                 <Bar dataKey="2025" fill="#10b981" name="2025" radius={[8, 8, 0, 0]} />
                 <Bar dataKey="2026" fill="#f59e0b" name="2026" radius={[8, 8, 0, 0]} />
                 <Bar dataKey="2027" fill="#eab308" name="2027" radius={[8, 8, 0, 0]} />
-                <ReferenceLine y={NORMATIVE_VALUES.ankleStrength} stroke="#94a3b8" strokeDasharray="5 5" label={{ value: "Normative (600N)", position: "right", fill: "#64748b", fontSize: 11 }} />
+                <ReferenceLine y={NORMATIVE_VALUES.ankleStrength} stroke="#94a3b8" strokeDasharray="5 5" label={{ value: "Normative (>900N)", position: "right", fill: "#64748b", fontSize: 11 }} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -359,32 +367,32 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
           {/* Ankle Metric Cards */}
           <div className="grid grid-cols-2 gap-4">
             {ankleData.map((item, idx) => (
-              <MetricCard key={idx} label={item.name} value2025={item["2025"]} value2026={item["2026"]} unit="N" normative={item.normative} />
+              <MetricCard key={idx} label={item.name} value2025={item["2025"]} value2026={item["2026"]} value2027={item["2027"]} unit="N" normative={item.normative} />
             ))}
           </div>
 
           {/* Add/Abd Ratios - Horizontal Dumbbell Scatter Chart */}
           <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
-            <h3 className="text-lg font-bold text-slate-800 mb-4">Add/Abd Ratios - Left vs Right (2025 vs 2026)</h3>
+            <h3 className="text-lg font-bold text-slate-800 mb-4">Add/Abd Ratios - Left vs Right (2025–2027)</h3>
             <ResponsiveContainer width="100%" height={300}>
               <ScatterChart margin={{ top: 20, right: 30, left: 80, bottom: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                <XAxis 
-                  type="number" 
-                  dataKey="ratio" 
+                <XAxis
+                  type="number"
+                  dataKey="ratio"
                   name="Ratio Value"
                   domain={[0.6, 1.4]}
                   label={{ value: "Ratio Value", position: "insideBottomRight", offset: -10 }}
                   tick={{ fontSize: 11 }}
                 />
-                <YAxis 
-                  type="category" 
-                  dataKey="name" 
+                <YAxis
+                  type="category"
+                  dataKey="name"
                   name="Side"
                   width={70}
                   tick={{ fontSize: 11 }}
                 />
-                <Tooltip 
+                <Tooltip
                   contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }}
                   cursor={{ strokeDasharray: "3 3" }}
                   content={({ active, payload }) => {
@@ -401,48 +409,61 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
                   }}
                 />
                 <Legend />
-                <ReferenceLine 
-                  x={1} 
-                  stroke="#ef4444" 
-                  strokeDasharray="5 5" 
-                  label={{ value: "Normative (1.0)", position: "top", fill: "#64748b", fontSize: 11 }} 
+                <ReferenceLine
+                  x={1}
+                  stroke="#ef4444"
+                  strokeDasharray="5 5"
+                  label={{ value: "Normative (1.0)", position: "top", fill: "#64748b", fontSize: 11 }}
                 />
                 {/* Left Hip 2025 */}
-                <Scatter 
-                  name="LH 2025" 
-                  data={[{ name: "Left Hip", ratio: ratioData[0]["2025"], year: "2025" }]} 
-                  fill="#6366f1" 
+                <Scatter
+                  name="LH 2025"
+                  data={[{ name: "Left Hip", ratio: ratioData[0]["2025"], year: "2025" }]}
+                  fill="#6366f1"
                   shape="circle"
                 />
                 {/* Left Hip 2026 */}
-                <Scatter 
-                  name="LH 2026" 
-                  data={[{ name: "Left Hip", ratio: ratioData[0]["2026"], year: "2026" }]} 
-                  fill="#06b6d4" 
+                <Scatter
+                  name="LH 2026"
+                  data={[{ name: "Left Hip", ratio: ratioData[0]["2026"], year: "2026" }]}
+                  fill="#06b6d4"
                   shape="circle"
                 />
                 {/* Right Hip 2025 */}
-                <Scatter 
-                  name="RH 2025" 
-                  data={[{ name: "Right Hip", ratio: ratioData[1]["2025"], year: "2025" }]} 
-                  fill="#f97316" 
+                <Scatter
+                  name="RH 2025"
+                  data={[{ name: "Right Hip", ratio: ratioData[1]["2025"], year: "2025" }]}
+                  fill="#f97316"
                   shape="circle"
                 />
                 {/* Right Hip 2026 */}
-                <Scatter 
-                  name="RH 2026" 
-                  data={[{ name: "Right Hip", ratio: ratioData[1]["2026"], year: "2026" }]} 
-                  fill="#f59e0b" 
+                <Scatter
+                  name="RH 2026"
+                  data={[{ name: "Right Hip", ratio: ratioData[1]["2026"], year: "2026" }]}
+                  fill="#f59e0b"
+                  shape="circle"
+                />
+                <Scatter
+                  name="LH 2027"
+                  data={[{ name: "Left Hip", ratio: ratioData[0]["2027"], year: "2027" }]}
+                  fill="#eab308"
+                  shape="circle"
+                />
+                <Scatter
+                  name="RH 2027"
+                  data={[{ name: "Right Hip", ratio: ratioData[1]["2027"], year: "2027" }]}
+                  fill="#84cc16"
                   shape="circle"
                 />
               </ScatterChart>
             </ResponsiveContainer>
-            
+
             {/* Ratio Cards Below Chart */}
             <div className="grid grid-cols-2 gap-4 mt-6">
               {ratioData.map((item, idx) => {
                 const { change, percent } = calculateChange(item["2025"], item["2026"]);
-                const isBalanced = item["2026"] != null && Math.abs(item["2026"] - item.normative) < 0.2;
+                const latestRatio = item["2027"] ?? item["2026"];
+                const isBalanced = latestRatio != null && Math.abs(latestRatio - item.normative) < 0.2;
                 return (
                   <div key={idx} className="bg-gradient-to-br from-slate-50 to-slate-100 p-4 rounded-lg border border-slate-200">
                     <p className="text-sm font-semibold text-slate-700 mb-2">{item.name}</p>
@@ -454,6 +475,10 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
                       <div className="flex justify-between">
                         <span className="text-slate-600">2026:</span>
                         <span className="font-bold text-slate-800">{item["2026"] == null ? "—" : item["2026"].toFixed(2)}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-slate-600">2027:</span>
+                        <span className="font-bold text-slate-800">{item["2027"] == null ? "—" : item["2027"].toFixed(2)}</span>
                       </div>
                       <div className="flex justify-between pt-1 border-t border-slate-300">
                         <span className="text-slate-600">Change:</span>
@@ -478,7 +503,7 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
         <div className="space-y-6">
           <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
             <h3 className="text-lg font-bold text-slate-800 mb-6">Functional Movement Screen Score</h3>
-            
+
             {/* FMS Gauge-like display using simple cards */}
             <div className="grid grid-cols-2 gap-6">
               {/* 2025 Score */}
@@ -548,7 +573,10 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
                 <Bar dataKey="2025" fill="#6366f1" name="2025" radius={[0, 8, 8, 0]} />
                 <Bar dataKey="2026" fill="#0ea5e9" name="2026" radius={[0, 8, 8, 0]} />
                 <Bar dataKey="2027" fill="#eab308" name="2027" radius={[0, 8, 8, 0]} />
-                <ReferenceLine x={NORMATIVE_VALUES.trunkFlexors} stroke="#94a3b8" strokeDasharray="5 5" label={{ value: "Norm", position: "top", fill: "#64748b", fontSize: 10 }} />
+                <ReferenceLine x={NORMATIVE_VALUES.trunkFlexors} stroke="#6366f1" strokeDasharray="5 5" label={{ value: "Flexors 224", position: "top", fill: "#6366f1", fontSize: 10 }} />
+                <ReferenceLine x={NORMATIVE_VALUES.trunkExtensors} stroke="#10b981" strokeDasharray="5 5" label={{ value: "Extensors 163", position: "insideTop", fill: "#059669", fontSize: 10 }} />
+                <ReferenceLine x={NORMATIVE_VALUES.trunkLeftLateral} stroke="#f59e0b" strokeDasharray="5 5" label={{ value: "L lateral 103", position: "insideBottom", fill: "#d97706", fontSize: 10 }} />
+                <ReferenceLine x={NORMATIVE_VALUES.trunkRightLateral} stroke="#ec4899" strokeDasharray="5 5" label={{ value: "R lateral 104", position: "insideBottom", fill: "#db2777", fontSize: 10 }} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -556,9 +584,10 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
           {/* Metric Cards */}
           <div className="grid grid-cols-2 gap-4">
             {trunkData.map((item, idx) => (
-              <MetricCard key={idx} label={item.name} value2025={item["2025"]} value2026={item["2026"]} unit="sec" normative={item.normative} />
+              <MetricCard key={idx} label={item.name} value2025={item["2025"]} value2026={item["2026"]} value2027={item["2027"]} unit="sec" normative={item.normative} />
             ))}
           </div>
+          <p className="text-xs text-slate-500">Normative hold times: flexors 224 sec · extensors 163 sec · left lateral 103 sec · right lateral 104 sec. Cards show 2025–2027 values.</p>
         </div>
       )}
 

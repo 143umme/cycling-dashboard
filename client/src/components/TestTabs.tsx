@@ -270,22 +270,40 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
             ))}
           </div>
 
-          {/* New 2027-only hamstring and knee-flexion chart */}
+          {/* New 2027-only hamstring and knee-flexion charts */}
           <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
             <h3 className="text-lg font-bold text-slate-800 mb-1">Hamstrings 90–90 &amp; Knee Flexion (2027)</h3>
-            <p className="text-xs text-slate-500 mb-4">New 2027 measurements only. Hamstrings 90–90 should be &lt;16°; knee flexion should be &gt;60°.</p>
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={kneeAndHamstringData} margin={{ top: 20, right: 30, left: 0, bottom: 70 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                <XAxis dataKey="name" angle={-20} textAnchor="end" height={90} tick={{ fontSize: 11 }} />
-                <YAxis label={{ value: "°", angle: -90, position: "insideLeft" }} />
-                <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} formatter={(value: any) => value == null ? "—" : value.toFixed(1)} />
-                <Legend />
-                <Bar dataKey="2027" fill="#eab308" name="2027" radius={[8, 8, 0, 0]} />
-                <ReferenceLine y={NORMATIVE_VALUES.hamstrings90_90} stroke="#ef4444" strokeDasharray="5 5" label={{ value: "Hamstrings norm <16°", position: "right", fill: "#dc2626", fontSize: 10 }} />
-                <ReferenceLine y={NORMATIVE_VALUES.kneeFlexion} stroke="#10b981" strokeDasharray="5 5" label={{ value: "Knee flexion norm >60°", position: "insideTopRight", fill: "#059669", fontSize: 10 }} />
-              </BarChart>
-            </ResponsiveContainer>
+            <p className="text-xs text-slate-500 mb-4">Separate scales make each 2027 measure easier to compare with its own normative threshold: hamstrings should be &lt;16°; knee flexion should be &gt;60°.</p>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="rounded-lg border border-red-100 bg-red-50/40 p-4">
+                <h4 className="text-sm font-semibold text-red-800 mb-1">Hamstrings 90–90 — lower is better</h4>
+                <p className="text-xs text-red-700 mb-2">Normative threshold: &lt;16°</p>
+                <ResponsiveContainer width="100%" height={220}>
+                  <BarChart data={kneeAndHamstringData.filter((item) => item.name.includes("Hamstrings"))} layout="vertical" margin={{ top: 10, right: 35, left: 10, bottom: 10 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#fecaca" />
+                    <XAxis type="number" domain={[0, "dataMax + 5"]} tick={{ fontSize: 10 }} label={{ value: "Degrees", position: "insideBottomRight", offset: -5 }} />
+                    <YAxis type="category" dataKey="name" width={125} tick={{ fontSize: 10 }} />
+                    <Tooltip contentStyle={{ backgroundColor: "#fff", border: "1px solid #fecaca", borderRadius: "8px" }} formatter={(value: any) => value == null ? "—" : `${value.toFixed(1)}°`} />
+                    <Bar dataKey="2027" fill="#ef4444" name="2027" radius={[0, 8, 8, 0]} barSize={28} />
+                    <ReferenceLine x={NORMATIVE_VALUES.hamstrings90_90} stroke="#991b1b" strokeDasharray="5 5" label={{ value: "16° norm", position: "top", fill: "#991b1b", fontSize: 10 }} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              <div className="rounded-lg border border-emerald-100 bg-emerald-50/40 p-4">
+                <h4 className="text-sm font-semibold text-emerald-800 mb-1">Knee Flexion — higher is better</h4>
+                <p className="text-xs text-emerald-700 mb-2">Normative threshold: &gt;60°</p>
+                <ResponsiveContainer width="100%" height={220}>
+                  <BarChart data={kneeAndHamstringData.filter((item) => item.name.includes("Knee Flexion"))} layout="vertical" margin={{ top: 10, right: 35, left: 10, bottom: 10 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#a7f3d0" />
+                    <XAxis type="number" domain={[0, "dataMax + 10"]} tick={{ fontSize: 10 }} label={{ value: "Degrees", position: "insideBottomRight", offset: -5 }} />
+                    <YAxis type="category" dataKey="name" width={125} tick={{ fontSize: 10 }} />
+                    <Tooltip contentStyle={{ backgroundColor: "#fff", border: "1px solid #a7f3d0", borderRadius: "8px" }} formatter={(value: any) => value == null ? "—" : `${value.toFixed(1)}°`} />
+                    <Bar dataKey="2027" fill="#10b981" name="2027" radius={[0, 8, 8, 0]} barSize={28} />
+                    <ReferenceLine x={NORMATIVE_VALUES.kneeFlexion} stroke="#047857" strokeDasharray="5 5" label={{ value: "60° norm", position: "top", fill: "#047857", fontSize: 10 }} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">

@@ -40,9 +40,6 @@ export default function PhysioComments({ athlete }: PhysioCommentsProps) {
           </div>
           <div>
             <h2 className="font-display text-lg font-bold text-slate-800">Physio assessment notes</h2>
-            <p className="mt-1 text-sm text-slate-500">
-              Record the athlete’s overall results, priorities, and follow-up recommendations.
-            </p>
           </div>
         </div>
         <span className="rounded-full bg-white/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-700">
@@ -56,15 +53,13 @@ export default function PhysioComments({ athlete }: PhysioCommentsProps) {
           setComments(event.target.value);
           setSaved(false);
         }}
-        placeholder="Example: Overall progress is positive. Monitor right hip control during high-load sprint work and repeat the CMJ in four weeks."
+        placeholder=""
         className="mt-4 min-h-32 w-full resize-y rounded-xl border border-amber-200 bg-white/90 p-3 text-sm leading-6 text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-amber-400 focus:ring-2 focus:ring-amber-200"
         aria-label={`Physio comments for ${athlete.name}`}
       />
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-slate-500">
-          Notes are stored locally in this browser and are linked to {athlete.name}.
-        </p>
+        <span />
         <div className="flex items-center gap-2">
           {comments && (
             <button

@@ -101,6 +101,14 @@ export interface IsokineticsYearData {
   speed60: IsokineticsSpeedData;
   speed180: IsokineticsSpeedData;
   speed240: IsokineticsSpeedData;
+  summary60?: {
+    nvL_Extensors: number;
+    nvR_Extensors: number;
+    nvL_Flexor: number;
+    nvR_Flexor: number;
+    extensorAssymetry: number;
+    flexorAssymetry: number;
+  };
 }
 
 export interface IsokineticsData {

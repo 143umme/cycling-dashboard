@@ -802,8 +802,6 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-slate-500 mt-3">L=Left, R=Right | Ext=Extensors, Flx=Flexors | Values show 2025 / 2026 / 2027 in N·m; percentage is the 2026→2027 change.</p>
-          
           {/* Grid of scatter plots - 2 per row */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* 2025 Scatter Plot */}

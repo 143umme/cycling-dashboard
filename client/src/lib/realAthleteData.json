@@ -177,46 +177,80 @@
     "isokinetic": {
       "2026": {
         "speed60": {
-          "lExtensors": 149.0,
-          "rExtensors": 156.0,
-          "lFlexors": 93.0,
-          "rFlexors": 96.0,
+          "lExtensors": 202.017,
+          "rExtensors": 211.508,
+          "lFlexors": 126.091,
+          "rFlexors": 130.159,
           "lHQRatio": 62.0,
           "rHQRatio": 60.0
         },
         "speed180": {
-          "lExtensors": 115.0,
-          "rExtensors": 122.0,
-          "lFlexors": 81.0,
-          "rFlexors": 75.0
+          "lExtensors": 155.919,
+          "rExtensors": 165.41,
+          "lFlexors": 109.821,
+          "rFlexors": 101.686
         },
         "speed240": {
-          "lExtensors": 96.0,
-          "rExtensors": 108.0,
-          "lFlexors": 73.0,
-          "rFlexors": 78.0
+          "lExtensors": 130.159,
+          "rExtensors": 146.428,
+          "lFlexors": 98.975,
+          "rFlexors": 105.754
         }
       },
       "2025": {
         "speed60": {
-          "lExtensors": 162.0,
-          "rExtensors": 167.0,
-          "lFlexors": 100.0,
-          "rFlexors": 96.0,
+          "lExtensors": 219.643,
+          "rExtensors": 226.422,
+          "lFlexors": 135.582,
+          "rFlexors": 130.159,
           "lHQRatio": 61.7,
           "rHQRatio": 57.5
         },
         "speed180": {
-          "lExtensors": 130.0,
-          "rExtensors": 123.0,
-          "lFlexors": 84.0,
-          "rFlexors": 81.0
+          "lExtensors": 176.256,
+          "rExtensors": 166.766,
+          "lFlexors": 113.889,
+          "rFlexors": 109.821
         },
         "speed240": {
-          "lExtensors": 113.0,
-          "rExtensors": 109.0,
-          "lFlexors": 74.0,
-          "rFlexors": 70.0
+          "lExtensors": 153.207,
+          "rExtensors": 147.784,
+          "lFlexors": 100.331,
+          "rFlexors": 94.907
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 240.0,
+          "rExtensors": 231.0,
+          "lFlexors": 144.0,
+          "rFlexors": 153.0,
+          "lHQRatio": 69.0,
+          "rHQRatio": 68.0
+        },
+        "speed180": {
+          "lExtensors": 180.0,
+          "rExtensors": 186.0,
+          "lFlexors": 119.0,
+          "rFlexors": 127.0,
+          "lHQRatio": 69.0,
+          "rHQRatio": 68.0
+        },
+        "speed240": {
+          "lExtensors": 160.0,
+          "rExtensors": 161.0,
+          "lFlexors": 111.0,
+          "rFlexors": 110.0,
+          "lHQRatio": 69.0,
+          "rHQRatio": 68.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.93,
+          "nvR_Extensors": 2.82,
+          "nvL_Flexor": 1.76,
+          "nvR_Flexor": 1.87,
+          "extensorAssymetry": 3.7,
+          "flexorAssymetry": 5.9
         }
       }
     }
@@ -399,46 +433,80 @@
     "isokinetic": {
       "2026": {
         "speed60": {
-          "lExtensors": 119.0,
-          "rExtensors": 109.0,
-          "lFlexors": 69.0,
-          "rFlexors": 71.0,
+          "lExtensors": 161.342,
+          "rExtensors": 147.784,
+          "lFlexors": 93.551,
+          "rFlexors": 96.263,
           "lHQRatio": 58.0,
           "rHQRatio": 65.0
         },
         "speed180": {
-          "lExtensors": 83.0,
-          "rExtensors": 83.0,
-          "lFlexors": 63.0,
-          "rFlexors": 64.0
+          "lExtensors": 112.533,
+          "rExtensors": 112.533,
+          "lFlexors": 85.417,
+          "rFlexors": 86.772
         },
         "speed240": {
-          "lExtensors": 71.0,
-          "rExtensors": 75.0,
-          "lFlexors": 55.0,
-          "rFlexors": 60.0
+          "lExtensors": 96.263,
+          "rExtensors": 101.686,
+          "lFlexors": 74.57,
+          "rFlexors": 81.349
         }
       },
       "2025": {
         "speed60": {
-          "lExtensors": 147.0,
-          "rExtensors": 134.0,
-          "lFlexors": 87.0,
-          "rFlexors": 95.0,
+          "lExtensors": 199.305,
+          "rExtensors": 181.68,
+          "lFlexors": 117.956,
+          "rFlexors": 128.803,
           "lHQRatio": 59.2,
           "rHQRatio": 70.9
         },
         "speed180": {
-          "lExtensors": 107.0,
-          "rExtensors": 104.0,
-          "lFlexors": 68.0,
-          "rFlexors": 76.0
+          "lExtensors": 145.073,
+          "rExtensors": 141.005,
+          "lFlexors": 92.196,
+          "rFlexors": 103.042
         },
         "speed240": {
-          "lExtensors": 92.0,
-          "rExtensors": 91.0,
-          "lFlexors": 66.0,
-          "rFlexors": 67.0
+          "lExtensors": 124.735,
+          "rExtensors": 123.379,
+          "lFlexors": 89.484,
+          "rFlexors": 90.84
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 187.0,
+          "rExtensors": 201.0,
+          "lFlexors": 100.0,
+          "rFlexors": 123.0,
+          "lHQRatio": 60.0,
+          "rHQRatio": 64.0
+        },
+        "speed180": {
+          "lExtensors": 155.0,
+          "rExtensors": 159.0,
+          "lFlexors": 87.0,
+          "rFlexors": 96.0,
+          "lHQRatio": 60.0,
+          "rHQRatio": 64.0
+        },
+        "speed240": {
+          "lExtensors": 137.0,
+          "rExtensors": 136.0,
+          "lFlexors": 83.0,
+          "rFlexors": 87.0,
+          "lHQRatio": 60.0,
+          "rHQRatio": 64.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.27,
+          "nvR_Extensors": 2.45,
+          "nvL_Flexor": 1.22,
+          "nvR_Flexor": 1.5,
+          "extensorAssymetry": 6.9,
+          "flexorAssymetry": 18.7
         }
       }
     }
@@ -621,46 +689,80 @@
     "isokinetic": {
       "2026": {
         "speed60": {
-          "lExtensors": 125.0,
-          "rExtensors": 126.0,
-          "lFlexors": 72.0,
-          "rFlexors": 74.0,
+          "lExtensors": 169.477,
+          "rExtensors": 170.833,
+          "lFlexors": 97.619,
+          "rFlexors": 100.331,
           "lHQRatio": 58.0,
           "rHQRatio": 59.0
         },
         "speed180": {
-          "lExtensors": 101.0,
-          "rExtensors": 104.0,
-          "lFlexors": 69.0,
-          "rFlexors": 64.0
+          "lExtensors": 136.938,
+          "rExtensors": 141.005,
+          "lFlexors": 93.551,
+          "rFlexors": 86.772
         },
         "speed240": {
-          "lExtensors": 96.0,
-          "rExtensors": 93.0,
-          "lFlexors": 58.0,
-          "rFlexors": 64.0
+          "lExtensors": 130.159,
+          "rExtensors": 126.091,
+          "lFlexors": 78.637,
+          "rFlexors": 86.772
         }
       },
       "2025": {
         "speed60": {
-          "lExtensors": 132.0,
-          "rExtensors": 135.0,
-          "lFlexors": 73.0,
-          "rFlexors": 71.0,
+          "lExtensors": 178.968,
+          "rExtensors": 183.035,
+          "lFlexors": 98.975,
+          "rFlexors": 96.263,
           "lHQRatio": 55.3,
           "rHQRatio": 52.6
         },
         "speed180": {
-          "lExtensors": 105.0,
-          "rExtensors": 99.0,
-          "lFlexors": 65.0,
-          "rFlexors": 66.0
+          "lExtensors": 142.361,
+          "rExtensors": 134.226,
+          "lFlexors": 88.128,
+          "rFlexors": 89.484
         },
         "speed240": {
-          "lExtensors": 91.0,
-          "rExtensors": 93.0,
-          "lFlexors": 59.0,
-          "rFlexors": 66.0
+          "lExtensors": 123.379,
+          "rExtensors": 126.091,
+          "lFlexors": 79.993,
+          "rFlexors": 89.484
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 155.0,
+          "rExtensors": 182.0,
+          "lFlexors": 100.0,
+          "rFlexors": 106.0,
+          "lHQRatio": 62.0,
+          "rHQRatio": 67.0
+        },
+        "speed180": {
+          "lExtensors": 140.0,
+          "rExtensors": 167.0,
+          "lFlexors": 85.0,
+          "rFlexors": 98.0,
+          "lHQRatio": 62.0,
+          "rHQRatio": 67.0
+        },
+        "speed240": {
+          "lExtensors": 122.0,
+          "rExtensors": 141.0,
+          "lFlexors": 76.0,
+          "rFlexors": 95.0,
+          "lHQRatio": 62.0,
+          "rHQRatio": 67.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.05,
+          "nvR_Extensors": 2.41,
+          "nvL_Flexor": 1.32,
+          "nvR_Flexor": 1.4,
+          "extensorAssymetry": 14.8,
+          "flexorAssymetry": 5.7
         }
       }
     }
@@ -843,46 +945,80 @@
     "isokinetic": {
       "2026": {
         "speed60": {
-          "lExtensors": 152.0,
-          "rExtensors": 156.0,
-          "lFlexors": 92.0,
-          "rFlexors": 86.0,
+          "lExtensors": 206.084,
+          "rExtensors": 211.508,
+          "lFlexors": 124.735,
+          "rFlexors": 116.6,
           "lHQRatio": 61.0,
           "rHQRatio": 55.0
         },
         "speed180": {
-          "lExtensors": 101.0,
-          "rExtensors": 110.0,
-          "lFlexors": 72.0,
-          "rFlexors": 70.0
+          "lExtensors": 136.938,
+          "rExtensors": 149.14,
+          "lFlexors": 97.619,
+          "rFlexors": 94.907
         },
         "speed240": {
-          "lExtensors": 92.0,
-          "rExtensors": 103.0,
-          "lFlexors": 65.0,
-          "rFlexors": 65.0
+          "lExtensors": 124.735,
+          "rExtensors": 139.649,
+          "lFlexors": 88.128,
+          "rFlexors": 88.128
         }
       },
       "2025": {
         "speed60": {
-          "lExtensors": 212.0,
-          "rExtensors": 224.0,
-          "lFlexors": 114.0,
-          "rFlexors": 91.0,
+          "lExtensors": 287.433,
+          "rExtensors": 303.703,
+          "lFlexors": 154.563,
+          "rFlexors": 123.379,
           "lHQRatio": 53.8,
           "rHQRatio": 40.6
         },
         "speed180": {
-          "lExtensors": 151.0,
-          "rExtensors": 176.0,
-          "lFlexors": 89.0,
-          "rFlexors": 68.0
+          "lExtensors": 204.729,
+          "rExtensors": 238.624,
+          "lFlexors": 120.668,
+          "rFlexors": 92.196
         },
         "speed240": {
-          "lExtensors": 121.0,
-          "rExtensors": 153.0,
-          "lFlexors": 88.0,
-          "rFlexors": 69.0
+          "lExtensors": 164.054,
+          "rExtensors": 207.44,
+          "lFlexors": 119.312,
+          "rFlexors": 93.551
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 201.0,
+          "rExtensors": 188.0,
+          "lFlexors": 130.0,
+          "rFlexors": 73.0,
+          "lHQRatio": 83.0,
+          "rHQRatio": 82.0
+        },
+        "speed180": {
+          "lExtensors": 141.0,
+          "rExtensors": 136.0,
+          "lFlexors": 91.0,
+          "rFlexors": 87.0,
+          "lHQRatio": 83.0,
+          "rHQRatio": 82.0
+        },
+        "speed240": {
+          "lExtensors": 92.0,
+          "rExtensors": 114.0,
+          "lFlexors": 95.0,
+          "rFlexors": 84.0,
+          "lHQRatio": 83.0,
+          "rHQRatio": 82.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.56,
+          "nvR_Extensors": 2.39,
+          "nvL_Flexor": 1.66,
+          "nvR_Flexor": 0.93,
+          "extensorAssymetry": 6.5,
+          "flexorAssymetry": 43.9
         }
       }
     }
@@ -1065,46 +1201,80 @@
     "isokinetic": {
       "2026": {
         "speed60": {
-          "lExtensors": 154.0,
-          "rExtensors": 148.0,
-          "lFlexors": 114.0,
-          "rFlexors": 102.0,
+          "lExtensors": 208.796,
+          "rExtensors": 200.661,
+          "lFlexors": 154.563,
+          "rFlexors": 138.293,
           "lHQRatio": 74.0,
           "rHQRatio": 69.0
         },
         "speed180": {
-          "lExtensors": 91.0,
-          "rExtensors": 87.0,
-          "lFlexors": 71.0,
-          "rFlexors": 76.0
+          "lExtensors": 123.379,
+          "rExtensors": 117.956,
+          "lFlexors": 96.263,
+          "rFlexors": 103.042
         },
         "speed240": {
-          "lExtensors": 91.0,
-          "rExtensors": 76.0,
-          "lFlexors": 68.0,
-          "rFlexors": 72.0
+          "lExtensors": 123.379,
+          "rExtensors": 103.042,
+          "lFlexors": 92.196,
+          "rFlexors": 97.619
         }
       },
       "2025": {
         "speed60": {
-          "lExtensors": 124.0,
-          "rExtensors": 134.0,
-          "lFlexors": 71.0,
-          "rFlexors": 89.0,
+          "lExtensors": 168.121,
+          "rExtensors": 181.68,
+          "lFlexors": 96.263,
+          "rFlexors": 120.668,
           "lHQRatio": 57.3,
           "rHQRatio": 66.4
         },
         "speed180": {
-          "lExtensors": 92.0,
-          "rExtensors": 98.0,
-          "lFlexors": 65.0,
-          "rFlexors": 67.0
+          "lExtensors": 124.735,
+          "rExtensors": 132.87,
+          "lFlexors": 88.128,
+          "rFlexors": 90.84
         },
         "speed240": {
-          "lExtensors": 78.0,
-          "rExtensors": 83.0,
-          "lFlexors": 59.0,
-          "rFlexors": 66.0
+          "lExtensors": 105.754,
+          "rExtensors": 112.533,
+          "lFlexors": 79.993,
+          "rFlexors": 89.484
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 180.0,
+          "rExtensors": 191.0,
+          "lFlexors": 110.0,
+          "rFlexors": 134.0,
+          "lHQRatio": 81.0,
+          "rHQRatio": 78.0
+        },
+        "speed180": {
+          "lExtensors": 119.0,
+          "rExtensors": 141.0,
+          "lFlexors": 91.0,
+          "rFlexors": 107.0,
+          "lHQRatio": 81.0,
+          "rHQRatio": 78.0
+        },
+        "speed240": {
+          "lExtensors": 104.0,
+          "rExtensors": 123.0,
+          "lFlexors": 84.0,
+          "rFlexors": 96.0,
+          "lHQRatio": 81.0,
+          "rHQRatio": 78.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.9,
+          "nvR_Extensors": 3.08,
+          "nvL_Flexor": 1.77,
+          "nvR_Flexor": 2.16,
+          "extensorAssymetry": 5.7,
+          "flexorAssymetry": 17.9
         }
       }
     }
@@ -1287,46 +1457,80 @@
     "isokinetic": {
       "2026": {
         "speed60": {
-          "lExtensors": 78.0,
-          "rExtensors": 106.0,
-          "lFlexors": 46.0,
-          "rFlexors": 59.0,
+          "lExtensors": 105.754,
+          "rExtensors": 143.717,
+          "lFlexors": 62.368,
+          "rFlexors": 79.993,
           "lHQRatio": 56.0,
           "rHQRatio": 59.0
         },
         "speed180": {
-          "lExtensors": 56.0,
-          "rExtensors": 66.0,
-          "lFlexors": 40.0,
-          "rFlexors": 44.0
+          "lExtensors": 75.926,
+          "rExtensors": 89.484,
+          "lFlexors": 54.233,
+          "rFlexors": 59.656
         },
         "speed240": {
-          "lExtensors": 52.0,
-          "rExtensors": 60.0,
-          "lFlexors": 35.0,
-          "rFlexors": 41.0
+          "lExtensors": 70.503,
+          "rExtensors": 81.349,
+          "lFlexors": 47.454,
+          "rFlexors": 55.589
         }
       },
       "2025": {
         "speed60": {
-          "lExtensors": 112.0,
-          "rExtensors": 119.0,
-          "lFlexors": 57.0,
-          "rFlexors": 67.0,
+          "lExtensors": 151.852,
+          "rExtensors": 161.342,
+          "lFlexors": 77.282,
+          "rFlexors": 90.84,
           "lHQRatio": 50.9,
           "rHQRatio": 56.3
         },
         "speed180": {
-          "lExtensors": 78.0,
-          "rExtensors": 84.0,
-          "lFlexors": 49.0,
-          "rFlexors": 58.0
+          "lExtensors": 105.754,
+          "rExtensors": 113.889,
+          "lFlexors": 66.435,
+          "rFlexors": 78.637
         },
         "speed240": {
-          "lExtensors": 69.0,
-          "rExtensors": 71.0,
-          "lFlexors": 47.0,
-          "rFlexors": 48.0
+          "lExtensors": 93.551,
+          "rExtensors": 96.263,
+          "lFlexors": 63.723,
+          "rFlexors": 65.079
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 132.0,
+          "rExtensors": 142.0,
+          "lFlexors": 75.0,
+          "rFlexors": 84.0,
+          "lHQRatio": 68.0,
+          "rHQRatio": 70.0
+        },
+        "speed180": {
+          "lExtensors": 102.0,
+          "rExtensors": 107.0,
+          "lFlexors": 62.0,
+          "rFlexors": 73.0,
+          "lHQRatio": 68.0,
+          "rHQRatio": 70.0
+        },
+        "speed240": {
+          "lExtensors": 81.0,
+          "rExtensors": 94.0,
+          "lFlexors": 56.0,
+          "rFlexors": 65.0,
+          "lHQRatio": 68.0,
+          "rHQRatio": 70.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.35,
+          "nvR_Extensors": 2.53,
+          "nvL_Flexor": 1.34,
+          "nvR_Flexor": 1.5,
+          "extensorAssymetry": 7.1,
+          "flexorAssymetry": 10.7
         }
       }
     }
@@ -1509,46 +1713,80 @@
     "isokinetic": {
       "2026": {
         "speed60": {
-          "lExtensors": 115.0,
-          "rExtensors": 123.0,
-          "lFlexors": 60.0,
-          "rFlexors": 68.0,
+          "lExtensors": 155.919,
+          "rExtensors": 166.766,
+          "lFlexors": 81.349,
+          "rFlexors": 92.196,
           "lHQRatio": 52.0,
           "rHQRatio": 55.0
         },
         "speed180": {
-          "lExtensors": 52.0,
-          "rExtensors": 65.0,
-          "lFlexors": 41.0,
-          "rFlexors": 47.0
+          "lExtensors": 70.503,
+          "rExtensors": 88.128,
+          "lFlexors": 55.589,
+          "rFlexors": 63.723
         },
         "speed240": {
-          "lExtensors": 56.0,
-          "rExtensors": 47.0,
-          "lFlexors": 49.0,
-          "rFlexors": 38.0
+          "lExtensors": 75.926,
+          "rExtensors": 63.723,
+          "lFlexors": 66.435,
+          "rFlexors": 51.521
         }
       },
       "2025": {
         "speed60": {
-          "lExtensors": 116.0,
-          "rExtensors": 100.0,
-          "lFlexors": 63.0,
-          "rFlexors": 52.0,
+          "lExtensors": 157.275,
+          "rExtensors": 135.582,
+          "lFlexors": 85.417,
+          "rFlexors": 70.503,
           "lHQRatio": 54.3,
           "rHQRatio": 52.0
         },
         "speed180": {
-          "lExtensors": 80.0,
-          "rExtensors": 80.0,
-          "lFlexors": 51.0,
-          "rFlexors": 50.0
+          "lExtensors": 108.465,
+          "rExtensors": 108.465,
+          "lFlexors": 69.147,
+          "rFlexors": 67.791
         },
         "speed240": {
-          "lExtensors": 65.0,
-          "rExtensors": 70.0,
-          "lFlexors": 49.0,
-          "rFlexors": 48.0
+          "lExtensors": 88.128,
+          "rExtensors": 94.907,
+          "lFlexors": 66.435,
+          "rFlexors": 65.079
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 132.0,
+          "rExtensors": 136.0,
+          "lFlexors": 77.0,
+          "rFlexors": 84.0,
+          "lHQRatio": 71.0,
+          "rHQRatio": 75.0
+        },
+        "speed180": {
+          "lExtensors": 87.0,
+          "rExtensors": 91.0,
+          "lFlexors": 60.0,
+          "rFlexors": 65.0,
+          "lHQRatio": 71.0,
+          "rHQRatio": 75.0
+        },
+        "speed240": {
+          "lExtensors": 80.0,
+          "rExtensors": 77.0,
+          "lFlexors": 57.0,
+          "rFlexors": 58.0,
+          "lHQRatio": 71.0,
+          "rHQRatio": 75.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.26,
+          "nvR_Extensors": 2.32,
+          "nvL_Flexor": 1.32,
+          "nvR_Flexor": 1.44,
+          "extensorAssymetry": 2.9,
+          "flexorAssymetry": 8.3
         }
       }
     }
@@ -1731,46 +1969,80 @@
     "isokinetic": {
       "2026": {
         "speed60": {
-          "lExtensors": 100.0,
-          "rExtensors": 103.0,
-          "lFlexors": 53.0,
-          "rFlexors": 53.0,
+          "lExtensors": 135.582,
+          "rExtensors": 139.649,
+          "lFlexors": 71.858,
+          "rFlexors": 71.858,
           "lHQRatio": 53.0,
           "rHQRatio": 51.0
         },
         "speed180": {
-          "lExtensors": 71.0,
-          "rExtensors": 78.0,
-          "lFlexors": 47.0,
-          "rFlexors": 46.0
+          "lExtensors": 96.263,
+          "rExtensors": 105.754,
+          "lFlexors": 63.723,
+          "rFlexors": 62.368
         },
         "speed240": {
-          "lExtensors": 58.0,
-          "rExtensors": 66.0,
-          "lFlexors": 46.0,
-          "rFlexors": 46.0
+          "lExtensors": 78.637,
+          "rExtensors": 89.484,
+          "lFlexors": 62.368,
+          "rFlexors": 62.368
         }
       },
       "2025": {
         "speed60": {
-          "lExtensors": 102.0,
-          "rExtensors": 100.0,
-          "lFlexors": 60.0,
-          "rFlexors": 68.0,
+          "lExtensors": 138.293,
+          "rExtensors": 135.582,
+          "lFlexors": 81.349,
+          "rFlexors": 92.196,
           "lHQRatio": 58.8,
           "rHQRatio": 68.0
         },
         "speed180": {
-          "lExtensors": 77.0,
-          "rExtensors": 70.0,
-          "lFlexors": 49.0,
-          "rFlexors": 50.0
+          "lExtensors": 104.398,
+          "rExtensors": 94.907,
+          "lFlexors": 66.435,
+          "rFlexors": 67.791
         },
         "speed240": {
-          "lExtensors": 62.0,
-          "rExtensors": 62.0,
-          "lFlexors": 49.0,
-          "rFlexors": 47.0
+          "lExtensors": 84.061,
+          "rExtensors": 84.061,
+          "lFlexors": 66.435,
+          "rFlexors": 63.723
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 133.0,
+          "rExtensors": 140.0,
+          "lFlexors": 81.0,
+          "rFlexors": 81.0,
+          "lHQRatio": 82.0,
+          "rHQRatio": 70.0
+        },
+        "speed180": {
+          "lExtensors": 100.0,
+          "rExtensors": 99.0,
+          "lFlexors": 71.0,
+          "rFlexors": 64.0,
+          "lHQRatio": 82.0,
+          "rHQRatio": 70.0
+        },
+        "speed240": {
+          "lExtensors": 81.0,
+          "rExtensors": 94.0,
+          "lFlexors": 66.0,
+          "rFlexors": 65.0,
+          "lHQRatio": 82.0,
+          "rHQRatio": 70.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.15,
+          "nvR_Extensors": 2.26,
+          "nvL_Flexor": 1.31,
+          "nvR_Flexor": 1.31,
+          "extensorAssymetry": 5.0,
+          "flexorAssymetry": 0.0
         }
       }
     }
@@ -1953,46 +2225,80 @@
     "isokinetic": {
       "2026": {
         "speed60": {
-          "lExtensors": 122.0,
-          "rExtensors": 119.0,
-          "lFlexors": 64.0,
-          "rFlexors": 60.0,
+          "lExtensors": 165.41,
+          "rExtensors": 161.342,
+          "lFlexors": 86.772,
+          "rFlexors": 81.349,
           "lHQRatio": 52.0,
           "rHQRatio": 50.0
         },
         "speed180": {
-          "lExtensors": 72.0,
-          "rExtensors": 75.0,
-          "lFlexors": 40.0,
-          "rFlexors": 41.0
+          "lExtensors": 97.619,
+          "rExtensors": 101.686,
+          "lFlexors": 54.233,
+          "rFlexors": 55.589
         },
         "speed240": {
-          "lExtensors": 53.0,
-          "rExtensors": 57.0,
-          "lFlexors": 38.0,
-          "rFlexors": 35.0
+          "lExtensors": 71.858,
+          "rExtensors": 77.282,
+          "lFlexors": 51.521,
+          "rFlexors": 47.454
         }
       },
       "2025": {
         "speed60": {
-          "lExtensors": 88.0,
-          "rExtensors": 104.0,
-          "lFlexors": 57.0,
-          "rFlexors": 43.0,
+          "lExtensors": 119.312,
+          "rExtensors": 141.005,
+          "lFlexors": 77.282,
+          "rFlexors": 58.3,
           "lHQRatio": 64.8,
           "rHQRatio": 41.3
         },
         "speed180": {
-          "lExtensors": 84.0,
-          "rExtensors": 94.0,
-          "lFlexors": 42.0,
-          "rFlexors": 42.0
+          "lExtensors": 113.889,
+          "rExtensors": 127.447,
+          "lFlexors": 56.944,
+          "rFlexors": 56.944
         },
         "speed240": {
-          "lExtensors": 72.0,
-          "rExtensors": 79.0,
-          "lFlexors": 37.0,
-          "rFlexors": 37.0
+          "lExtensors": 97.619,
+          "rExtensors": 107.11,
+          "lFlexors": 50.165,
+          "rFlexors": 50.165
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 127.0,
+          "rExtensors": 133.0,
+          "lFlexors": 80.0,
+          "rFlexors": 75.0,
+          "lHQRatio": 58.0,
+          "rHQRatio": 64.0
+        },
+        "speed180": {
+          "lExtensors": 100.0,
+          "rExtensors": 103.0,
+          "lFlexors": 61.0,
+          "rFlexors": 64.0,
+          "lHQRatio": 58.0,
+          "rHQRatio": 64.0
+        },
+        "speed240": {
+          "lExtensors": 100.0,
+          "rExtensors": 95.0,
+          "lFlexors": 58.0,
+          "rFlexors": 61.0,
+          "lHQRatio": 58.0,
+          "rHQRatio": 64.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.31,
+          "nvR_Extensors": 2.42,
+          "nvL_Flexor": 1.45,
+          "nvR_Flexor": 1.36,
+          "extensorAssymetry": 4.5,
+          "flexorAssymetry": 6.3
         }
       }
     }
@@ -2175,46 +2481,80 @@
     "isokinetic": {
       "2026": {
         "speed60": {
-          "lExtensors": 104.0,
-          "rExtensors": 90.0,
-          "lFlexors": 65.0,
-          "rFlexors": 60.0,
+          "lExtensors": 141.005,
+          "rExtensors": 122.024,
+          "lFlexors": 88.128,
+          "rFlexors": 81.349,
           "lHQRatio": 62.0,
           "rHQRatio": 67.0
         },
         "speed180": {
-          "lExtensors": 75.0,
-          "rExtensors": 68.0,
-          "lFlexors": 57.0,
-          "rFlexors": 56.0
+          "lExtensors": 101.686,
+          "rExtensors": 92.196,
+          "lFlexors": 77.282,
+          "rFlexors": 75.926
         },
         "speed240": {
-          "lExtensors": 59.0,
-          "rExtensors": 57.0,
-          "lFlexors": 51.0,
-          "rFlexors": 47.0
+          "lExtensors": 79.993,
+          "rExtensors": 77.282,
+          "lFlexors": 69.147,
+          "rFlexors": 63.723
         }
       },
       "2025": {
         "speed60": {
-          "lExtensors": 133.0,
-          "rExtensors": 146.0,
-          "lFlexors": 89.0,
-          "rFlexors": 108.0,
+          "lExtensors": 180.324,
+          "rExtensors": 197.949,
+          "lFlexors": 120.668,
+          "rFlexors": 146.428,
           "lHQRatio": 66.9,
           "rHQRatio": 74.0
         },
         "speed180": {
-          "lExtensors": 96.0,
-          "rExtensors": 98.0,
-          "lFlexors": 69.0,
-          "rFlexors": 80.0
+          "lExtensors": 130.159,
+          "rExtensors": 132.87,
+          "lFlexors": 93.551,
+          "rFlexors": 108.465
         },
         "speed240": {
-          "lExtensors": 74.0,
-          "rExtensors": 85.0,
-          "lFlexors": 57.0,
-          "rFlexors": 70.0
+          "lExtensors": 100.331,
+          "rExtensors": 115.245,
+          "lFlexors": 77.282,
+          "rFlexors": 94.907
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 161.0,
+          "rExtensors": 184.0,
+          "lFlexors": 118.0,
+          "rFlexors": 138.0,
+          "lHQRatio": 75.0,
+          "rHQRatio": 112.0
+        },
+        "speed180": {
+          "lExtensors": 118.0,
+          "rExtensors": 117.0,
+          "lFlexors": 92.0,
+          "rFlexors": 104.0,
+          "lHQRatio": 75.0,
+          "rHQRatio": 112.0
+        },
+        "speed240": {
+          "lExtensors": 99.0,
+          "rExtensors": 89.0,
+          "lFlexors": 75.0,
+          "rFlexors": 100.0,
+          "lHQRatio": 75.0,
+          "rHQRatio": 112.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.15,
+          "nvR_Extensors": 2.45,
+          "nvL_Flexor": 1.57,
+          "nvR_Flexor": 1.84,
+          "extensorAssymetry": 12.5,
+          "flexorAssymetry": 14.5
         }
       }
     }
@@ -2397,46 +2737,80 @@
     "isokinetic": {
       "2026": {
         "speed60": {
-          "lExtensors": 88.0,
-          "rExtensors": 119.0,
-          "lFlexors": 50.0,
-          "rFlexors": 61.0,
+          "lExtensors": 119.312,
+          "rExtensors": 161.342,
+          "lFlexors": 67.791,
+          "rFlexors": 82.705,
           "lHQRatio": 57.0,
           "rHQRatio": 51.0
         },
         "speed180": {
-          "lExtensors": 71.0,
-          "rExtensors": 57.0,
-          "lFlexors": 39.0,
-          "rFlexors": 35.0
+          "lExtensors": 96.263,
+          "rExtensors": 77.282,
+          "lFlexors": 52.877,
+          "rFlexors": 47.454
         },
         "speed240": {
-          "lExtensors": 53.0,
-          "rExtensors": 49.0,
-          "lFlexors": 30.0,
-          "rFlexors": 34.0
+          "lExtensors": 71.858,
+          "rExtensors": 66.435,
+          "lFlexors": 40.675,
+          "rFlexors": 46.098
         }
       },
       "2025": {
         "speed60": {
-          "lExtensors": 105.0,
-          "rExtensors": 83.0,
-          "lFlexors": 52.0,
-          "rFlexors": 68.0,
+          "lExtensors": 142.361,
+          "rExtensors": 112.533,
+          "lFlexors": 70.503,
+          "rFlexors": 92.196,
           "lHQRatio": 49.5,
           "rHQRatio": 81.9
         },
         "speed180": {
-          "lExtensors": 68.0,
-          "rExtensors": 71.0,
-          "lFlexors": 42.0,
-          "rFlexors": 45.0
+          "lExtensors": 92.196,
+          "rExtensors": 96.263,
+          "lFlexors": 56.944,
+          "rFlexors": 61.012
         },
         "speed240": {
-          "lExtensors": 50.0,
-          "rExtensors": 46.0,
-          "lFlexors": 35.0,
-          "rFlexors": 41.0
+          "lExtensors": 67.791,
+          "rExtensors": 62.368,
+          "lFlexors": 47.454,
+          "rFlexors": 55.589
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 187.0,
+          "rExtensors": 201.0,
+          "lFlexors": 100.0,
+          "rFlexors": 123.0,
+          "lHQRatio": 60.0,
+          "rHQRatio": 64.0
+        },
+        "speed180": {
+          "lExtensors": 155.0,
+          "rExtensors": 159.0,
+          "lFlexors": 87.0,
+          "rFlexors": 96.0,
+          "lHQRatio": 60.0,
+          "rHQRatio": 64.0
+        },
+        "speed240": {
+          "lExtensors": 137.0,
+          "rExtensors": 136.0,
+          "lFlexors": 83.0,
+          "rFlexors": 87.0,
+          "lHQRatio": 60.0,
+          "rHQRatio": 64.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.97,
+          "nvR_Extensors": 3.19,
+          "nvL_Flexor": 1.59,
+          "nvR_Flexor": 1.95,
+          "extensorAssymetry": 7.0,
+          "flexorAssymetry": 18.7
         }
       }
     }
@@ -2619,46 +2993,80 @@
     "isokinetic": {
       "2026": {
         "speed60": {
-          "lExtensors": 101.0,
-          "rExtensors": 122.0,
-          "lFlexors": 56.0,
-          "rFlexors": 72.0,
+          "lExtensors": 136.938,
+          "rExtensors": 165.41,
+          "lFlexors": 75.926,
+          "rFlexors": 97.619,
           "lHQRatio": 55.0,
           "rHQRatio": 59.0
         },
         "speed180": {
-          "lExtensors": 86.0,
-          "rExtensors": 96.0,
-          "lFlexors": 46.0,
-          "rFlexors": 57.0
+          "lExtensors": 116.6,
+          "rExtensors": 130.159,
+          "lFlexors": 62.368,
+          "rFlexors": 77.282
         },
         "speed240": {
-          "lExtensors": 71.0,
-          "rExtensors": 85.0,
-          "lFlexors": 44.0,
-          "rFlexors": 47.0
+          "lExtensors": 96.263,
+          "rExtensors": 115.245,
+          "lFlexors": 59.656,
+          "rFlexors": 63.723
         }
       },
       "2025": {
         "speed60": {
-          "lExtensors": 107.0,
-          "rExtensors": 130.0,
-          "lFlexors": 66.0,
-          "rFlexors": 73.0,
+          "lExtensors": 145.073,
+          "rExtensors": 176.256,
+          "lFlexors": 89.484,
+          "rFlexors": 98.975,
           "lHQRatio": 61.7,
           "rHQRatio": 56.2
         },
         "speed180": {
-          "lExtensors": 86.0,
-          "rExtensors": 94.0,
-          "lFlexors": 58.0,
-          "rFlexors": 55.0
+          "lExtensors": 116.6,
+          "rExtensors": 127.447,
+          "lFlexors": 78.637,
+          "rFlexors": 74.57
         },
         "speed240": {
-          "lExtensors": 69.0,
-          "rExtensors": 81.0,
-          "lFlexors": 47.0,
-          "rFlexors": 51.0
+          "lExtensors": 93.551,
+          "rExtensors": 109.821,
+          "lFlexors": 63.723,
+          "rFlexors": 69.147
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 170.0,
+          "rExtensors": 174.0,
+          "lFlexors": 98.0,
+          "rFlexors": 115.0,
+          "lHQRatio": 68.0,
+          "rHQRatio": 69.0
+        },
+        "speed180": {
+          "lExtensors": 119.0,
+          "rExtensors": 129.0,
+          "lFlexors": 72.0,
+          "rFlexors": 88.0,
+          "lHQRatio": 68.0,
+          "rHQRatio": 69.0
+        },
+        "speed240": {
+          "lExtensors": 98.0,
+          "rExtensors": 115.0,
+          "lFlexors": 66.0,
+          "rFlexors": 80.0,
+          "lHQRatio": 68.0,
+          "rHQRatio": 69.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.5,
+          "nvR_Extensors": 2.56,
+          "nvL_Flexor": 1.44,
+          "nvR_Flexor": 1.69,
+          "extensorAssymetry": 2.3,
+          "flexorAssymetry": 14.8
         }
       }
     }
@@ -2863,24 +3271,58 @@
       },
       "2025": {
         "speed60": {
-          "lExtensors": 128.0,
-          "rExtensors": 137.0,
-          "lFlexors": 77.0,
-          "rFlexors": 76.0,
+          "lExtensors": 173.545,
+          "rExtensors": 185.747,
+          "lFlexors": 104.398,
+          "rFlexors": 103.042,
           "lHQRatio": 60.2,
           "rHQRatio": 55.5
         },
         "speed180": {
-          "lExtensors": 81.0,
-          "rExtensors": 83.0,
-          "lFlexors": 60.0,
-          "rFlexors": 61.0
+          "lExtensors": 109.821,
+          "rExtensors": 112.533,
+          "lFlexors": 81.349,
+          "rFlexors": 82.705
         },
         "speed240": {
-          "lExtensors": 69.0,
-          "rExtensors": 71.0,
-          "lFlexors": 57.0,
-          "rFlexors": 62.0
+          "lExtensors": 93.551,
+          "rExtensors": 96.263,
+          "lFlexors": 77.282,
+          "rFlexors": 84.061
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 187.0,
+          "rExtensors": 172.0,
+          "lFlexors": 108.0,
+          "rFlexors": 95.0,
+          "lHQRatio": 90.0,
+          "rHQRatio": 75.0
+        },
+        "speed180": {
+          "lExtensors": 118.0,
+          "rExtensors": 113.0,
+          "lFlexors": 88.0,
+          "rFlexors": 79.0,
+          "lHQRatio": 90.0,
+          "rHQRatio": 75.0
+        },
+        "speed240": {
+          "lExtensors": 94.0,
+          "rExtensors": 92.0,
+          "lFlexors": 84.0,
+          "rFlexors": 69.0,
+          "lHQRatio": 90.0,
+          "rHQRatio": 75.0
+        },
+        "summary60": {
+          "nvL_Extensors": 3.02,
+          "nvR_Extensors": 2.77,
+          "nvL_Flexor": 1.74,
+          "nvR_Flexor": 1.53,
+          "extensorAssymetry": 8.0,
+          "flexorAssymetry": 12.0
         }
       }
     }
@@ -3032,7 +3474,53 @@
         }
       }
     },
-    "yBalance": {}
+    "yBalance": {},
+    "isokinetic": {
+      "2025": {
+        "speed60": {},
+        "speed180": {},
+        "speed240": {}
+      },
+      "2026": {
+        "speed60": {},
+        "speed180": {},
+        "speed240": {}
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 107.0,
+          "rExtensors": 167.0,
+          "lFlexors": 83.0,
+          "rFlexors": 119.0,
+          "lHQRatio": 77.0,
+          "rHQRatio": 92.0
+        },
+        "speed180": {
+          "lExtensors": 100.0,
+          "rExtensors": 125.0,
+          "lFlexors": 84.0,
+          "rFlexors": 92.0,
+          "lHQRatio": 77.0,
+          "rHQRatio": 92.0
+        },
+        "speed240": {
+          "lExtensors": 66.0,
+          "rExtensors": 70.0,
+          "lFlexors": 89.0,
+          "rFlexors": 95.0,
+          "lHQRatio": 77.0,
+          "rHQRatio": 92.0
+        },
+        "summary60": {
+          "nvL_Extensors": 1.41,
+          "nvR_Extensors": 2.2,
+          "nvL_Flexor": 1.09,
+          "nvR_Flexor": 1.57,
+          "extensorAssymetry": 35.9,
+          "flexorAssymetry": 30.3
+        }
+      }
+    }
   },
   {
     "id": 1015,
@@ -3181,7 +3669,53 @@
         }
       }
     },
-    "yBalance": {}
+    "yBalance": {},
+    "isokinetic": {
+      "2025": {
+        "speed60": {},
+        "speed180": {},
+        "speed240": {}
+      },
+      "2026": {
+        "speed60": {},
+        "speed180": {},
+        "speed240": {}
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 164.0,
+          "rExtensors": 153.0,
+          "lFlexors": 115.0,
+          "rFlexors": 127.0,
+          "lHQRatio": 76.0,
+          "rHQRatio": 97.0
+        },
+        "speed180": {
+          "lExtensors": 102.0,
+          "rExtensors": 98.0,
+          "lFlexors": 85.0,
+          "rFlexors": 95.0,
+          "lHQRatio": 76.0,
+          "rHQRatio": 97.0
+        },
+        "speed240": {
+          "lExtensors": 92.0,
+          "rExtensors": 84.0,
+          "lFlexors": 71.0,
+          "rFlexors": 81.0,
+          "lHQRatio": 76.0,
+          "rHQRatio": 97.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.41,
+          "nvR_Extensors": 2.25,
+          "nvL_Flexor": 1.69,
+          "nvR_Flexor": 1.87,
+          "extensorAssymetry": 6.7,
+          "flexorAssymetry": 9.4
+        }
+      }
+    }
   },
   {
     "id": 1016,
@@ -3330,7 +3864,53 @@
         }
       }
     },
-    "yBalance": {}
+    "yBalance": {},
+    "isokinetic": {
+      "2025": {
+        "speed60": {},
+        "speed180": {},
+        "speed240": {}
+      },
+      "2026": {
+        "speed60": {},
+        "speed180": {},
+        "speed240": {}
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 175.0,
+          "rExtensors": 167.0,
+          "lFlexors": 125.0,
+          "rFlexors": 137.0,
+          "lHQRatio": 76.0,
+          "rHQRatio": 71.0
+        },
+        "speed180": {
+          "lExtensors": 126.0,
+          "rExtensors": 129.0,
+          "lFlexors": 102.0,
+          "rFlexors": 99.0,
+          "lHQRatio": 76.0,
+          "rHQRatio": 71.0
+        },
+        "speed240": {
+          "lExtensors": 111.0,
+          "rExtensors": 113.0,
+          "lFlexors": 84.0,
+          "rFlexors": 80.0,
+          "lHQRatio": 76.0,
+          "rHQRatio": 71.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.24,
+          "nvR_Extensors": 2.14,
+          "nvL_Flexor": 1.6,
+          "nvR_Flexor": 1.76,
+          "extensorAssymetry": 4.6,
+          "flexorAssymetry": 8.8
+        }
+      }
+    }
   },
   {
     "id": 17,
@@ -3510,46 +4090,80 @@
     "isokinetic": {
       "2026": {
         "speed60": {
-          "lExtensors": 113.0,
-          "rExtensors": 123.0,
-          "lFlexors": 79.0,
-          "rFlexors": 92.0,
+          "lExtensors": 153.207,
+          "rExtensors": 166.766,
+          "lFlexors": 107.11,
+          "rFlexors": 124.735,
           "lHQRatio": 70.0,
           "rHQRatio": 75.0
         },
         "speed180": {
-          "lExtensors": 84.0,
-          "rExtensors": 94.0,
-          "lFlexors": 68.0,
-          "rFlexors": 83.0
+          "lExtensors": 113.889,
+          "rExtensors": 127.447,
+          "lFlexors": 92.196,
+          "rFlexors": 112.533
         },
         "speed240": {
-          "lExtensors": 77.0,
-          "rExtensors": 81.0,
-          "lFlexors": 64.0,
-          "rFlexors": 71.0
+          "lExtensors": 104.398,
+          "rExtensors": 109.821,
+          "lFlexors": 86.772,
+          "rFlexors": 96.263
         }
       },
       "2025": {
         "speed60": {
-          "lExtensors": 115.0,
-          "rExtensors": 125.0,
-          "lFlexors": 63.0,
-          "rFlexors": 84.0,
+          "lExtensors": 155.919,
+          "rExtensors": 169.477,
+          "lFlexors": 85.417,
+          "rFlexors": 113.889,
           "lHQRatio": 54.8,
           "rHQRatio": 67.2
         },
         "speed180": {
-          "lExtensors": 83.0,
-          "rExtensors": 88.0,
-          "lFlexors": 49.0,
-          "rFlexors": 64.0
+          "lExtensors": 112.533,
+          "rExtensors": 119.312,
+          "lFlexors": 66.435,
+          "rFlexors": 86.772
         },
         "speed240": {
-          "lExtensors": 64.0,
-          "rExtensors": 75.0,
-          "lFlexors": 43.0,
-          "rFlexors": 53.0
+          "lExtensors": 86.772,
+          "rExtensors": 101.686,
+          "lFlexors": 58.3,
+          "rFlexors": 71.858
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 159.0,
+          "rExtensors": 183.0,
+          "lFlexors": 87.0,
+          "rFlexors": 138.0,
+          "lHQRatio": 90.0,
+          "rHQRatio": 91.0
+        },
+        "speed180": {
+          "lExtensors": 106.0,
+          "rExtensors": 125.0,
+          "lFlexors": 95.0,
+          "rFlexors": 106.0,
+          "lHQRatio": 90.0,
+          "rHQRatio": 91.0
+        },
+        "speed240": {
+          "lExtensors": 91.0,
+          "rExtensors": 103.0,
+          "lFlexors": 81.0,
+          "rFlexors": 94.0,
+          "lHQRatio": 90.0,
+          "rHQRatio": 91.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.52,
+          "nvR_Extensors": 2.9,
+          "nvL_Flexor": 1.38,
+          "nvR_Flexor": 2.19,
+          "extensorAssymetry": 13.1,
+          "flexorAssymetry": 37.0
         }
       }
     }
@@ -3732,46 +4346,80 @@
     "isokinetic": {
       "2026": {
         "speed60": {
-          "lExtensors": 119.0,
-          "rExtensors": 132.0,
-          "lFlexors": 89.0,
-          "rFlexors": 91.0,
+          "lExtensors": 161.342,
+          "rExtensors": 178.968,
+          "lFlexors": 120.668,
+          "rFlexors": 123.379,
           "lHQRatio": 75.0,
           "rHQRatio": 69.0
         },
         "speed180": {
-          "lExtensors": 71.0,
-          "rExtensors": 96.0,
-          "lFlexors": 72.0,
-          "rFlexors": 73.0
+          "lExtensors": 96.263,
+          "rExtensors": 130.159,
+          "lFlexors": 97.619,
+          "rFlexors": 98.975
         },
         "speed240": {
-          "lExtensors": 67.0,
-          "rExtensors": 90.0,
-          "lFlexors": 60.0,
-          "rFlexors": 63.0
+          "lExtensors": 90.84,
+          "rExtensors": 122.024,
+          "lFlexors": 81.349,
+          "rFlexors": 85.417
         }
       },
       "2025": {
         "speed60": {
-          "lExtensors": 126.0,
-          "rExtensors": 132.0,
-          "lFlexors": 79.0,
-          "rFlexors": 68.0,
+          "lExtensors": 170.833,
+          "rExtensors": 178.968,
+          "lFlexors": 107.11,
+          "rFlexors": 92.196,
           "lHQRatio": 62.7,
           "rHQRatio": 51.5
         },
         "speed180": {
-          "lExtensors": 88.0,
-          "rExtensors": 98.0,
-          "lFlexors": 57.0,
-          "rFlexors": 64.0
+          "lExtensors": 119.312,
+          "rExtensors": 132.87,
+          "lFlexors": 77.282,
+          "rFlexors": 86.772
         },
         "speed240": {
-          "lExtensors": 77.0,
-          "rExtensors": 81.0,
-          "lFlexors": 51.0,
-          "rFlexors": 62.0
+          "lExtensors": 104.398,
+          "rExtensors": 109.821,
+          "lFlexors": 69.147,
+          "rFlexors": 84.061
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 127.0,
+          "rExtensors": 133.0,
+          "lFlexors": 80.0,
+          "rFlexors": 75.0,
+          "lHQRatio": 58.0,
+          "rHQRatio": 64.0
+        },
+        "speed180": {
+          "lExtensors": 100.0,
+          "rExtensors": 103.0,
+          "lFlexors": 61.0,
+          "rFlexors": 64.0,
+          "lHQRatio": 58.0,
+          "rHQRatio": 64.0
+        },
+        "speed240": {
+          "lExtensors": 100.0,
+          "rExtensors": 95.0,
+          "lFlexors": 58.0,
+          "rFlexors": 61.0,
+          "lHQRatio": 58.0,
+          "rHQRatio": 64.0
+        },
+        "summary60": {
+          "nvL_Extensors": 1.72,
+          "nvR_Extensors": 1.8,
+          "nvL_Flexor": 1.08,
+          "nvR_Flexor": 1.01,
+          "extensorAssymetry": 4.5,
+          "flexorAssymetry": 6.2
         }
       }
     }
@@ -3923,7 +4571,53 @@
         }
       }
     },
-    "yBalance": {}
+    "yBalance": {},
+    "isokinetic": {
+      "2025": {
+        "speed60": {},
+        "speed180": {},
+        "speed240": {}
+      },
+      "2026": {
+        "speed60": {},
+        "speed180": {},
+        "speed240": {}
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 206.0,
+          "rExtensors": 213.0,
+          "lFlexors": 125.0,
+          "rFlexors": 121.0,
+          "lHQRatio": 76.0,
+          "rHQRatio": 66.0
+        },
+        "speed180": {
+          "lExtensors": 142.0,
+          "rExtensors": 141.0,
+          "lFlexors": 100.0,
+          "rFlexors": 83.0,
+          "lHQRatio": 76.0,
+          "rHQRatio": 66.0
+        },
+        "speed240": {
+          "lExtensors": 115.0,
+          "rExtensors": 123.0,
+          "lFlexors": 88.0,
+          "rFlexors": 81.0,
+          "lHQRatio": 76.0,
+          "rHQRatio": 66.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.69,
+          "nvR_Extensors": 2.78,
+          "nvL_Flexor": 1.63,
+          "nvR_Flexor": 1.58,
+          "extensorAssymetry": 3.3,
+          "flexorAssymetry": 3.2
+        }
+      }
+    }
   },
   {
     "id": 20,
@@ -4103,46 +4797,80 @@
     "isokinetic": {
       "2026": {
         "speed60": {
-          "lExtensors": 107.0,
-          "rExtensors": 146.0,
-          "lFlexors": 65.0,
-          "rFlexors": 93.0,
+          "lExtensors": 145.073,
+          "rExtensors": 197.949,
+          "lFlexors": 88.128,
+          "rFlexors": 126.091,
           "lHQRatio": 61.0,
           "rHQRatio": 64.0
         },
         "speed180": {
-          "lExtensors": 76.0,
-          "rExtensors": 104.0,
-          "lFlexors": 53.0,
-          "rFlexors": 70.0
+          "lExtensors": 103.042,
+          "rExtensors": 141.005,
+          "lFlexors": 71.858,
+          "rFlexors": 94.907
         },
         "speed240": {
-          "lExtensors": 69.0,
-          "rExtensors": 92.0,
-          "lFlexors": 49.0,
-          "rFlexors": 59.0
+          "lExtensors": 93.551,
+          "rExtensors": 124.735,
+          "lFlexors": 66.435,
+          "rFlexors": 79.993
         }
       },
       "2025": {
         "speed60": {
-          "lExtensors": 122.0,
-          "rExtensors": 123.0,
-          "lFlexors": 76.0,
-          "rFlexors": 84.0,
+          "lExtensors": 165.41,
+          "rExtensors": 166.766,
+          "lFlexors": 103.042,
+          "rFlexors": 113.889,
           "lHQRatio": 62.3,
           "rHQRatio": 68.3
         },
         "speed180": {
-          "lExtensors": 78.0,
-          "rExtensors": 84.0,
-          "lFlexors": 64.0,
-          "rFlexors": 69.0
+          "lExtensors": 105.754,
+          "rExtensors": 113.889,
+          "lFlexors": 86.772,
+          "rFlexors": 93.551
         },
         "speed240": {
-          "lExtensors": 66.0,
-          "rExtensors": 70.0,
-          "lFlexors": 56.0,
-          "rFlexors": 61.0
+          "lExtensors": 89.484,
+          "rExtensors": 94.907,
+          "lFlexors": 75.926,
+          "rFlexors": 82.705
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 133.0,
+          "rExtensors": 146.0,
+          "lFlexors": 89.0,
+          "rFlexors": 108.0,
+          "lHQRatio": 78.0,
+          "rHQRatio": 76.0
+        },
+        "speed180": {
+          "lExtensors": 100.0,
+          "rExtensors": 110.0,
+          "lFlexors": 79.0,
+          "rFlexors": 87.0,
+          "lHQRatio": 78.0,
+          "rHQRatio": 76.0
+        },
+        "speed240": {
+          "lExtensors": 91.0,
+          "rExtensors": 100.0,
+          "lFlexors": 71.0,
+          "rFlexors": 76.0,
+          "lHQRatio": 78.0,
+          "rHQRatio": 76.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.24,
+          "nvR_Extensors": 2.45,
+          "nvL_Flexor": 1.5,
+          "nvR_Flexor": 1.82,
+          "extensorAssymetry": 8.9,
+          "flexorAssymetry": 17.6
         }
       }
     }
@@ -4325,46 +5053,80 @@
     "isokinetic": {
       "2026": {
         "speed60": {
-          "lExtensors": 183.0,
-          "rExtensors": 156.0,
-          "lFlexors": 89.0,
-          "rFlexors": 87.0,
+          "lExtensors": 248.115,
+          "rExtensors": 211.508,
+          "lFlexors": 120.668,
+          "rFlexors": 117.956,
           "lHQRatio": 49.0,
           "rHQRatio": 56.0
         },
         "speed180": {
-          "lExtensors": 115.0,
-          "rExtensors": 109.0,
-          "lFlexors": 80.0,
-          "rFlexors": 76.0
+          "lExtensors": 155.919,
+          "rExtensors": 147.784,
+          "lFlexors": 108.465,
+          "rFlexors": 103.042
         },
         "speed240": {
-          "lExtensors": 99.0,
-          "rExtensors": 97.0,
-          "lFlexors": 82.0,
-          "rFlexors": 64.0
+          "lExtensors": 134.226,
+          "rExtensors": 131.514,
+          "lFlexors": 111.177,
+          "rFlexors": 86.772
         }
       },
       "2025": {
         "speed60": {
-          "lExtensors": 139.0,
-          "rExtensors": 135.0,
-          "lFlexors": 86.0,
-          "rFlexors": 70.0,
+          "lExtensors": 188.459,
+          "rExtensors": 183.035,
+          "lFlexors": 116.6,
+          "rFlexors": 94.907,
           "lHQRatio": 61.9,
           "rHQRatio": 51.9
         },
         "speed180": {
-          "lExtensors": 85.0,
-          "rExtensors": 84.0,
-          "lFlexors": 57.0,
-          "rFlexors": 52.0
+          "lExtensors": 115.245,
+          "rExtensors": 113.889,
+          "lFlexors": 77.282,
+          "rFlexors": 70.503
         },
         "speed240": {
-          "lExtensors": 75.0,
-          "rExtensors": 69.0,
-          "lFlexors": 53.0,
-          "rFlexors": 45.0
+          "lExtensors": 101.686,
+          "rExtensors": 93.551,
+          "lFlexors": 71.858,
+          "rFlexors": 61.012
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 198.0,
+          "rExtensors": 220.0,
+          "lFlexors": 121.0,
+          "rFlexors": 134.0,
+          "lHQRatio": 72.0,
+          "rHQRatio": 85.0
+        },
+        "speed180": {
+          "lExtensors": 136.0,
+          "rExtensors": 146.0,
+          "lFlexors": 99.0,
+          "rFlexors": 117.0,
+          "lHQRatio": 72.0,
+          "rHQRatio": 85.0
+        },
+        "speed240": {
+          "lExtensors": 122.0,
+          "rExtensors": 118.0,
+          "lFlexors": 88.0,
+          "rFlexors": 100.0,
+          "lHQRatio": 72.0,
+          "rHQRatio": 85.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.91,
+          "nvR_Extensors": 3.24,
+          "nvL_Flexor": 1.78,
+          "nvR_Flexor": 1.97,
+          "extensorAssymetry": 10.0,
+          "flexorAssymetry": 9.7
         }
       }
     }
@@ -4516,7 +5278,53 @@
         }
       }
     },
-    "yBalance": {}
+    "yBalance": {},
+    "isokinetic": {
+      "2025": {
+        "speed60": {},
+        "speed180": {},
+        "speed240": {}
+      },
+      "2026": {
+        "speed60": {},
+        "speed180": {},
+        "speed240": {}
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 148.0,
+          "rExtensors": 182.0,
+          "lFlexors": 92.0,
+          "rFlexors": 98.0,
+          "lHQRatio": 84.0,
+          "rHQRatio": 66.0
+        },
+        "speed180": {
+          "lExtensors": 89.0,
+          "rExtensors": 117.0,
+          "lFlexors": 72.0,
+          "rFlexors": 68.0,
+          "lHQRatio": 84.0,
+          "rHQRatio": 66.0
+        },
+        "speed240": {
+          "lExtensors": 79.0,
+          "rExtensors": 104.0,
+          "lFlexors": 66.0,
+          "rFlexors": 69.0,
+          "lHQRatio": 84.0,
+          "rHQRatio": 66.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.14,
+          "nvR_Extensors": 2.64,
+          "nvL_Flexor": 1.33,
+          "nvR_Flexor": 1.42,
+          "extensorAssymetry": 18.7,
+          "flexorAssymetry": 6.1
+        }
+      }
+    }
   },
   {
     "id": 1023,
@@ -4665,7 +5473,53 @@
         }
       }
     },
-    "yBalance": {}
+    "yBalance": {},
+    "isokinetic": {
+      "2025": {
+        "speed60": {},
+        "speed180": {},
+        "speed240": {}
+      },
+      "2026": {
+        "speed60": {},
+        "speed180": {},
+        "speed240": {}
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 140.0,
+          "rExtensors": 161.0,
+          "lFlexors": 81.0,
+          "rFlexors": 88.0,
+          "lHQRatio": 73.0,
+          "rHQRatio": 62.0
+        },
+        "speed180": {
+          "lExtensors": 99.0,
+          "rExtensors": 121.0,
+          "lFlexors": 65.0,
+          "rFlexors": 69.0,
+          "lHQRatio": 73.0,
+          "rHQRatio": 62.0
+        },
+        "speed240": {
+          "lExtensors": 91.0,
+          "rExtensors": 104.0,
+          "lFlexors": 66.0,
+          "rFlexors": 65.0,
+          "lHQRatio": 73.0,
+          "rHQRatio": 62.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.46,
+          "nvR_Extensors": 2.82,
+          "nvL_Flexor": 1.42,
+          "nvR_Flexor": 1.54,
+          "extensorAssymetry": 13.0,
+          "flexorAssymetry": 8.0
+        }
+      }
+    }
   },
   {
     "id": 1024,
@@ -4814,7 +5668,53 @@
         }
       }
     },
-    "yBalance": {}
+    "yBalance": {},
+    "isokinetic": {
+      "2025": {
+        "speed60": {},
+        "speed180": {},
+        "speed240": {}
+      },
+      "2026": {
+        "speed60": {},
+        "speed180": {},
+        "speed240": {}
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 183.0,
+          "rExtensors": 183.0,
+          "lFlexors": 96.0,
+          "rFlexors": 114.0,
+          "lHQRatio": 66.0,
+          "rHQRatio": 72.0
+        },
+        "speed180": {
+          "lExtensors": 138.0,
+          "rExtensors": 138.0,
+          "lFlexors": 83.0,
+          "rFlexors": 94.0,
+          "lHQRatio": 66.0,
+          "rHQRatio": 72.0
+        },
+        "speed240": {
+          "lExtensors": 121.0,
+          "rExtensors": 121.0,
+          "lFlexors": 80.0,
+          "rFlexors": 87.0,
+          "lHQRatio": 66.0,
+          "rHQRatio": 72.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.73,
+          "nvR_Extensors": 2.73,
+          "nvL_Flexor": 1.43,
+          "nvR_Flexor": 1.7,
+          "extensorAssymetry": 0.0,
+          "flexorAssymetry": 15.8
+        }
+      }
+    }
   },
   {
     "id": 23,
@@ -4994,46 +5894,80 @@
     "isokinetic": {
       "2026": {
         "speed60": {
-          "lExtensors": 87.0,
-          "rExtensors": 95.0,
-          "lFlexors": 54.0,
-          "rFlexors": 54.0,
+          "lExtensors": 117.956,
+          "rExtensors": 128.803,
+          "lFlexors": 73.214,
+          "rFlexors": 73.214,
           "lHQRatio": 62.0,
           "rHQRatio": 57.0
         },
         "speed180": {
-          "lExtensors": 53.0,
-          "rExtensors": 52.0,
-          "lFlexors": 36.0,
-          "rFlexors": 36.0
+          "lExtensors": 71.858,
+          "rExtensors": 70.503,
+          "lFlexors": 48.809,
+          "rFlexors": 48.809
         },
         "speed240": {
-          "lExtensors": 39.0,
-          "rExtensors": 42.0,
-          "lFlexors": 29.0,
-          "rFlexors": 29.0
+          "lExtensors": 52.877,
+          "rExtensors": 56.944,
+          "lFlexors": 39.319,
+          "rFlexors": 39.319
         }
       },
       "2025": {
         "speed60": {
-          "lExtensors": 59.0,
-          "rExtensors": 75.0,
-          "lFlexors": 41.0,
-          "rFlexors": 54.0,
+          "lExtensors": 79.993,
+          "rExtensors": 101.686,
+          "lFlexors": 55.589,
+          "rFlexors": 73.214,
           "lHQRatio": 69.5,
           "rHQRatio": 72.0
         },
         "speed180": {
-          "lExtensors": 42.0,
-          "rExtensors": 46.0,
-          "lFlexors": 36.0,
-          "rFlexors": 39.0
+          "lExtensors": 56.944,
+          "rExtensors": 62.368,
+          "lFlexors": 48.809,
+          "rFlexors": 52.877
         },
         "speed240": {
-          "lExtensors": 35.0,
-          "rExtensors": 34.0,
-          "lFlexors": 30.0,
-          "rFlexors": 37.0
+          "lExtensors": 47.454,
+          "rExtensors": 46.098,
+          "lFlexors": 40.675,
+          "rFlexors": 50.165
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 79.0,
+          "rExtensors": 85.0,
+          "lFlexors": 64.0,
+          "rFlexors": 76.0,
+          "lHQRatio": 97.0,
+          "rHQRatio": 94.0
+        },
+        "speed180": {
+          "lExtensors": 53.0,
+          "rExtensors": 56.0,
+          "lFlexors": 49.0,
+          "rFlexors": 50.0,
+          "lHQRatio": 97.0,
+          "rHQRatio": 94.0
+        },
+        "speed240": {
+          "lExtensors": 46.0,
+          "rExtensors": 45.0,
+          "lFlexors": 45.0,
+          "rFlexors": 42.0,
+          "lHQRatio": 97.0,
+          "rHQRatio": 94.0
+        },
+        "summary60": {
+          "nvL_Extensors": 1.63,
+          "nvR_Extensors": 1.75,
+          "nvL_Flexor": 1.32,
+          "nvR_Flexor": 1.57,
+          "extensorAssymetry": 7.1,
+          "flexorAssymetry": 15.8
         }
       }
     }
@@ -5238,24 +6172,58 @@
       },
       "2025": {
         "speed60": {
-          "lExtensors": 113.0,
-          "rExtensors": 96.0,
-          "lFlexors": 65.0,
-          "rFlexors": 63.0,
+          "lExtensors": 153.207,
+          "rExtensors": 130.159,
+          "lFlexors": 88.128,
+          "rFlexors": 85.417,
           "lHQRatio": 57.5,
           "rHQRatio": 65.6
         },
         "speed180": {
-          "lExtensors": 78.0,
-          "rExtensors": 68.0,
-          "lFlexors": 50.0,
-          "rFlexors": 47.0
+          "lExtensors": 105.754,
+          "rExtensors": 92.196,
+          "lFlexors": 67.791,
+          "rFlexors": 63.723
         },
         "speed240": {
-          "lExtensors": 59.0,
-          "rExtensors": 48.0,
-          "lFlexors": 37.0,
-          "rFlexors": 33.0
+          "lExtensors": 79.993,
+          "rExtensors": 65.079,
+          "lFlexors": 50.165,
+          "rFlexors": 44.742
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 153.0,
+          "rExtensors": 144.0,
+          "lFlexors": 91.0,
+          "rFlexors": 84.0,
+          "lHQRatio": 56.0,
+          "rHQRatio": 69.0
+        },
+        "speed180": {
+          "lExtensors": 102.0,
+          "rExtensors": 102.0,
+          "lFlexors": 56.0,
+          "rFlexors": 64.0,
+          "lHQRatio": 56.0,
+          "rHQRatio": 69.0
+        },
+        "speed240": {
+          "lExtensors": 85.0,
+          "rExtensors": 83.0,
+          "lFlexors": 47.0,
+          "rFlexors": 57.0,
+          "lHQRatio": 56.0,
+          "rHQRatio": 69.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.72,
+          "nvR_Extensors": 2.56,
+          "nvL_Flexor": 1.62,
+          "nvR_Flexor": 1.49,
+          "extensorAssymetry": 5.9,
+          "flexorAssymetry": 7.7
         }
       }
     }
@@ -5438,46 +6406,80 @@
     "isokinetic": {
       "2026": {
         "speed60": {
-          "lExtensors": 73.0,
-          "rExtensors": 78.0,
-          "lFlexors": 37.0,
-          "rFlexors": 41.0,
+          "lExtensors": 98.975,
+          "rExtensors": 105.754,
+          "lFlexors": 50.165,
+          "rFlexors": 55.589,
           "lHQRatio": 51.0,
           "rHQRatio": 53.0
         },
         "speed180": {
-          "lExtensors": 44.0,
-          "rExtensors": 50.0,
-          "lFlexors": 31.0,
-          "rFlexors": 31.0
+          "lExtensors": 59.656,
+          "rExtensors": 67.791,
+          "lFlexors": 42.03,
+          "rFlexors": 42.03
         },
         "speed240": {
-          "lExtensors": 37.0,
-          "rExtensors": 43.0,
-          "lFlexors": 29.0,
-          "rFlexors": 30.0
+          "lExtensors": 50.165,
+          "rExtensors": 58.3,
+          "lFlexors": 39.319,
+          "rFlexors": 40.675
         }
       },
       "2025": {
         "speed60": {
-          "lExtensors": 82.0,
-          "rExtensors": 93.0,
-          "lFlexors": 44.0,
-          "rFlexors": 48.0,
+          "lExtensors": 111.177,
+          "rExtensors": 126.091,
+          "lFlexors": 59.656,
+          "rFlexors": 65.079,
           "lHQRatio": 53.7,
           "rHQRatio": 51.6
         },
         "speed180": {
-          "lExtensors": 50.0,
-          "rExtensors": 60.0,
-          "lFlexors": 32.0,
-          "rFlexors": 39.0
+          "lExtensors": 67.791,
+          "rExtensors": 81.349,
+          "lFlexors": 43.386,
+          "rFlexors": 52.877
         },
         "speed240": {
-          "lExtensors": 41.0,
-          "rExtensors": 47.0,
-          "lFlexors": 30.0,
-          "rFlexors": 31.0
+          "lExtensors": 55.589,
+          "rExtensors": 63.723,
+          "lFlexors": 40.675,
+          "rFlexors": 42.03
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 84.0,
+          "rExtensors": 94.0,
+          "lFlexors": 37.0,
+          "rFlexors": 47.0,
+          "lHQRatio": 65.0,
+          "rHQRatio": 70.0
+        },
+        "speed180": {
+          "lExtensors": 55.0,
+          "rExtensors": 58.0,
+          "lFlexors": 33.0,
+          "rFlexors": 37.0,
+          "lHQRatio": 65.0,
+          "rHQRatio": 70.0
+        },
+        "speed240": {
+          "lExtensors": 49.0,
+          "rExtensors": 50.0,
+          "lFlexors": 32.0,
+          "rFlexors": 35.0,
+          "lHQRatio": 65.0,
+          "rHQRatio": 70.0
+        },
+        "summary60": {
+          "nvL_Extensors": 1.48,
+          "nvR_Extensors": 1.66,
+          "nvL_Flexor": 0.65,
+          "nvR_Flexor": 0.83,
+          "extensorAssymetry": 10.6,
+          "flexorAssymetry": 21.3
         }
       }
     }
@@ -5660,46 +6662,80 @@
     "isokinetic": {
       "2026": {
         "speed60": {
-          "lExtensors": 120.0,
-          "rExtensors": 99.0,
-          "lFlexors": 58.0,
-          "rFlexors": 58.0,
+          "lExtensors": 162.698,
+          "rExtensors": 134.226,
+          "lFlexors": 78.637,
+          "rFlexors": 78.637,
           "lHQRatio": 48.0,
           "rHQRatio": 59.0
         },
         "speed180": {
-          "lExtensors": 71.0,
-          "rExtensors": 77.0,
-          "lFlexors": 43.0,
-          "rFlexors": 43.0
+          "lExtensors": 96.263,
+          "rExtensors": 104.398,
+          "lFlexors": 58.3,
+          "rFlexors": 58.3
         },
         "speed240": {
-          "lExtensors": 62.0,
-          "rExtensors": 59.0,
-          "lFlexors": 40.0,
-          "rFlexors": 36.0
+          "lExtensors": 84.061,
+          "rExtensors": 79.993,
+          "lFlexors": 54.233,
+          "rFlexors": 48.809
         }
       },
       "2025": {
         "speed60": {
-          "lExtensors": 109.0,
-          "rExtensors": 108.0,
-          "lFlexors": 49.0,
-          "rFlexors": 54.0,
+          "lExtensors": 147.784,
+          "rExtensors": 146.428,
+          "lFlexors": 66.435,
+          "rFlexors": 73.214,
           "lHQRatio": 45.0,
           "rHQRatio": 50.0
         },
         "speed180": {
-          "lExtensors": 79.0,
-          "rExtensors": 84.0,
-          "lFlexors": 41.0,
-          "rFlexors": 46.0
+          "lExtensors": 107.11,
+          "rExtensors": 113.889,
+          "lFlexors": 55.589,
+          "rFlexors": 62.368
         },
         "speed240": {
-          "lExtensors": 67.0,
-          "rExtensors": 65.0,
-          "lFlexors": 37.0,
-          "rFlexors": 39.0
+          "lExtensors": 90.84,
+          "rExtensors": 88.128,
+          "lFlexors": 50.165,
+          "rFlexors": 52.877
+        }
+      },
+      "2027": {
+        "speed60": {
+          "lExtensors": 121.0,
+          "rExtensors": 123.0,
+          "lFlexors": 55.0,
+          "rFlexors": 66.0,
+          "lHQRatio": 68.0,
+          "rHQRatio": 67.0
+        },
+        "speed180": {
+          "lExtensors": 80.0,
+          "rExtensors": 83.0,
+          "lFlexors": 49.0,
+          "rFlexors": 46.0,
+          "lHQRatio": 68.0,
+          "rHQRatio": 67.0
+        },
+        "speed240": {
+          "lExtensors": 63.0,
+          "rExtensors": 63.0,
+          "lFlexors": 43.0,
+          "rFlexors": 42.0,
+          "lHQRatio": 68.0,
+          "rHQRatio": 67.0
+        },
+        "summary60": {
+          "nvL_Extensors": 2.05,
+          "nvR_Extensors": 2.08,
+          "nvL_Flexor": 0.93,
+          "nvR_Flexor": 1.12,
+          "extensorAssymetry": 1.6,
+          "flexorAssymetry": 16.7
         }
       }
     }

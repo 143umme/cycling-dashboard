@@ -724,13 +724,14 @@ export default function TestTabs({ athlete, yearView, teamAvg2025, teamAvg2026 }
       {/* Isokinetic Knee Test Tab */}
       {activeTab === "isokinetic" && (
         <div className="space-y-6">
-          {/* Side by side charts for 2025 and 2026 */}
-          <div className="grid grid-cols-2 gap-6">
+          {/* Side by side charts for all three years */}
+          <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
             <IsokineticsChart athlete={athlete} year="2025" />
             <IsokineticsChart athlete={athlete} year="2026" />
+            <IsokineticsChart athlete={athlete} year="2027" />
           </div>
 
-          {/* IKT Metrics Summary - 2025 and 2026 */}
+          {/* IKT Metrics Summary - historical normalized metrics */}
           <IKTMetricsSummary athlete={athlete} />
         </div>
       )}

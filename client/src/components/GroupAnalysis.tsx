@@ -737,7 +737,7 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
 
         {/* Isokinetic Knee Test - Comprehensive Table */}
         <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
-          <h3 className="text-lg font-bold text-slate-800 mb-4">Isokinetic Knee Test - Peak Torque (ft-lb)</h3>
+          <h3 className="text-lg font-bold text-slate-800 mb-4">Isokinetic Knee Test - Peak Torque (N·m)</h3>
           <div className="overflow-x-auto">
             <table className="w-full text-xs border-collapse">
               <thead>
@@ -765,17 +765,16 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
               </thead>
               <tbody>
                 {groupAthletes.map((athlete, idx) => {
-                  const renderCell = (val2025: number | undefined, val2026: number | undefined) => {
-                    if (!val2025 || !val2026) return <td className="px-2 py-1 text-center text-slate-400 text-xs">-</td>;
-                    const change = val2026 - val2025;
-                    const changePercent = ((change / val2025) * 100).toFixed(1);
-                    const isIncrease = change > 0;
+                  const renderCell = (val2025: number | undefined, val2026: number | undefined, val2027: number | undefined) => {
+                    if (val2025 == null && val2026 == null && val2027 == null) return <td className="px-2 py-1 text-center text-slate-400 text-xs">-</td>;
+                    const change = val2027 != null && val2026 != null ? val2027 - val2026 : null;
+                    const changePercent = change != null && val2026 ? ((change / val2026) * 100).toFixed(1) : null;
                     return (
                       <td className="px-2 py-1 text-center text-xs">
-                        <div className="font-semibold">{val2026.toFixed(0)}</div>
-                        <div className={`text-xs font-bold ${isIncrease ? 'text-green-600' : 'text-red-600'}`}>
-                          {isIncrease ? '↑' : '↓'} {Math.abs(parseFloat(changePercent))}%
-                        </div>
+                        <div>25: {val2025 == null ? '-' : val2025.toFixed(0)}</div>
+                        <div>26: {val2026 == null ? '-' : val2026.toFixed(0)}</div>
+                        <div className="font-semibold">27: {val2027 == null ? '-' : val2027.toFixed(0)}</div>
+                        {changePercent != null && <div className={`text-xs font-bold ${change! > 0 ? 'text-green-600' : 'text-red-600'}`}>{change! > 0 ? '↑' : '↓'} {Math.abs(parseFloat(changePercent))}% vs 26</div>}
                       </td>
                     );
                   };
@@ -783,38 +782,38 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
                     <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50'} style={{ borderBottom: '1px solid #e2e8f0' }}>
                       <td className="px-2 py-1 font-semibold text-slate-700 text-xs">{athlete.name}</td>
                       {/* 60°/s */}
-                      {renderCell(athlete.isokinetic?.['2025']?.speed60?.lExtensors, athlete.isokinetic?.['2026']?.speed60?.lExtensors)}
-                      {renderCell(athlete.isokinetic?.['2025']?.speed60?.rExtensors, athlete.isokinetic?.['2026']?.speed60?.rExtensors)}
-                      {renderCell(athlete.isokinetic?.['2025']?.speed60?.lFlexors, athlete.isokinetic?.['2026']?.speed60?.lFlexors)}
-                      {renderCell(athlete.isokinetic?.['2025']?.speed60?.rFlexors, athlete.isokinetic?.['2026']?.speed60?.rFlexors)}
+                      {renderCell(athlete.isokinetic?.['2025']?.speed60?.lExtensors, athlete.isokinetic?.['2026']?.speed60?.lExtensors, athlete.isokinetic?.['2027']?.speed60?.lExtensors)}
+                      {renderCell(athlete.isokinetic?.['2025']?.speed60?.rExtensors, athlete.isokinetic?.['2026']?.speed60?.rExtensors, athlete.isokinetic?.['2027']?.speed60?.rExtensors)}
+                      {renderCell(athlete.isokinetic?.['2025']?.speed60?.lFlexors, athlete.isokinetic?.['2026']?.speed60?.lFlexors, athlete.isokinetic?.['2027']?.speed60?.lFlexors)}
+                      {renderCell(athlete.isokinetic?.['2025']?.speed60?.rFlexors, athlete.isokinetic?.['2026']?.speed60?.rFlexors, athlete.isokinetic?.['2027']?.speed60?.rFlexors)}
                       {/* 180°/s */}
-                      {renderCell(athlete.isokinetic?.['2025']?.speed180?.lExtensors, athlete.isokinetic?.['2026']?.speed180?.lExtensors)}
-                      {renderCell(athlete.isokinetic?.['2025']?.speed180?.rExtensors, athlete.isokinetic?.['2026']?.speed180?.rExtensors)}
-                      {renderCell(athlete.isokinetic?.['2025']?.speed180?.lFlexors, athlete.isokinetic?.['2026']?.speed180?.lFlexors)}
-                      {renderCell(athlete.isokinetic?.['2025']?.speed180?.rFlexors, athlete.isokinetic?.['2026']?.speed180?.rFlexors)}
+                      {renderCell(athlete.isokinetic?.['2025']?.speed180?.lExtensors, athlete.isokinetic?.['2026']?.speed180?.lExtensors, athlete.isokinetic?.['2027']?.speed180?.lExtensors)}
+                      {renderCell(athlete.isokinetic?.['2025']?.speed180?.rExtensors, athlete.isokinetic?.['2026']?.speed180?.rExtensors, athlete.isokinetic?.['2027']?.speed180?.rExtensors)}
+                      {renderCell(athlete.isokinetic?.['2025']?.speed180?.lFlexors, athlete.isokinetic?.['2026']?.speed180?.lFlexors, athlete.isokinetic?.['2027']?.speed180?.lFlexors)}
+                      {renderCell(athlete.isokinetic?.['2025']?.speed180?.rFlexors, athlete.isokinetic?.['2026']?.speed180?.rFlexors, athlete.isokinetic?.['2027']?.speed180?.rFlexors)}
                       {/* 240°/s */}
-                      {renderCell(athlete.isokinetic?.['2025']?.speed240?.lExtensors, athlete.isokinetic?.['2026']?.speed240?.lExtensors)}
-                      {renderCell(athlete.isokinetic?.['2025']?.speed240?.rExtensors, athlete.isokinetic?.['2026']?.speed240?.rExtensors)}
-                      {renderCell(athlete.isokinetic?.['2025']?.speed240?.lFlexors, athlete.isokinetic?.['2026']?.speed240?.lFlexors)}
-                      {renderCell(athlete.isokinetic?.['2025']?.speed240?.rFlexors, athlete.isokinetic?.['2026']?.speed240?.rFlexors)}
+                      {renderCell(athlete.isokinetic?.['2025']?.speed240?.lExtensors, athlete.isokinetic?.['2026']?.speed240?.lExtensors, athlete.isokinetic?.['2027']?.speed240?.lExtensors)}
+                      {renderCell(athlete.isokinetic?.['2025']?.speed240?.rExtensors, athlete.isokinetic?.['2026']?.speed240?.rExtensors, athlete.isokinetic?.['2027']?.speed240?.rExtensors)}
+                      {renderCell(athlete.isokinetic?.['2025']?.speed240?.lFlexors, athlete.isokinetic?.['2026']?.speed240?.lFlexors, athlete.isokinetic?.['2027']?.speed240?.lFlexors)}
+                      {renderCell(athlete.isokinetic?.['2025']?.speed240?.rFlexors, athlete.isokinetic?.['2026']?.speed240?.rFlexors, athlete.isokinetic?.['2027']?.speed240?.rFlexors)}
                     </tr>
                   );
                 })}
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-slate-500 mt-3">↑ = Improvement | ↓ = Decline | L=Left, R=Right | Ext=Extensors, Flx=Flexors | Values show 2026 data with % change from 2025</p>
+          <p className="text-xs text-slate-500 mt-3">L=Left, R=Right | Ext=Extensors, Flx=Flexors | Values show 2025 / 2026 / 2027 in N·m; percentage is the 2026→2027 change.</p>
           
           {/* Grid of scatter plots - 2 per row */}
-          <div className="grid grid-cols-2 gap-6" style={{display: 'none'}}>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* 2025 Scatter Plot */}
             <div>
               <h4 className="text-sm font-semibold text-slate-700 mb-3 text-center">2025 Data</h4>
               <ResponsiveContainer width="100%" height={300}>
                 <ScatterChart margin={{ top: 10, right: 20, bottom: 50, left: 60 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis dataKey="flexor" name="Flexor (ft-lb)" label={{ value: "Flexor (ft-lb)", position: "insideBottomRight", offset: -10 }} type="number" />
-                  <YAxis dataKey="extensor" name="Extensor (ft-lb)" label={{ value: "Extensor (ft-lb)", angle: -90, position: "insideLeft" }} type="number" />
+                  <XAxis dataKey="flexor" name="Flexor (N·m)" label={{ value: "Flexor (N·m)", position: "insideBottomRight", offset: -10 }} type="number" />
+                  <YAxis dataKey="extensor" name="Extensor (N·m)" label={{ value: "Extensor (N·m)", angle: -90, position: "insideLeft" }} type="number" />
                   <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} cursor={{ strokeDasharray: "3 3" }} />
                   <Scatter name="Athletes" data={groupAthletes.map(a => ({
                     flexor: ((a.isokinetic?.['2025']?.speed60?.lFlexors || 0) + (a.isokinetic?.['2025']?.speed60?.rFlexors || 0)) / 2,
@@ -831,14 +830,32 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
               <ResponsiveContainer width="100%" height={300}>
                 <ScatterChart margin={{ top: 10, right: 20, bottom: 50, left: 60 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis dataKey="flexor" name="Flexor (ft-lb)" label={{ value: "Flexor (ft-lb)", position: "insideBottomRight", offset: -10 }} type="number" />
-                  <YAxis dataKey="extensor" name="Extensor (ft-lb)" label={{ value: "Extensor (ft-lb)", angle: -90, position: "insideLeft" }} type="number" />
+                  <XAxis dataKey="flexor" name="Flexor (N·m)" label={{ value: "Flexor (N·m)", position: "insideBottomRight", offset: -10 }} type="number" />
+                  <YAxis dataKey="extensor" name="Extensor (N·m)" label={{ value: "Extensor (N·m)", angle: -90, position: "insideLeft" }} type="number" />
                   <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} cursor={{ strokeDasharray: "3 3" }} />
                   <Scatter name="Athletes" data={groupAthletes.map(a => ({
                     flexor: ((a.isokinetic?.['2026']?.speed60?.lFlexors || 0) + (a.isokinetic?.['2026']?.speed60?.rFlexors || 0)) / 2,
                     extensor: ((a.isokinetic?.['2026']?.speed60?.lExtensors || 0) + (a.isokinetic?.['2026']?.speed60?.rExtensors || 0)) / 2,
                     name: a.name
                   }))} fill="#0ea5e9" />
+                </ScatterChart>
+              </ResponsiveContainer>
+            </div>
+
+            {/* 2027 Scatter Plot */}
+            <div>
+              <h4 className="text-sm font-semibold text-slate-700 mb-3 text-center">2027 Data</h4>
+              <ResponsiveContainer width="100%" height={300}>
+                <ScatterChart margin={{ top: 10, right: 20, bottom: 50, left: 60 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                  <XAxis dataKey="flexor" name="Flexor (N·m)" label={{ value: "Flexor (N·m)", position: "insideBottomRight", offset: -10 }} type="number" />
+                  <YAxis dataKey="extensor" name="Extensor (N·m)" label={{ value: "Extensor (N·m)", angle: -90, position: "insideLeft" }} type="number" />
+                  <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} cursor={{ strokeDasharray: "3 3" }} />
+                  <Scatter name="Athletes" data={groupAthletes.map(a => ({
+                    flexor: ((a.isokinetic?.['2027']?.speed60?.lFlexors || 0) + (a.isokinetic?.['2027']?.speed60?.rFlexors || 0)) / 2,
+                    extensor: ((a.isokinetic?.['2027']?.speed60?.lExtensors || 0) + (a.isokinetic?.['2027']?.speed60?.rExtensors || 0)) / 2,
+                    name: a.name
+                  }))} fill="#22c55e" />
                 </ScatterChart>
               </ResponsiveContainer>
             </div>

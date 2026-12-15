@@ -106,6 +106,7 @@ export interface IsokineticsYearData {
 export interface IsokineticsData {
   '2025': IsokineticsYearData;
   '2026': IsokineticsYearData;
+  '2027': IsokineticsYearData;
 }
 
 // Counter Movement Jump — optional until the CMJ dataset is imported

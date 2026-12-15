@@ -3,7 +3,7 @@ import type { Athlete } from "@/lib/athleteData";
 
 interface IsokineticsChartProps {
   athlete: Athlete;
-  year: "2025" | "2026";
+  year: "2025" | "2026" | "2027";
 }
 
 export default function IsokineticsChart({ athlete, year }: IsokineticsChartProps) {
@@ -11,10 +11,6 @@ export default function IsokineticsChart({ athlete, year }: IsokineticsChartProp
   // Normative values in Newton-meters
   const normFlexorNm = isMale ? 140 : 95;
   const normExtensorNm = isMale ? 240 : 155;
-  // Convert to ft-lb (1 Nm = 0.73756 ft-lb)
-  const normFlexorFtLb = Math.round(normFlexorNm * 0.73756);
-  const normExtensorFtLb = Math.round(normExtensorNm * 0.73756);
-
   const yearData = athlete.isokinetic?.[year];
 
   if (!yearData) {
@@ -38,7 +34,7 @@ export default function IsokineticsChart({ athlete, year }: IsokineticsChartProp
     <div className="bg-white rounded-lg p-6 shadow-sm border border-slate-100">
       <h3 className="text-lg font-bold text-slate-800 mb-2">Knee Isokinetic Peak Torque - {year}</h3>
       <p className="text-xs text-slate-500 mb-4">
-        {athlete.name} • {athlete.gender} • Normative: Flexor {normFlexorFtLb} ft-lb, Extensor {normExtensorFtLb} ft-lb
+        {athlete.name} • {athlete.gender} • Peak torque in N·m • Normative: Flexor {normFlexorNm} N·m, Extensor {normExtensorNm} N·m
       </p>
 
       <ResponsiveContainer width="100%" height={400}>
@@ -46,17 +42,17 @@ export default function IsokineticsChart({ athlete, year }: IsokineticsChartProp
           <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
           <XAxis
             dataKey="flexor"
-            name="Flexor (ft-lb)"
+            name="Flexor (N·m)"
             type="number"
-            domain={[0, 300]}
-            label={{ value: "Flexor Peak Torque (ft-lb)", position: "insideBottomRight", offset: -10 }}
+            domain={[0, 450]}
+            label={{ value: "Flexor Peak Torque (N·m)", position: "insideBottomRight", offset: -10 }}
           />
           <YAxis
             dataKey="extensor"
-            name="Extensor (ft-lb)"
+            name="Extensor (N·m)"
             type="number"
-            domain={[0, 350]}
-            label={{ value: "Extensor Peak Torque (ft-lb)", angle: -90, position: "insideLeft" }}
+            domain={[0, 550]}
+            label={{ value: "Extensor Peak Torque (N·m)", angle: -90, position: "insideLeft" }}
           />
           <Tooltip
             contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }}
@@ -66,18 +62,18 @@ export default function IsokineticsChart({ athlete, year }: IsokineticsChartProp
 
           {/* Normative Reference Lines */}
           <ReferenceLine
-            x={normFlexorFtLb}
+            x={normFlexorNm}
             stroke="#22c55e"
             strokeDasharray="5 5"
             strokeWidth={2}
-            label={{ value: `Normative Flexor (${normFlexorFtLb} ft-lb)`, position: "top", fill: "#22c55e", fontSize: 10 }}
+            label={{ value: `Normative Flexor (${normFlexorNm} N·m)`, position: "top", fill: "#22c55e", fontSize: 10 }}
           />
           <ReferenceLine
-            y={normExtensorFtLb}
+            y={normExtensorNm}
             stroke="#22c55e"
             strokeDasharray="5 5"
             strokeWidth={2}
-            label={{ value: `Normative Extensor (${normExtensorFtLb} ft-lb)`, position: "right", fill: "#22c55e", fontSize: 10 }}
+            label={{ value: `Normative Extensor (${normExtensorNm} N·m)`, position: "right", fill: "#22c55e", fontSize: 10 }}
           />
 
           {/* 60 °/s - Blue */}

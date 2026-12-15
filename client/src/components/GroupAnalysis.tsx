@@ -802,62 +802,6 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
               </tbody>
             </table>
           </div>
-          {/* Grid of scatter plots - 2 per row */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* 2025 Scatter Plot */}
-            <div>
-              <h4 className="text-sm font-semibold text-slate-700 mb-3 text-center">2025 Data</h4>
-              <ResponsiveContainer width="100%" height={300}>
-                <ScatterChart margin={{ top: 10, right: 20, bottom: 50, left: 60 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis dataKey="flexor" name="Flexor (N·m)" label={{ value: "Flexor (N·m)", position: "insideBottomRight", offset: -10 }} type="number" />
-                  <YAxis dataKey="extensor" name="Extensor (N·m)" label={{ value: "Extensor (N·m)", angle: -90, position: "insideLeft" }} type="number" />
-                  <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} cursor={{ strokeDasharray: "3 3" }} />
-                  <Scatter name="Athletes" data={groupAthletes.map(a => ({
-                    flexor: ((a.isokinetic?.['2025']?.speed60?.lFlexors || 0) + (a.isokinetic?.['2025']?.speed60?.rFlexors || 0)) / 2,
-                    extensor: ((a.isokinetic?.['2025']?.speed60?.lExtensors || 0) + (a.isokinetic?.['2025']?.speed60?.rExtensors || 0)) / 2,
-                    name: a.name
-                  }))} fill="#1f77b4" />
-                </ScatterChart>
-              </ResponsiveContainer>
-            </div>
-
-            {/* 2026 Scatter Plot */}
-            <div>
-              <h4 className="text-sm font-semibold text-slate-700 mb-3 text-center">2026 Data</h4>
-              <ResponsiveContainer width="100%" height={300}>
-                <ScatterChart margin={{ top: 10, right: 20, bottom: 50, left: 60 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis dataKey="flexor" name="Flexor (N·m)" label={{ value: "Flexor (N·m)", position: "insideBottomRight", offset: -10 }} type="number" />
-                  <YAxis dataKey="extensor" name="Extensor (N·m)" label={{ value: "Extensor (N·m)", angle: -90, position: "insideLeft" }} type="number" />
-                  <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} cursor={{ strokeDasharray: "3 3" }} />
-                  <Scatter name="Athletes" data={groupAthletes.map(a => ({
-                    flexor: ((a.isokinetic?.['2026']?.speed60?.lFlexors || 0) + (a.isokinetic?.['2026']?.speed60?.rFlexors || 0)) / 2,
-                    extensor: ((a.isokinetic?.['2026']?.speed60?.lExtensors || 0) + (a.isokinetic?.['2026']?.speed60?.rExtensors || 0)) / 2,
-                    name: a.name
-                  }))} fill="#0ea5e9" />
-                </ScatterChart>
-              </ResponsiveContainer>
-            </div>
-
-            {/* 2027 Scatter Plot */}
-            <div>
-              <h4 className="text-sm font-semibold text-slate-700 mb-3 text-center">2027 Data</h4>
-              <ResponsiveContainer width="100%" height={300}>
-                <ScatterChart margin={{ top: 10, right: 20, bottom: 50, left: 60 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis dataKey="flexor" name="Flexor (N·m)" label={{ value: "Flexor (N·m)", position: "insideBottomRight", offset: -10 }} type="number" />
-                  <YAxis dataKey="extensor" name="Extensor (N·m)" label={{ value: "Extensor (N·m)", angle: -90, position: "insideLeft" }} type="number" />
-                  <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} cursor={{ strokeDasharray: "3 3" }} />
-                  <Scatter name="Athletes" data={groupAthletes.map(a => ({
-                    flexor: ((a.isokinetic?.['2027']?.speed60?.lFlexors || 0) + (a.isokinetic?.['2027']?.speed60?.rFlexors || 0)) / 2,
-                    extensor: ((a.isokinetic?.['2027']?.speed60?.lExtensors || 0) + (a.isokinetic?.['2027']?.speed60?.rExtensors || 0)) / 2,
-                    name: a.name
-                  }))} fill="#22c55e" />
-                </ScatterChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
         </div>
 
         {/* New 2027-only Counter Movement Jump graph */}

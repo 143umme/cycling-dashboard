@@ -39,6 +39,17 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
 
   // Get athletes in selected group
   const groupAthletes = athletes.filter(a => a.group === currentGroup.group && a.gender === currentGroup.gender);
+  const cmjGroupData = groupAthletes.map(a => ({
+    name: a.name,
+    jumpHeight: a.data["2027"].counterMovementJump?.jumpHeight ?? null,
+    rsi: a.data["2027"].counterMovementJump?.reactiveStrengthIndex ?? null,
+  }));
+  const meanOf = (values: Array<number | null>) => {
+    const available = values.filter((value): value is number => value != null && Number.isFinite(value));
+    return available.length ? available.reduce((sum, value) => sum + value, 0) / available.length : null;
+  };
+  const cmjJumpHeightMean = meanOf(cmjGroupData.map(item => item.jumpHeight));
+  const cmjRsiMean = meanOf(cmjGroupData.map(item => item.rsi));
 
   // Prepare data for charts - combining same units
   const prepareGroupData = () => {
@@ -804,26 +815,44 @@ export default function GroupAnalysis({ yearView }: GroupAnalysisProps) {
           </div>
         </div>
 
-        {/* New 2027-only Counter Movement Jump graph */}
+        {/* 2027 Counter Movement Jump — selected-group comparisons */}
         <div className="bg-white rounded-lg p-6 shadow-sm border border-yellow-200">
           <h3 className="text-lg font-bold text-slate-800 mb-1">Counter Movement Jump — 2027</h3>
-          <p className="text-xs text-slate-500 mb-4">New 2027 test shown as individual athlete jump-height and reactive-strength bars.</p>
-          <ResponsiveContainer width="100%" height={350}>
-            <BarChart data={groupAthletes.map(a => ({
-              name: a.name,
-              jumpHeight: a.data["2027"].counterMovementJump?.jumpHeight ?? null,
-              rsi: a.data["2027"].counterMovementJump?.reactiveStrengthIndex ?? null,
-            }))} margin={{ top: 20, right: 30, left: 10, bottom: 90 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-              <XAxis dataKey="name" angle={-45} textAnchor="end" height={110} tick={{ fontSize: 10 }} />
-              <YAxis yAxisId="left" label={{ value: "Jump height (cm)", angle: -90, position: "insideLeft" }} />
-              <YAxis yAxisId="right" orientation="right" label={{ value: "RSI (m/s)", angle: 90, position: "insideRight" }} />
-              <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} />
-              <Legend />
-              <Bar yAxisId="left" dataKey="jumpHeight" fill="#eab308" name="Jump Height (cm)" radius={[6, 6, 0, 0]} />
-              <Bar yAxisId="right" dataKey="rsi" fill="#f97316" name="RSI (m/s)" radius={[6, 6, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
+          <p className="text-xs text-slate-500 mb-4">{currentGroup.label}: each athlete is compared with the selected group mean.</p>
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
+            <div>
+              <h4 className="text-sm font-semibold text-slate-700 mb-2 text-center">Jump Height (cm)</h4>
+              <ResponsiveContainer width="100%" height={350}>
+                <ComposedChart data={cmjGroupData} margin={{ top: 20, right: 20, left: 10, bottom: 90 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                  <XAxis dataKey="name" angle={-45} textAnchor="end" height={110} tick={{ fontSize: 10 }} />
+                  <YAxis label={{ value: "cm", angle: -90, position: "insideLeft" }} />
+                  <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} />
+                  <Legend />
+                  <Bar dataKey="jumpHeight" fill="#eab308" name="Athlete Jump Height" radius={[6, 6, 0, 0]} />
+                  {cmjJumpHeightMean != null && (
+                    <ReferenceLine y={cmjJumpHeightMean} stroke="#b45309" strokeDasharray="6 4" strokeWidth={2} label={{ value: `Group mean ${cmjJumpHeightMean.toFixed(1)} cm`, position: "insideTopRight", fill: "#92400e", fontSize: 11 }} />
+                  )}
+                </ComposedChart>
+              </ResponsiveContainer>
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold text-slate-700 mb-2 text-center">Reactive Strength Index (m/s)</h4>
+              <ResponsiveContainer width="100%" height={350}>
+                <ComposedChart data={cmjGroupData} margin={{ top: 20, right: 20, left: 10, bottom: 90 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                  <XAxis dataKey="name" angle={-45} textAnchor="end" height={110} tick={{ fontSize: 10 }} />
+                  <YAxis label={{ value: "m/s", angle: -90, position: "insideLeft" }} />
+                  <Tooltip contentStyle={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px" }} />
+                  <Legend />
+                  <Bar dataKey="rsi" fill="#f97316" name="Athlete RSI" radius={[6, 6, 0, 0]} />
+                  {cmjRsiMean != null && (
+                    <ReferenceLine y={cmjRsiMean} stroke="#c2410c" strokeDasharray="6 4" strokeWidth={2} label={{ value: `Group mean ${cmjRsiMean.toFixed(2)} m/s`, position: "insideTopRight", fill: "#9a3412", fontSize: 11 }} />
+                  )}
+                </ComposedChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
         </div>
       </div>
     </div>
